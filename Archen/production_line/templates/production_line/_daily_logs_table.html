@@ -1,0 +1,44 @@
+{% if daily_logs %}
+  <div class="overflow-x-auto">
+    <table class="min-w-full text-xs border border-gray-200 rounded-lg overflow-hidden ltr">
+      <thead class="bg-gray-100 text-gray-700">
+        <tr>
+          <th class="px-2 py-2 text-right">زمان</th>
+          {% if is_products_based %}<th class="px-2 py-2 text-right">شماره کار</th>{% endif %}
+          <th class="px-2 py-2 text-right">{{ name_column_label }}</th>
+          <th class="px-2 py-2 text-right">تعداد تولید</th>
+          <th class="px-2 py-2 text-right">{{ scrap_column_label }}</th>
+          <th class="px-2 py-2 text-right">ثبت‌کننده</th>
+          <th class="px-2 py-2 text-right">توضیح</th>
+          <th class="px-2 py-2 text-right">حذف</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-gray-200">
+        {% for log in daily_logs %}
+        <tr class="hover:bg-gray-50">
+          <td class="px-2 py-2 whitespace-nowrap ltr">{{ log.time }}</td>
+          {% if is_products_based %}<td class="px-2 py-2 whitespace-nowrap ltr">{{ log.job_number|default:'-' }}</td>{% endif %}
+          <td class="px-2 py-2">{{ log.name }}</td>
+          <td class="px-2 py-2 text-center">{{ log.produced }}</td>
+          <td class="px-2 py-2 text-center">{{ log.scrap }}</td>
+          <td class="px-2 py-2 whitespace-nowrap">{{ log.user }}</td>
+          <td class="px-2 py-2 text-gray-600">{{ log.note }}</td>
+          <td class="px-2 py-2 text-center">
+            {% if log.can_delete %}
+            <form method="post" action="{% url 'production_line:delete_part_log' log.id %}" class="inline-flex items-center gap-2" onsubmit="return confirm('آیا از حذف این ثبت مطمئن هستید؟');">
+              {% csrf_token %}
+              <button type="submit" class="px-2 py-1 text-xs font-bold rounded border border-red-200 text-red-700 bg-red-50 hover:bg-red-100">حذف</button>
+            </form>
+            {% else %}
+            <span class="text-gray-400">-</span>
+            {% endif %}
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% else %}
+  <p class="text-xs text-gray-500">برای تاریخ انتخاب‌شده ثبت روزانه‌ای یافت نشد.</p>
+{% endif %}
+

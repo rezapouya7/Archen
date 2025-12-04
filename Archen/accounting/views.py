@@ -6,6 +6,8 @@ from django.contrib import messages
 from django.conf import settings
 from django.utils import timezone
 from django.views.decorators.http import require_POST
+from django.db import models
+from django.utils.translation import gettext_lazy as _
 from datetime import date, datetime, timedelta
 import os
 import json
@@ -17,6 +19,53 @@ import uuid
 # part of decoupling accounting logic from the production line.
 from .forms import FinanceRecordForm
 from production_line.utils import get_user_role
+
+
+class FinanceRecord(models.Model):
+    """Single receivable/payable entry used in the accounting dashboard."""
+
+    RECORD_TYPE_CHOICES = [
+        ("receivable", _("بستانکاری")),
+        ("payable", _("بدهکاری")),
+    ]
+
+    entity_name = models.CharField(
+        max_length=255,
+        verbose_name=_("نام شخص/شرکت"),
+    )
+    amount = models.PositiveBigIntegerField(
+        verbose_name=_("مبلغ (ریال)"),
+    )
+    record_type = models.CharField(
+        max_length=20,
+        choices=RECORD_TYPE_CHOICES,
+        verbose_name=_("نوع حساب"),
+    )
+    description = models.TextField(
+        blank=True,
+        verbose_name=_("توضیحات"),
+    )
+    created_at = models.DateTimeField(
+        auto_now_add=True,
+        verbose_name=_("زمان ایجاد"),
+    )
+    updated_at = models.DateTimeField(
+        auto_now=True,
+        verbose_name=_("آخرین ویرایش"),
+    )
+
+    class Meta:
+        app_label = "accounting"
+        verbose_name = _("رکورد مالی")
+        verbose_name_plural = _("رکوردهای مالی")
+        ordering = ["-created_at"]
+        indexes = [
+            models.Index(fields=["created_at"]),
+            models.Index(fields=["record_type"]),
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.entity_name} - {self.amount} - {self.record_type}"
 
 
 def _parse_finance_timestamp(raw_value):
@@ -195,6 +244,100 @@ def _build_finance_series(records, period: str):
     }
 
 
+def _load_legacy_finance_records():
+    """
+    Load legacy JSON-based finance records if the data file exists.
+
+    Comments: This helper keeps backward compatibility with older deployments
+    that stored records in production_line/accounting JSON files. It should be
+    used only as a bootstrap step when the SQL table is still empty.
+    """
+    old_file = os.path.join(settings.BASE_DIR, 'production_line', 'finance_records.json')
+    data_dir = os.path.join(settings.BASE_DIR, 'accounting')
+    data_file = os.path.join(data_dir, 'finance_records.json')
+
+    try:
+        os.makedirs(data_dir, exist_ok=True)
+        if os.path.exists(old_file) and not os.path.exists(data_file):
+            try:
+                os.replace(old_file, data_file)
+            except Exception:
+                with open(old_file, 'r', encoding='utf-8') as src, open(
+                    data_file, 'w', encoding='utf-8'
+                ) as dst:
+                    dst.write(src.read())
+    except Exception:
+        # Ignore filesystem errors; fallback to empty dataset.
+        return []
+
+    try:
+        if os.path.exists(data_file):
+            with open(data_file, 'r', encoding='utf-8') as f:
+                return json.load(f) or []
+    except Exception:
+        return []
+    return []
+
+
+def _bootstrap_legacy_finance_records():
+    """
+    Import legacy JSON records into the FinanceRecord model once.
+
+    Comments: If the SQL table already has rows, this is a no-op. Otherwise we
+    read the legacy JSON payload (if present), normalize it and create model
+    instances so that the dashboard can operate fully on the database.
+    """
+    if FinanceRecord.objects.exists():
+        return
+
+    legacy_records = _load_legacy_finance_records()
+    if not legacy_records:
+        return
+
+    from django.db import transaction
+
+    with transaction.atomic():
+        for rec in legacy_records:
+            entity_name = (rec.get('entity_name') or '').strip()
+            if not entity_name:
+                continue
+            try:
+                raw_amount = rec.get('amount', 0)
+                amount = int(str(raw_amount).replace(',', '').strip() or "0")
+            except Exception:
+                amount = 0
+            record_type = (rec.get('record_type') or '').strip()
+            if record_type not in {'receivable', 'payable'}:
+                continue
+            description = (rec.get('description') or '').strip()
+            obj = FinanceRecord.objects.create(
+                entity_name=entity_name,
+                amount=amount,
+                record_type=record_type,
+                description=description,
+            )
+            created_dt = _parse_finance_timestamp(rec.get('created_at'))
+            if created_dt:
+                try:
+                    if timezone.is_naive(created_dt):
+                        created_dt = timezone.make_aware(
+                            created_dt,
+                            timezone.get_default_timezone(),
+                        )
+                except Exception:
+                    # If conversion fails, keep the default timestamp.
+                    created_dt = None
+            if created_dt:
+                try:
+                    FinanceRecord.objects.filter(pk=obj.pk).update(
+                        created_at=created_dt,
+                        updated_at=created_dt,
+                    )
+                except Exception:
+                    # Do not fail the import on timestamp issues.
+                    continue
+
+
 @login_required
 def dashboard(request):
     """Render the accounting dashboard, allowing managers to view and add finance records."""
@@ -202,106 +345,82 @@ def dashboard(request):
     if get_user_role(request.user) not in {"manager", "accountant"}:
         return HttpResponseForbidden("فقط مدیر می‌تواند این بخش را مشاهده کند.")
 
-    # Location for storing finance records.
-    # Migrate file from production_line to accounting if needed, preserving existing data.
-    old_file = os.path.join(settings.BASE_DIR, 'production_line', 'finance_records.json')
-    data_dir = os.path.join(settings.BASE_DIR, 'accounting')
-    data_file = os.path.join(data_dir, 'finance_records.json')
-    try:
-        # Create target dir
-        os.makedirs(data_dir, exist_ok=True)
-        # If old path exists and new file missing, move it.
-        if os.path.exists(old_file) and not os.path.exists(data_file):
-            try:
-                os.replace(old_file, data_file)
-            except Exception:
-                # Fallback to copy
-                with open(old_file, 'r', encoding='utf-8') as src, open(data_file, 'w', encoding='utf-8') as dst:
-                    dst.write(src.read())
-    except Exception:
-        pass
-
-    # Load existing records from JSON
-    finance_records = []
-    try:
-        if os.path.exists(data_file):
-            with open(data_file, 'r', encoding='utf-8') as f:
-                finance_records = json.load(f) or []
-    except Exception:
-        finance_records = []
-
-    raw_records = [dict(rec) for rec in finance_records]
-
-    ids_updated = False
-    for rec in raw_records:
-        if not rec.get('id'):
-            rec['id'] = uuid.uuid4().hex
-            ids_updated = True
-
-    if ids_updated:
-        try:
-            os.makedirs(os.path.dirname(data_file), exist_ok=True)
-            with open(data_file, 'w', encoding='utf-8') as f:
-                json.dump(raw_records, f, ensure_ascii=False, indent=2)
-        except Exception:
-            pass
-
-    # Sort by created_at descending and annotate a human-readable label
-    enriched_records = []
-    for rec in raw_records:
-        parsed_dt = _parse_finance_timestamp(rec.get('created_at'))
-        enriched_records.append({**rec, 'gregorian_dt': parsed_dt})
-
-    enriched_records = sorted(enriched_records, key=lambda r: r.get('created_at', ''), reverse=True)
-
-    finance_records = []
-    for rec in enriched_records:
-        stripped = {k: v for k, v in rec.items() if k != 'gregorian_dt'}
-        rt = stripped.get('record_type')
-        if rt == 'receivable':
-            stripped['record_type_label'] = 'بستانکاری'
-        elif rt == 'payable':
-            stripped['record_type_label'] = 'بدهکاری'
-        else:
-            stripped['record_type_label'] = rt or ''
-        finance_records.append(stripped)
+    # One-time import from legacy JSON storage (if applicable).
+    _bootstrap_legacy_finance_records()
 
     # Instantiate the form for adding a new record
     form = FinanceRecordForm(request.POST or None)
     if request.method == 'POST' and form.is_valid():
-        record = form.cleaned_data.copy()
-        amount_val = record.get('amount')
+        cleaned = form.cleaned_data.copy()
+        amount_val = cleaned.get('amount')
         if amount_val is not None:
             try:
-                record['amount'] = int(str(amount_val).replace(',', '').strip())
+                amount = int(str(amount_val).replace(',', '').strip())
             except Exception:
-                record['amount'] = 0
-        record['id'] = uuid.uuid4().hex
-        # Add timestamp in Jalali for ordering
-        record['created_at'] = jdatetime.datetime.now().strftime('%Y-%m-%d %H:%M:%S')
-        raw_records.insert(0, record)
-        enriched_records.insert(0, {**record, 'gregorian_dt': _parse_finance_timestamp(record['created_at'])})
-        # Persist back to JSON
-        try:
-            os.makedirs(os.path.dirname(data_file), exist_ok=True)
-            with open(data_file, 'w', encoding='utf-8') as f:
-                json.dump(raw_records, f, ensure_ascii=False, indent=2)
-            messages.success(request, "حساب مالی با موفقیت ثبت شد.")
-        except Exception as e:
-            messages.error(request, f"خطا در ذخیره حساب مالی: {e}")
+                amount = 0
+        else:
+            amount = 0
+        FinanceRecord.objects.create(
+            entity_name=(cleaned.get('entity_name') or '').strip(),
+            amount=amount,
+            record_type=cleaned.get('record_type') or '',
+            description=(cleaned.get('description') or '').strip(),
+        )
+        messages.success(request, "حساب مالی با موفقیت ثبت شد.")
         return redirect('accounting:dashboard')
+
+    # Load records from the database for display and aggregation
+    records = list(FinanceRecord.objects.all().order_by('-created_at'))
+
+    finance_records = []
+    for rec in records:
+        rt = rec.record_type or ''
+        if rt == 'receivable':
+            rt_label = 'بستانکاری'
+        elif rt == 'payable':
+            rt_label = 'بدهکاری'
+        else:
+            rt_label = rt
+        try:
+            created_str = timezone.localtime(rec.created_at).strftime('%Y-%m-%d %H:%M:%S')
+        except Exception:
+            created_str = str(rec.created_at)
+        finance_records.append(
+            {
+                'id': rec.id,
+                'entity_name': rec.entity_name,
+                'amount': rec.amount,
+                'record_type': rt,
+                'record_type_label': rt_label,
+                'description': rec.description,
+                'created_at': created_str,
+            }
+        )
 
     # Aggregate totals for chart
     try:
-        total_receivable = sum(int(rec.get('amount', 0)) for rec in raw_records if rec.get('record_type') == 'receivable')
-        total_payable = sum(int(rec.get('amount', 0)) for rec in raw_records if rec.get('record_type') == 'payable')
+        total_receivable = sum(int(r.amount or 0) for r in records if r.record_type == 'receivable')
+        total_payable = sum(int(r.amount or 0) for r in records if r.record_type == 'payable')
     except Exception:
         total_receivable = 0
         total_payable = 0
 
     selected_period_raw = request.GET.get('period', 'daily')
     selected_period = selected_period_raw if selected_period_raw in {'daily', 'weekly', 'monthly', 'yearly'} else 'daily'
-    series = _build_finance_series(enriched_records, selected_period)
+    series_records = []
+    for rec in records:
+        try:
+            gdt = timezone.localtime(rec.created_at)
+        except Exception:
+            gdt = rec.created_at
+        series_records.append(
+            {
+                'amount': rec.amount,
+                'record_type': rec.record_type,
+                'gregorian_dt': gdt,
+            }
+        )
+    series = _build_finance_series(series_records, selected_period)
 
     initial_payload = {
         'chart': {
@@ -354,39 +473,18 @@ def update_finance_record(request):
     except Exception:
         return JsonResponse({'ok': False, 'error': 'درخواست نامعتبر است.'}, status=400)
 
-    record_id = (payload.get('id') or '').strip()
-    if not record_id:
+    record_id_raw = (payload.get('id') or '').strip()
+    if not record_id_raw:
         return JsonResponse({'ok': False, 'error': 'شناسه رکورد ارسال نشده است.'}, status=400)
 
-    # Use accounting-local JSON file; migrate from old location if needed
-    old_file = os.path.join(settings.BASE_DIR, 'production_line', 'finance_records.json')
-    data_dir = os.path.join(settings.BASE_DIR, 'accounting')
-    data_file = os.path.join(data_dir, 'finance_records.json')
     try:
-        os.makedirs(data_dir, exist_ok=True)
-        if os.path.exists(old_file) and not os.path.exists(data_file):
-            try:
-                os.replace(old_file, data_file)
-            except Exception:
-                with open(old_file, 'r', encoding='utf-8') as src, open(data_file, 'w', encoding='utf-8') as dst:
-                    dst.write(src.read())
+        record_id = int(record_id_raw)
     except Exception:
-        pass
-    raw_records = []
+        return JsonResponse({'ok': False, 'error': 'شناسه رکورد نامعتبر است.'}, status=400)
+
     try:
-        if os.path.exists(data_file):
-            with open(data_file, 'r', encoding='utf-8') as f:
-                raw_records = json.load(f) or []
-    except Exception:
-        raw_records = []
-
-    target = None
-    for rec in raw_records:
-        if str(rec.get('id')) == record_id:
-            target = rec
-            break
-
-    if target is None:
+        target = FinanceRecord.objects.get(pk=record_id)
+    except FinanceRecord.DoesNotExist:
         return JsonResponse({'ok': False, 'error': 'رکورد یافت نشد.'}, status=404)
 
     entity_name = (payload.get('entity_name') or '').strip()
@@ -405,35 +503,40 @@ def update_finance_record(request):
     if record_type not in {'receivable', 'payable'}:
         return JsonResponse({'ok': False, 'error': 'نوع حساب نامعتبر است.'}, status=400)
 
-    target.update({
-        'entity_name': entity_name,
-        'amount': amount,
-        'record_type': record_type,
-        'description': description,
-    })
-
+    target.entity_name = entity_name
+    target.amount = amount
+    target.record_type = record_type
+    target.description = description
     try:
-        os.makedirs(os.path.dirname(data_file), exist_ok=True)
-        with open(data_file, 'w', encoding='utf-8') as f:
-            json.dump(raw_records, f, ensure_ascii=False, indent=2)
+        target.save(update_fields=['entity_name', 'amount', 'record_type', 'description', 'updated_at'])
     except Exception as exc:
         return JsonResponse({'ok': False, 'error': f'خطا در ذخیره: {exc}'}, status=500)
 
-    enriched_records = []
-    for rec in raw_records:
-        parsed_dt = _parse_finance_timestamp(rec.get('created_at'))
-        enriched_records.append({**rec, 'gregorian_dt': parsed_dt})
+    records = list(FinanceRecord.objects.all().order_by('-created_at'))
 
     try:
-        total_receivable = sum(int(rec.get('amount', 0)) for rec in raw_records if rec.get('record_type') == 'receivable')
-        total_payable = sum(int(rec.get('amount', 0)) for rec in raw_records if rec.get('record_type') == 'payable')
+        total_receivable = sum(int(r.amount or 0) for r in records if r.record_type == 'receivable')
+        total_payable = sum(int(r.amount or 0) for r in records if r.record_type == 'payable')
     except Exception:
         total_receivable = 0
         total_payable = 0
 
     selected_period_raw = payload.get('period') or 'daily'
     selected_period = selected_period_raw if selected_period_raw in {'daily', 'weekly', 'monthly', 'yearly'} else 'daily'
-    series = _build_finance_series(enriched_records, selected_period)
+    series_records = []
+    for rec in records:
+        try:
+            gdt = timezone.localtime(rec.created_at)
+        except Exception:
+            gdt = rec.created_at
+        series_records.append(
+            {
+                'amount': rec.amount,
+                'record_type': rec.record_type,
+                'gregorian_dt': gdt,
+            }
+        )
+    series = _build_finance_series(series_records, selected_period)
 
     record_type_label = 'بستانکاری' if record_type == 'receivable' else 'بدهکاری'
 
@@ -441,7 +544,7 @@ def update_finance_record(request):
         {
             'ok': True,
             'record': {
-                'id': record_id,
+                'id': target.id,
                 'entity_name': entity_name,
                 'amount': amount,
                 'record_type': record_type,
@@ -482,42 +585,25 @@ def bulk_delete_records(request):
         messages.warning(request, "هیچ ردیفی انتخاب نشده است.")
         return redirect('accounting:dashboard')
 
-    # Load JSON from accounting path (migrating if necessary)
-    old_file = os.path.join(settings.BASE_DIR, 'production_line', 'finance_records.json')
-    data_dir = os.path.join(settings.BASE_DIR, 'accounting')
-    data_file = os.path.join(data_dir, 'finance_records.json')
     try:
-        os.makedirs(data_dir, exist_ok=True)
-        if os.path.exists(old_file) and not os.path.exists(data_file):
-            try:
-                os.replace(old_file, data_file)
-            except Exception:
-                with open(old_file, 'r', encoding='utf-8') as src, open(data_file, 'w', encoding='utf-8') as dst:
-                    dst.write(src.read())
+        id_ints = [int(str(x).strip()) for x in ids if str(x).strip()]
     except Exception:
-        pass
+        messages.error(request, "شناسه رکورد نامعتبر است.")
+        return redirect('accounting:dashboard')
 
-    raw_records = []
-    try:
-        if os.path.exists(data_file):
-            with open(data_file, 'r', encoding='utf-8') as f:
-                raw_records = json.load(f) or []
-    except Exception:
-        raw_records = []
+    if not id_ints:
+        messages.warning(request, "هیچ ردیفی انتخاب نشده است.")
+        return redirect('accounting:dashboard')
 
-    before = len(raw_records)
-    id_set = set(str(x) for x in ids)
-    filtered = [rec for rec in raw_records if str(rec.get('id')) not in id_set]
-
-    try:
-        with open(data_file, 'w', encoding='utf-8') as f:
-            json.dump(filtered, f, ensure_ascii=False, indent=2)
-        removed = before - len(filtered)
-        if removed:
-            messages.success(request, f"{removed} رکورد حذف شد.")
-        else:
+    qs = FinanceRecord.objects.filter(pk__in=id_ints)
+    before = qs.count()
+    deleted, _ = qs.delete()
+    if deleted:
+        messages.success(request, f"{deleted} رکورد حذف شد.")
+    else:
+        if before:
             messages.info(request, "رکوردی حذف نشد.")
-    except Exception as exc:
-        messages.error(request, f"خطا در حذف: {exc}")
+        else:
+            messages.warning(request, "هیچ رکوردی یافت نشد.")
 
     return redirect('accounting:dashboard')

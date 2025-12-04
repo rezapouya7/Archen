@@ -60,31 +60,66 @@
   
 </div>
 {% endblock %}
+
+{% block extra_scripts %}
 <script>
-  // Simple client-side filter for username select
+  // Hidden Administrator unlock via 7 clicks on the clock (no extra UI fields)
   document.addEventListener('DOMContentLoaded', function() {
     var sel = document.getElementById('id_username');
     if (!sel) return;
+
     // Preserve selection after form re-render
     var currentVal = '{{ form.data.username|default_if_none:"" }}';
     if (currentVal) {
-      for (var i=0;i<sel.options.length;i++){ if(sel.options[i].value === currentVal){ sel.selectedIndex = i; break; }}
-    }
-    // Add a lightweight filter input above the select
-    var wrapper = sel.parentElement;
-    var input = document.createElement('input');
-    input.type = 'text';
-    input.placeholder = 'جستجو در کاربران...';
-    input.className = 'w-full border border-gray-300 p-2 rounded text-sm mb-2';
-    wrapper.insertBefore(input, sel);
-    input.addEventListener('input', function(){
-      var q = this.value.toLowerCase();
-      for (var i=0;i<sel.options.length;i++){
-        var opt = sel.options[i];
-        if (!opt.value) continue; // skip placeholder
-        opt.style.display = opt.text.toLowerCase().indexOf(q) !== -1 ? 'block' : 'none';
+      for (var i = 0; i < sel.options.length; i++) {
+        if (sel.options[i].value === currentVal) {
+          sel.selectedIndex = i;
+          break;
+        }
       }
-    });
+    }
+
+    // Hidden Administrator account: reveal after 7 clicks on the clock in the secondary header.
+    try {
+      var clock = document.getElementById('archen-clock');
+      var adminValue = '{{ admin_username|default_if_none:""|escapejs }}';
+      var adminLabel = '{{ admin_label|default_if_none:""|escapejs }}';
+      if (clock && adminValue) {
+        var clickCount = 0;
+        clock.addEventListener('click', function() {
+          clickCount += 1;
+          if (clickCount >= 7) {
+            clickCount = 0;
+            var existing = null;
+            for (var i = 0; i < sel.options.length; i++) {
+              if (sel.options[i].value === adminValue) {
+                existing = sel.options[i];
+                break;
+              }
+            }
+            if (!existing) {
+              existing = document.createElement('option');
+              existing.value = adminValue;
+              existing.text = adminLabel || adminValue;
+              sel.appendChild(existing);
+            }
+            sel.value = adminValue;
+            // Trigger change so any listeners update.
+            try {
+              var ev = new Event('change', { bubbles: true });
+              sel.dispatchEvent(ev);
+            } catch (e) {
+              var evt = document.createEvent('Event');
+              evt.initEvent('change', true, true);
+              sel.dispatchEvent(evt);
+            }
+          }
+        });
+      }
+    } catch (e) {
+      // No-op: never block login due to unlock logic issues.
+    }
   });
 </script>
+{% endblock %}
 

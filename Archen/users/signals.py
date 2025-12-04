@@ -2,7 +2,10 @@
 
 from __future__ import annotations
 
+from django.contrib.auth import get_user_model
 from django.contrib.auth.signals import user_logged_in, user_logged_out
+from django.db.models.signals import post_migrate
+from django.db.utils import OperationalError, ProgrammingError
 from django.dispatch import receiver
 from django.utils import timezone
 
@@ -65,6 +68,90 @@ def _parse_user_agent(ua: str | None) -> tuple[str, str, str]:
         browser = ""
 
     return device, os, browser
+
+
+@receiver(post_migrate)
+def ensure_core_admin_user(sender, **kwargs):
+    """
+    Ensure that the dedicated Administrator superuser exists and demote the
+    legacy superuser account for Hamidreza to a normal manager-level user.
+    This hook is idempotent and runs after users app migrations.
+    """
+    app_label = getattr(sender, "label", "")
+    if app_label != "users":
+        return
+
+    try:
+        User = get_user_model()
+    except Exception:
+        return
+
+    try:
+        admin_user, created = User.objects.get_or_create(
+            username="Administrator",
+            defaults={
+                "full_name": "ادمین",
+                "role": "admin",
+                "is_superuser": True,
+                "is_staff": True,
+                "is_active": True,
+            },
+        )
+    except (OperationalError, ProgrammingError):
+        # Tables are not ready yet; skip silently.
+        return
+    except Exception:
+        return
+
+    # Set the initial password only when the account is first created.
+    if created:
+        try:
+            admin_user.set_password("@rch3n#1404")
+            admin_user.save()
+        except Exception:
+            # Avoid breaking migrations if password hashing fails unexpectedly.
+            pass
+    else:
+        changed = False
+        if not admin_user.is_superuser:
+            admin_user.is_superuser = True
+            changed = True
+        if not admin_user.is_staff:
+            admin_user.is_staff = True
+            changed = True
+        if not admin_user.is_active:
+            admin_user.is_active = True
+            changed = True
+        if not getattr(admin_user, "full_name", ""):
+            admin_user.full_name = "ادمین"
+            changed = True
+        if getattr(admin_user, "role", "") != "admin":
+            admin_user.role = "admin"
+            changed = True
+        if changed:
+            try:
+                admin_user.save()
+            except Exception:
+                pass
+
+    # Demote the existing Hamidreza superuser account to a normal manager.
+    try:
+        hamid = (
+            User.objects.filter(full_name="حمیدرضا نجاری", is_superuser=True)
+            .exclude(username="Administrator")
+            .first()
+        )
+        if hamid:
+            hamid.is_superuser = False
+            # Keep staff status so the user can still access the admin UI.
+            if not hamid.is_staff:
+                hamid.is_staff = True
+            if getattr(hamid, "role", "") != "manager":
+                hamid.role = "manager"
+            hamid.save(update_fields=["is_superuser", "is_staff", "role"])
+    except Exception:
+        # Never block migrations because of data adjustment issues.
+        pass
 
 
 @receiver(user_logged_in)

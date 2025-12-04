@@ -7,6 +7,7 @@ from django.utils import timezone
 
 class CustomUser(AbstractUser):
     ROLE_CHOICES = [
+        ('admin', 'ادمین'),
         ('manager', 'مدیر'),
         ('seller', 'فروشنده'),
         ('accountant', 'حسابدار'),

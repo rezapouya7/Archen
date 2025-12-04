@@ -116,7 +116,8 @@ class CustomUserCreationForm(TailwindFormMixin, forms.ModelForm):
             # Remove any blank choice inserted by Django and prepend a single descriptive placeholder.
             existing = list(self.fields["role"].choices)
             # Keep only non-empty choices (code is not blank)
-            filtered = [(code, label) for code, label in existing if code]
+            # Exclude the dedicated admin role from manual creation; it is managed by signals.
+            filtered = [(code, label) for code, label in existing if code and code != "admin"]
             # Prepend our own placeholder as the sole empty option
             self.fields["role"].choices = [("", "انتخاب نقش")] + filtered
 
@@ -183,8 +184,28 @@ class CustomUserChangeForm(TailwindFormMixin, forms.ModelForm):
             self.fields["role"].error_messages.update({"required": "لطفاً نقش را انتخاب کنید."})
             # Remove any blank choice inserted by Django and prepend a single descriptive placeholder.
             existing = list(self.fields["role"].choices)
-            filtered = [(code, label) for code, label in existing if code]
+            instance = getattr(self, "instance", None)
+            current_role = getattr(instance, "role", None)
+            # Exclude admin role except for the dedicated Administrator account itself.
+            filtered = [
+                (code, label)
+                for code, label in existing
+                if code and (code != "admin" or code == current_role)
+            ]
             self.fields["role"].choices = [("", "انتخاب نقش")] + filtered
+        # Make the dedicated Administrator account's password fields read‑only.
+        instance = getattr(self, "instance", None)
+        if instance is not None and getattr(instance, "username", "") == "Administrator":
+            # Lock password fields, role and username for the dedicated Administrator account.
+            for name in ("username", "password1", "password2", "role"):
+                field = self.fields.get(name)
+                if not field:
+                    continue
+                field.disabled = True
+                css_classes = field.widget.attrs.get("class", "")
+                extra = "opacity-50 cursor-not-allowed"
+                if extra not in css_classes:
+                    field.widget.attrs["class"] = (css_classes + " " + extra).strip()
 
     def clean(self):
         cleaned = super().clean()
@@ -196,7 +217,11 @@ class CustomUserChangeForm(TailwindFormMixin, forms.ModelForm):
 
     def save(self, commit=True):
         user = super().save(commit=False)
-        p1 = self.cleaned_data.get("password1")
+        # Never change the password of the dedicated Administrator account via this form.
+        if getattr(user, "username", "") == "Administrator":
+            p1 = None
+        else:
+            p1 = self.cleaned_data.get("password1")
         if p1:
             user.set_password(p1)
         if commit:

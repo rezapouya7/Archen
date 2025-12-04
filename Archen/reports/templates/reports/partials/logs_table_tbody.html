@@ -1,0 +1,31 @@
+{# PATH: /Archen/reports/templates/reports/partials/logs_table_tbody.html #}
+{# Tbody content for the registered logs table in reports dashboard. #}
+{% for l in logs %}
+  <!-- English: Make the whole row selectable to wire export buttons to the selected record -->
+  <tr class="hover:bg-gray-50" data-section="{{ l.section }}" data-log-id="{{ l.id }}" data-user-id="{{ l.user.id }}" data-model="{{ l.model|default:'' }}" data-jdate="{{ l.jdate }}">
+    <td class="p-2 border border-gray-300 text-center">{{ l.job.job_number|default:'' }}</td>
+    <!-- English: Only show section display; column header renamed to 'واحد' per request -->
+    <td class="p-2 border border-gray-300 text-center">{{ l.get_section_display }}</td>
+    <td class="p-2 border border-gray-300 text-center">{{ l.user.full_name|default:l.user.username }}</td>
+    <td class="p-2 border border-gray-300 text-center">{{ l.model|default:'' }}</td>
+    <td class="p-2 border border-gray-300 text-center">{% if l.part %}{{ l.part.name }}{% elif l.product %}{{ l.product.name }}{% else %}{% endif %}</td>
+    <td class="p-2 border border-gray-300 text-center">
+      {# English: For product logs, count is always 1; place it in produced when not scrap, else leave blank. For parts, show recorded quantity (blank if 0). #}
+      {% if l.product and not l.part %}
+        {% if l.is_scrap %}{% else %}1{% endif %}
+      {% else %}
+        {% if l.produced_qty %}{{ l.produced_qty }}{% endif %}
+      {% endif %}
+    </td>
+    <td class="p-2 border border-gray-300 text-center">
+      {# English: For product logs, show 1 in scrap column only if scrap; otherwise leave blank. For parts, show recorded scrap quantity (blank if 0). #}
+      {% if l.product and not l.part %}
+        {% if l.is_scrap %}1{% else %}{% endif %}
+      {% else %}
+        {% if l.scrap_qty %}{{ l.scrap_qty }}{% endif %}
+      {% endif %}
+    </td>
+    <td class="p-2 border border-gray-300 text-center"><span class="num-ltr">{{ l.jdate }}</span> <span class="num-ltr">{{ l.logged_at|date:"H:i" }}</span></td>
+  </tr>
+{% endfor %}
+

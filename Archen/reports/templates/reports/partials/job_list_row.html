@@ -1,0 +1,29 @@
+{# PATH: /Archen/reports/templates/reports/partials/job_list_row.html #}
+{# Single job row used in reports dashboard job list and AJAX search results. #}
+<tr class="text-center border-b job-row cursor-pointer"
+    data-job-number="{{ j.job_number }}"
+    data-job-label="{{ j.job_label }}">
+  <td class="p-2">
+    <span class="font-bold num-ltr">{{ j.job_number }}</span>
+  </td>
+  <td class="p-2">
+    {% if j.job_label == 'in_progress' %}
+      <span class="px-2 py-1 rounded text-white bg-gray-500 text-[11px] sm:text-xs">در حال ساخت</span>
+    {% elif j.job_label == 'completed' %}
+      <span class="px-2 py-1 rounded text-white bg-green-400 text-[11px] sm:text-xs">تولید شده</span>
+    {% elif j.job_label == 'scrapped' %}
+      <span class="px-2 py-1 rounded text-white bg-red-600 text-[11px] sm:text-xs">اسقاط</span>
+    {% elif j.job_label == 'warranty' %}
+      <span class="px-2 py-1 rounded text-black bg-yellow-300 text-[11px] sm:text-xs">گارانتی</span>
+    {% elif j.job_label == 'repaired' %}
+      <span class="px-2 py-1 rounded text-white bg-blue-600 text-[11px] sm:text-xs">تعمیرات</span>
+    {% elif j.job_label == 'deposit' %}
+      <span class="px-2 py-1 rounded text-white" style="background-color:#8B4513">امانی</span>
+    {% else %}
+      <span class="px-2 py-1 rounded text-white bg-gray-400 text-[11px] sm:text-xs">{{ j.get_job_label_display }}</span>
+    {% endif %}
+  </td>
+  <td class="p-2">{{ j.product.product_model.name|default:"-" }}</td>
+  <td class="p-2">{{ j.product.name|default:"-" }}</td>
+</tr>
+

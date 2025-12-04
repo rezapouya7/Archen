@@ -1,0 +1,148 @@
+<!-- PATH: /Archen/reports/templates/reports/partials/user_insights_section.html -->
+{% load jalali_filters %}
+<style>
+  .glass-card {background: linear-gradient(135deg, rgba(255,255,255,0.9), rgba(255,255,255,0.78)); box-shadow: 0 10px 30px rgba(0,0,0,0.08), inset 0 1px 0 rgba(255,255,255,0.4); border: 1px solid rgba(255,255,255,0.55); backdrop-filter: blur(10px);}
+  .badge-live { background: linear-gradient(90deg,#22c55e,#16a34a); }
+  .badge-off { background: linear-gradient(90deg,#94a3b8,#cbd5e1); }
+  .ip-cell { font-family: "Courier New", monospace; direction: ltr; unicode-bidi: plaintext; text-align: center; font-variant-numeric: tabular-nums; }
+</style>
+<div class="mt-10" id="user-insights">
+  <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+    <div>
+      <div class="text-xs text-gray-500">فقط کاربرانی که امروز لاگین داشته‌اند</div>
+      <div class="text-lg font-black text-gray-800">لیست ورودهای امروز ({{ today|to_jalali:"%Y/%m/%d" }})</div>
+    </div>
+  </div>
+
+  {% if missing_tables %}
+  <div class="rounded-xl border border-amber-300 bg-amber-50 text-amber-900 px-4 py-3 flex items-start gap-2 mb-4">
+    <svg class="w-5 h-5 mt-0.5 text-amber-600" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2 1 21h22L12 2Zm0 6 6.93 12H5.07L12 8Zm-1 3v4h2v-4h-2Zm0 5v2h2v-2h-2Z"/></svg>
+    <div class="text-sm leading-6">
+      برای ثبت نشست و فعالیت مدیران، ابتدا مایگریشن جدید کاربران را اعمال کنید:
+      <code class="bg-white/70 px-2 py-1 rounded border border-amber-200">python manage.py migrate</code>
+    </div>
+  </div>
+  {% endif %}
+
+  <div class="glass-card rounded-2xl p-4 mb-6">
+    <div class="flex items-center justify-between mb-3">
+      <div class="text-sm font-black text-gray-800">ورودهای امروز</div>
+      <span class="text-xs px-3 py-1 rounded-full bg-blue-50 text-blue-700 border border-blue-200">تعداد: {{ stats.logins_today }}</span>
+    </div>
+    <div class="overflow-auto">
+      <table class="min-w-full text-sm border border-gray-200">
+        <thead class="bg-gray-50 text-xs">
+          <tr>
+            <th class="p-2 border text-center">نام و نام خانوادگی</th>
+            <th class="p-2 border text-center">آخرین ورود</th>
+            <th class="p-2 border text-center">آخرین خروج</th>
+            <th class="p-2 border text-center">وضعیت فعلی</th>
+            <th class="p-2 border text-center">IP</th>
+            <th class="p-2 border text-center">دستگاه</th>
+            <th class="p-2 border text-center">مرورگر</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in login_rows %}
+          <tr class="border-b text-center">
+            <td class="p-2 border">{{ row.user.full_name }}</td>
+            <td class="p-2 border">{{ row.login_str|default:"-" }}</td>
+            <td class="p-2 border">{{ row.logout_str|default:"-" }}</td>
+            <td class="p-2 border">
+              {% if row.is_active %}
+                <span class="text-xs text-white font-bold px-2 py-1 rounded-full badge-live">آنلاین</span>
+              {% else %}
+                <span class="text-xs text-gray-800 font-bold px-2 py-1 rounded-full badge-off">آفلاین</span>
+              {% endif %}
+            </td>
+            <td class="p-2 border"><span class="ip-cell" lang="en">{{ row.ip|default:"-" }}</span></td>
+            <td class="p-2 border">{{ row.device|default:"-" }}</td>
+            <td class="p-2 border">{{ row.browser|default:"-" }}</td>
+          </tr>
+          {% empty %}
+          <tr><td colspan="7" class="p-3 text-center text-gray-500 text-sm">امروز لاگینی ثبت نشده است.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-1 xl:grid-cols-3 gap-4">
+    <div class="xl:col-span-2 glass-card rounded-2xl p-4">
+      <div class="flex items-center justify-between mb-3">
+        <div>
+          <div class="text-xs text-gray-500">تعداد کارهای ثبت‌شده توسط هر کاربر (امروز)</div>
+          <div class="text-lg font-black text-gray-800">ثبت تولید بر اساس کاربر</div>
+        </div>
+        <span class="text-xs px-3 py-1 rounded-full bg-teal-50 text-teal-700 font-bold">کل: {{ total_tasks_today }}</span>
+      </div>
+      <div class="space-y-3">
+        {% for item in tasks_by_user %}
+        <div class="rounded-xl border border-gray-200/70 p-3 bg-white/70">
+          <div class="flex items-center justify-between text-sm mb-2">
+            <div class="font-bold text-gray-900">{{ item.user__full_name }}</div>
+            <span class="text-xs px-2 py-0.5 rounded-full bg-gray-100 text-gray-700 border">{{ item.role_label|default:"-" }}</span>
+          </div>
+          <div class="flex items-center gap-3">
+            <div class="flex-1">
+              <div class="flex items-center justify-between text-[11px] text-gray-600 mb-1">
+                <span>سهم امروز</span>
+                <span class="font-bold text-gray-800">{{ item.percent }}%</span>
+              </div>
+              <div class="h-2 rounded-full bg-white/50 overflow-hidden">
+                <div class="h-full bg-gradient-to-l from-teal-400 to-emerald-500" style="width: {{ item.percent }}%;"></div>
+              </div>
+            </div>
+            <div class="w-14 text-center text-sm font-black text-teal-800">{{ item.count }}</div>
+          </div>
+        </div>
+        {% empty %}
+        <div class="text-sm text-gray-600 bg-white/70 border border-dashed border-gray-300 rounded-xl p-4 text-center">
+          امروز کار ثبت نشده است.
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+    <div class="glass-card rounded-2xl p-4 flex flex-col gap-4">
+      <div>
+        <div class="text-xs text-gray-500">خلاصه عملیات مدیران</div>
+        <div class="text-lg font-black text-gray-800">بازدید و ویرایش صفحات</div>
+      </div>
+      <div class="space-y-3">
+        {% for item in manager_activity %}
+        <div class="rounded-lg border border-gray-200/80 bg-white/70 p-3">
+          <div class="flex items-center justify-between">
+            <div class="font-bold text-gray-900">{{ item.user__full_name }}</div>
+            <span class="text-[11px] text-gray-500">{{ item.last_action_str|default:"-" }}</span>
+          </div>
+          <div class="grid grid-cols-2 gap-2 text-center text-[11px] mt-2">
+            <div class="rounded-lg bg-emerald-50 text-emerald-700 font-bold py-1">بازدید {{ item.views }}</div>
+            <div class="rounded-lg bg-amber-50 text-amber-700 font-bold py-1">ویرایش {{ item.edits }}</div>
+          </div>
+        </div>
+        {% empty %}
+        <div class="text-xs text-gray-600">امروز فعالیتی برای مدیران ثبت نشده است.</div>
+        {% endfor %}
+      </div>
+      <div class="border-t border-gray-200 pt-3">
+        <div class="text-xs text-gray-500 mb-2 font-bold">آخرین اقدامات امروز</div>
+        <div class="space-y-2 max-h-60 overflow-auto pr-1">
+          {% for log in recent_actions %}
+            <div class="text-[11px] bg-white/60 border border-gray-200 rounded-lg p-2">
+              <div class="flex items-center justify-between">
+                <span class="font-bold text-gray-800">{{ log.user.full_name }}</span>
+                <span class="text-gray-500">{{ log.created_str|default:"-" }}</span>
+              </div>
+              <div class="flex items-center justify-between mt-1 text-gray-600">
+                <span class="px-2 py-0.5 rounded-full bg-gray-100 text-gray-700 border text-[10px]">{{ log.action }}</span>
+                <span class="text-[10px] text-gray-500 truncate max-w-[12rem]">{{ log.path_display }}</span>
+              </div>
+            </div>
+          {% empty %}
+            <div class="text-xs text-gray-600">موردی ثبت نشده است.</div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

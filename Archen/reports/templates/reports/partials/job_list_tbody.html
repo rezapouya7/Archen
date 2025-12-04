@@ -1,0 +1,13 @@
+{# PATH: /Archen/reports/templates/reports/partials/job_list_tbody.html #}
+{# Tbody content for the jobs list in reports dashboard (limited or full). #}
+{% for j in jobs %}
+  {% include "reports/partials/job_list_row.html" with j=j %}
+{% empty %}
+  <tr>
+    <td colspan="4" class="p-4 text-center text-gray-500">شماره کاری ثبت نشده است.</td>
+  </tr>
+{% endfor %}
+<tr id="jobFilterEmptyRow" class="hidden">
+  <td colspan="4" class="px-2 py-3 text-center text-gray-500 text-sm">شماره کاری با این وضعیت یافت نشد.</td>
+</tr>
+

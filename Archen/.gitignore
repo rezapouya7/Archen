@@ -6,3 +6,22 @@ staticfiles/
 media/
 *.sqlite3
 *.log
+
+# Python tooling
+.mypy_cache/
+.pytest_cache/
+.coverage
+*.egg-info/
+dist/
+build/
+
+# Node / frontend
+node_modules/
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+
+# Local env files
+.env

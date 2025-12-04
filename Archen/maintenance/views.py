@@ -379,30 +379,14 @@ def restore_inventory(request):
     return redirect('maintenance:maintenance')
 
 
-# Accounting: JSON file at production_line/finance_records.json
+# Accounting: FinanceRecord model (accounting app)
 @login_required
 def backup_accounting(request):
     if get_user_role(request.user) != "manager":
         return HttpResponseForbidden("فقط مدیر می‌تواند این بخش را مشاهده کند.")
-    from django.conf import settings
-    data_file = os.path.join(settings.BASE_DIR, 'production_line', 'finance_records.json')
-    payload = '[]'
-    try:
-        if os.path.exists(data_file):
-            with open(data_file, 'r', encoding='utf-8') as f:
-                # Validate JSON to avoid sending corrupt data
-                payload_json = json.load(f)
-                payload = json.dumps(payload_json, ensure_ascii=False, indent=2)
-    except Exception:
-        payload = '[]'
-    filename = _dated_filename('پشتیبان-حسابداری')
-    response = HttpResponse(payload, content_type='application/json; charset=utf-8')
-    try:
-        from urllib.parse import quote
-        response['Content-Disposition'] = f"attachment; filename*=utf-8''{quote(filename)}"
-    except Exception:
-        response['Content-Disposition'] = f'attachment; filename="{filename}"'
-    return response
+    models = ['accounting.FinanceRecord']
+    # Persian filename: 'پشتیبان-حسابداری_YYYY-MM-DD_HH-MM-SS.json'
+    return _dump_models_as_response(models, 'پشتیبان-حسابداری')
 
 
 @login_required
@@ -412,26 +396,9 @@ def restore_accounting(request):
         return HttpResponseForbidden("فقط مدیر می‌تواند این بخش را انجام دهد.")
     if request.method != 'POST':
         return redirect('maintenance:maintenance')
-    uploaded_file = request.FILES.get('file') or request.FILES.get('backup_file')
-    if not uploaded_file:
-        messages.warning(request, "هیچ فایلی برای بارگذاری انتخاب نشده است.")
-        return redirect('maintenance:maintenance')
-    try:
-        data = uploaded_file.read()
-        # Validate JSON
-        try:
-            parsed = json.loads(data.decode('utf-8'))
-        except Exception as e:
-            messages.error(request, f"فایل JSON نامعتبر است: {e}")
-            return redirect('maintenance:maintenance')
-        from django.conf import settings
-        data_file = os.path.join(settings.BASE_DIR, 'production_line', 'finance_records.json')
-        os.makedirs(os.path.dirname(data_file), exist_ok=True)
-        with open(data_file, 'w', encoding='utf-8') as f:
-            json.dump(parsed, f, ensure_ascii=False, indent=2)
-        messages.success(request, "پشتیبان حسابداری با موفقیت بارگذاری شد.")
-    except Exception as exc:
-        messages.error(request, f"خطا در ذخیره فایل: {exc}")
+    ok, err = _restore_from_upload(request, "پشتیبان حسابداری با موفقیت بارگذاری شد.")
+    if not ok and err:
+        messages.error(request, err)
     return redirect('maintenance:maintenance')
 
 

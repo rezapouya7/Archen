@@ -28,14 +28,14 @@ SELECT_CLS = (
 
 
 class FinanceRecordForm(forms.Form):
-    """A non‑model form for capturing a single financial record.
+    """Form for capturing a single financial record.
 
     Each record tracks the entity name, the monetary amount, the type of
     account (receivable or payable) and an optional description.  The form
-    does not persist data to the database; persistence is handled by the
-    accounting views (see accounting/views.py) which store records in a
-    JSON file.  This design avoids unnecessary model migrations and keeps
-    accounting lightweight while requirements are minimal.
+    is kept as a plain ``Form`` rather than a ``ModelForm`` so that the
+    view layer remains in full control of how values are normalized and
+    stored in the underlying ``FinanceRecord`` model (for example, turning
+    decimals into integer Rial amounts).
     """
 
     entity_name = forms.CharField(

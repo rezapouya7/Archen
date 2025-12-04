@@ -4,6 +4,8 @@ from django.contrib.auth.models import Group
 from .models import ROLE_TO_SECTION, SectionChoices
 PERSIAN_ROLE_TO_SLUG = {
     # Managers and accounting
+    "ادمین": "manager",
+    "admin": "manager",
     "مدیر": "manager",
     "حسابدار": "accountant",
     # Workshop roles

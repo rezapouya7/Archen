@@ -38,6 +38,7 @@ from inventory.forms import ProductForm
 import json
 from decimal import Decimal, InvalidOperation
 from production_line.models import ProductStock
+from production_line.utils import get_user_role
 
 # ----------------------------------
 # Access control (manager-only)
@@ -59,8 +60,10 @@ def _explain_protect_error(e: ProtectedError) -> str:
     return "این مورد در بخش‌های دیگری استفاده شده و حذف آن باعث شکستن روابط می‌شود."
 
 def is_manager(user):
-    """Allow access only to authenticated users with role=='manager'."""
-    return user.is_authenticated and getattr(user, 'role', '') == 'manager'
+    """Allow access only to authenticated users with canonical manager role."""
+    if not getattr(user, "is_authenticated", False):
+        return False
+    return get_user_role(user) == "manager"
 
 
 def _build_xlsx_response(sheet_title: str, report_title: str, headers: List[str], rows: List[List[object]],

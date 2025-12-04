@@ -16,6 +16,7 @@ from django.contrib.auth.views import LoginView
 from django.conf import settings
 from django.http import JsonResponse, HttpResponse, HttpResponseServerError
 from django.db.models import Q
+from production_line.utils import get_user_role
 
 
 class RememberLoginView(LoginView):
@@ -28,8 +29,12 @@ class RememberLoginView(LoginView):
     def get_context_data(self, **kwargs):
         ctx = super().get_context_data(**kwargs)
         # Only include active users in the username dropdown
-        # Comment: Exclude inactive users so they do not appear in the list
-        users = CustomUser.objects.filter(is_active=True).order_by('full_name', 'username')
+        # Comment: Exclude inactive users and the dedicated Administrator account from the public list
+        users = (
+            CustomUser.objects.filter(is_active=True)
+            .exclude(username="Administrator")
+            .order_by('full_name', 'username')
+        )
         options = []
         for u in users:
             # Compose label with full name and localized role display
@@ -37,6 +42,9 @@ class RememberLoginView(LoginView):
             label = f"{u.full_name or u.username} - {role_display}"
             options.append((u.username, label))
         ctx['login_user_options'] = options
+        # Expose dedicated admin account meta so the template script can reveal it on demand.
+        ctx['admin_username'] = "Administrator"
+        ctx['admin_label'] = "ادمین - Administrator"
         return ctx
 
     def dispatch(self, request, *args, **kwargs):
@@ -80,7 +88,10 @@ class RememberLoginView(LoginView):
 
 
 def is_manager(user):
-    return user.is_authenticated and getattr(user, 'role', None) == 'manager'
+    """Allow access to manager‑level users (including the dedicated admin role)."""
+    if not getattr(user, "is_authenticated", False):
+        return False
+    return get_user_role(user) == "manager"
 
 
 def _build_xlsx_response(sheet_title, report_title, headers, rows, filename, column_widths=None):
@@ -114,7 +125,7 @@ def user_list_view(request):
     enumerated via ``role_choices`` for use as filter options.  The
     number of active users is also computed for display.
     """
-    qs = CustomUser.objects.all().order_by('-id')
+    qs = CustomUser.objects.exclude(username="Administrator").order_by('-id')
     # Retrieve the selected role from the query string.  Blank means all roles.
     selected_role = (request.GET.get('role') or '').strip()
     search_query = (request.GET.get('search') or '').strip()
@@ -129,7 +140,10 @@ def user_list_view(request):
     active_users_count = qs.filter(is_active=True).count()
     # All possible role choices for the filter dropdown
     role_field = CustomUser._meta.get_field('role')
-    role_choices = sorted(list(role_field.choices), key=lambda x: x[1])
+    role_choices = sorted(
+        [(code, label) for code, label in role_field.choices if code and code != "admin"],
+        key=lambda x: x[1],
+    )
     context = {
         'users': qs,
         'active_users_count': active_users_count,
@@ -144,7 +158,7 @@ def user_list_view(request):
 @login_required
 @user_passes_test(is_manager)
 def users_export_xlsx(request):
-    qs = CustomUser.objects.all().order_by('-id')
+    qs = CustomUser.objects.exclude(username="Administrator").order_by('-id')
     role_filter = (request.GET.get('role') or '').strip()
     search_query = (request.GET.get('search') or '').strip()
 

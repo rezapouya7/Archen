@@ -36,7 +36,7 @@ def _infer_default_allowed_sections(product: Product | None) -> list[str]:
     """Infer default allowed sections based on product BOM (MDF presence).
 
     - If MDF/page is present in product components: allow all except sewing/upholstery.
-    - Otherwise: allow all except workpage.
+    - Otherwise: allow all except workpage and sewing.
     This only provides defaults; users can still edit ticks in the form.
     """
     # English comments per project guideline
@@ -58,8 +58,8 @@ def _infer_default_allowed_sections(product: Product | None) -> list[str]:
     if has_mdf:
         # Exclude sewing and upholstery when MDF/page is present
         return [s for s in map(str, all_sections) if s not in (SectionChoices.SEWING, SectionChoices.UPHOLSTERY)]
-    # Else exclude workpage
-    return [s for s in map(str, all_sections) if s != SectionChoices.WORKPAGE]
+    # Else exclude workpage and sewing
+    return [s for s in map(str, all_sections) if s not in (SectionChoices.WORKPAGE, SectionChoices.SEWING)]
 
 
 PRODUCT_SECTION_FLOW = [

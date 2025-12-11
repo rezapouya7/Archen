@@ -246,7 +246,7 @@ class CreateJobForm(forms.Form):
                 ]
                 if has_mdf:
                     return [s for s in map(str, all_sections) if s not in (_SC.SEWING, _SC.UPHOLSTERY)]
-                return [s for s in map(str, all_sections) if s != _SC.WORKPAGE]
+                return [s for s in map(str, all_sections) if s not in (_SC.WORKPAGE, _SC.SEWING)]
 
             # Determine defaults only on initial render, and only when
             # caller has not explicitly provided initial allowed_sections.

@@ -3,103 +3,17 @@ from django.shortcuts import render, redirect
 from django.contrib.auth.decorators import login_required
 from django.http import HttpResponseForbidden, JsonResponse
 from django.contrib import messages
-from django.conf import settings
 from django.utils import timezone
 from django.views.decorators.http import require_POST
-from django.db import models
-from django.utils.translation import gettext_lazy as _
-from datetime import date, datetime, timedelta
-import os
-import json
+from datetime import date, timedelta
 import jdatetime
-import uuid
 
 # Import the FinanceRecordForm from the local forms module rather than
 # from production_line.  The form was moved into the accounting app as
 # part of decoupling accounting logic from the production line.
 from .forms import FinanceRecordForm
+from .models import FinanceRecord
 from production_line.utils import get_user_role
-
-
-class FinanceRecord(models.Model):
-    """Single receivable/payable entry used in the accounting dashboard."""
-
-    RECORD_TYPE_CHOICES = [
-        ("receivable", _("بستانکاری")),
-        ("payable", _("بدهکاری")),
-    ]
-
-    entity_name = models.CharField(
-        max_length=255,
-        verbose_name=_("نام شخص/شرکت"),
-    )
-    amount = models.PositiveBigIntegerField(
-        verbose_name=_("مبلغ (ریال)"),
-    )
-    record_type = models.CharField(
-        max_length=20,
-        choices=RECORD_TYPE_CHOICES,
-        verbose_name=_("نوع حساب"),
-    )
-    description = models.TextField(
-        blank=True,
-        verbose_name=_("توضیحات"),
-    )
-    created_at = models.DateTimeField(
-        auto_now_add=True,
-        verbose_name=_("زمان ایجاد"),
-    )
-    updated_at = models.DateTimeField(
-        auto_now=True,
-        verbose_name=_("آخرین ویرایش"),
-    )
-
-    class Meta:
-        app_label = "accounting"
-        verbose_name = _("رکورد مالی")
-        verbose_name_plural = _("رکوردهای مالی")
-        ordering = ["-created_at"]
-        indexes = [
-            models.Index(fields=["created_at"]),
-            models.Index(fields=["record_type"]),
-        ]
-
-    def __str__(self) -> str:
-        return f"{self.entity_name} - {self.amount} - {self.record_type}"
-
-
-def _parse_finance_timestamp(raw_value):
-    """Return a Gregorian datetime for the stored Jalali timestamp."""
-    if not raw_value:
-        return None
-    try:
-        jdt = jdatetime.datetime.strptime(raw_value, '%Y-%m-%d %H:%M:%S')
-        return jdt.togregorian()
-    except Exception:
-        try:
-            # Fallback: try parsing as ISO string in Gregorian space
-            return datetime.fromisoformat(raw_value)
-        except Exception:
-            return None
-
-
-def _jalali_label(greg_date: date, fmt: str = '%Y/%m/%d') -> str:
-    try:
-        return jdatetime.date.fromgregorian(date=greg_date).strftime(fmt)
-    except Exception:
-        return greg_date.strftime('%Y-%m-%d')
-
-
-def _shift_month(base: date, offset: int) -> date:
-    """Return the first day of the month shifted by ``offset`` months."""
-    total_months = (base.year * 12 + base.month - 1) + offset
-    year = total_months // 12
-    month = total_months % 12 + 1
-    return date(year, month, 1)
-
-
-def _shift_year(base: date, offset: int) -> date:
-    return date(base.year + offset, 1, 1)
 
 
 def _floor_to_period(target: date, period: str) -> date:
@@ -244,109 +158,12 @@ def _build_finance_series(records, period: str):
     }
 
 
-def _load_legacy_finance_records():
-    """
-    Load legacy JSON-based finance records if the data file exists.
-
-    Comments: This helper keeps backward compatibility with older deployments
-    that stored records in production_line/accounting JSON files. It should be
-    used only as a bootstrap step when the SQL table is still empty.
-    """
-    old_file = os.path.join(settings.BASE_DIR, 'production_line', 'finance_records.json')
-    data_dir = os.path.join(settings.BASE_DIR, 'accounting')
-    data_file = os.path.join(data_dir, 'finance_records.json')
-
-    try:
-        os.makedirs(data_dir, exist_ok=True)
-        if os.path.exists(old_file) and not os.path.exists(data_file):
-            try:
-                os.replace(old_file, data_file)
-            except Exception:
-                with open(old_file, 'r', encoding='utf-8') as src, open(
-                    data_file, 'w', encoding='utf-8'
-                ) as dst:
-                    dst.write(src.read())
-    except Exception:
-        # Ignore filesystem errors; fallback to empty dataset.
-        return []
-
-    try:
-        if os.path.exists(data_file):
-            with open(data_file, 'r', encoding='utf-8') as f:
-                return json.load(f) or []
-    except Exception:
-        return []
-    return []
-
-
-def _bootstrap_legacy_finance_records():
-    """
-    Import legacy JSON records into the FinanceRecord model once.
-
-    Comments: If the SQL table already has rows, this is a no-op. Otherwise we
-    read the legacy JSON payload (if present), normalize it and create model
-    instances so that the dashboard can operate fully on the database.
-    """
-    if FinanceRecord.objects.exists():
-        return
-
-    legacy_records = _load_legacy_finance_records()
-    if not legacy_records:
-        return
-
-    from django.db import transaction
-
-    with transaction.atomic():
-        for rec in legacy_records:
-            entity_name = (rec.get('entity_name') or '').strip()
-            if not entity_name:
-                continue
-            try:
-                raw_amount = rec.get('amount', 0)
-                amount = int(str(raw_amount).replace(',', '').strip() or "0")
-            except Exception:
-                amount = 0
-            record_type = (rec.get('record_type') or '').strip()
-            if record_type not in {'receivable', 'payable'}:
-                continue
-            description = (rec.get('description') or '').strip()
-            obj = FinanceRecord.objects.create(
-                entity_name=entity_name,
-                amount=amount,
-                record_type=record_type,
-                description=description,
-            )
-            created_dt = _parse_finance_timestamp(rec.get('created_at'))
-            if created_dt:
-                try:
-                    if timezone.is_naive(created_dt):
-                        created_dt = timezone.make_aware(
-                            created_dt,
-                            timezone.get_default_timezone(),
-                        )
-                except Exception:
-                    # If conversion fails, keep the default timestamp.
-                    created_dt = None
-            if created_dt:
-                try:
-                    FinanceRecord.objects.filter(pk=obj.pk).update(
-                        created_at=created_dt,
-                        updated_at=created_dt,
-                    )
-                except Exception:
-                    # Do not fail the import on timestamp issues.
-                    continue
-
-
 @login_required
 def dashboard(request):
     """Render the accounting dashboard, allowing managers to view and add finance records."""
     # Allow manager and accountant
     if get_user_role(request.user) not in {"manager", "accountant"}:
         return HttpResponseForbidden("فقط مدیر می‌تواند این بخش را مشاهده کند.")
-
-    # One-time import from legacy JSON storage (if applicable).
-    _bootstrap_legacy_finance_records()
 
     # Instantiate the form for adding a new record
     form = FinanceRecordForm(request.POST or None)

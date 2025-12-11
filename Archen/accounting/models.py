@@ -1,10 +1,10 @@
 """
 Database models for the accounting app.
 
-This module introduces a normalized ``FinanceRecord`` model to replace the
-JSON-file based storage previously used in ``accounting.views``.  Records
-represent simple receivable/payable entries for an entity together with an
-optional description and Jalali-aware timestamp fields.
+This module defines the normalized ``FinanceRecord`` model used by the
+accounting dashboard.  Records represent receivable/payable entries for
+an entity together with an optional description and Jalali-aware
+timestamps.
 """
 
 from __future__ import annotations
@@ -60,4 +60,3 @@ class FinanceRecord(models.Model):
 
 
 __all__ = ["FinanceRecord"]
-

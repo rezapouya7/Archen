@@ -383,9 +383,9 @@
       .then(r => r.json())
       .then(data => {
         if (!data || !data.ok) {
-          // fallback: conservative defaults (no workpage)
-          // uncheck workpage, check others
-          checkAllExcept(['workpage']);
+          // fallback: conservative defaults (no workpage, no sewing)
+          // uncheck workpage + sewing, check others
+          checkAllExcept(['workpage', 'sewing']);
           return;
         }
         const requires = !!data.requires_workpage;
@@ -393,12 +393,12 @@
           // Check all except sewing and upholstery
           checkAllExcept(['sewing', 'upholstery']);
         } else {
-          // Do not check workpage, check others
-          checkAllExcept(['workpage']);
+          // Do not check workpage or sewing, check others
+          checkAllExcept(['workpage', 'sewing']);
         }
       }).catch(() => {
         // on error, be conservative
-        checkAllExcept(['workpage']);
+        checkAllExcept(['workpage', 'sewing']);
       });
   }
 

@@ -246,13 +246,31 @@
           height: 100%;
           max-height: calc(20 * 2.6rem);
         }
+        #job_details_container {
+          white-space: normal;
+          word-break: break-word;
+        }
         .num-ltr { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+        @media (max-width: 640px) {
+          #job_list_frame {
+            max-width: 100vw;
+            margin-inline: -0.5rem;
+            padding-inline: 0.5rem;
+          }
+          #job_details_container {
+            padding: 0.75rem;
+          }
+          #reportsJobTable th,
+          #reportsJobTable td {
+            white-space: normal;
+          }
+        }
       </style>
       <div id="jobDetailsBlock" class="mt-4 hidden">
         <div class="job-layout min-h-[65vh]">
           <!-- Job details panel -->
           <div class="job-details rounded-lg border border-gray-200/70 bg-white flex flex-col">
-            <div id="job_details_container" class="min-h-[200px] text-gray-500 overflow-auto w-full flex-1 whitespace-nowrap">
+            <div id="job_details_container" class="min-h-[200px] text-gray-500 overflow-auto w-full flex-1">
               <div class="text-center p-2">
                 <div class="text-sm">برای مشاهده جزئیات، از لیست یک شماره کار را انتخاب کنید یا مستقیماً جستجو کنید.</div>
               </div>
@@ -274,7 +292,7 @@
                 </label>
               </div>
             </div>
-            <div id="job_list_frame" class="overflow-x-auto overflow-y-auto flex-1 max-h-[calc(20*2.8rem)] whitespace-nowrap">
+            <div id="job_list_frame" class="overflow-x-auto overflow-y-auto flex-1 max-h-[calc(20*2.8rem)] whitespace-nowrap w-full min-w-0">
               <table id="reportsJobTable" class="min-w-full text-xs sm:text-sm">
                 <thead class="bg-gray-50 sticky top-0 text-center">
                   <tr>

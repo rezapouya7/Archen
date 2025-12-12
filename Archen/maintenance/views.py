@@ -28,12 +28,19 @@ from production_line.models import ProductionLog, ProductStock
 from inventory.models import Part, Material
 
 
+def _user_is_manager_or_superuser(user) -> bool:
+    """Allow managers or Django superusers to access view-only maintenance UI."""
+    return bool(user and (user.is_superuser or get_user_role(user) == "manager"))
+
+
 @login_required
 def maintenance_view(request):
     """Render the maintenance dashboard for managers only."""
-    if get_user_role(request.user) != "manager":
-        return HttpResponseForbidden("فقط مدیر می‌تواند این بخش را مشاهده کند.")
-    return render(request, "maintenance/maintenance.html", {})
+    if not _user_is_manager_or_superuser(request.user):
+        return HttpResponseForbidden("فقط مدیر یا ادمین می‌تواند این بخش را مشاهده کند.")
+    return render(request, "maintenance/maintenance.html", {
+        "is_superuser": request.user.is_superuser,
+    })
 
 
 @require_POST
@@ -41,8 +48,8 @@ def maintenance_view(request):
 @transaction.atomic
 def maintenance_action(request):
     """Perform a selected maintenance action.  Only managers may invoke this."""
-    if get_user_role(request.user) != "manager":
-        return HttpResponseForbidden("فقط مدیر می‌تواند این بخش را انجام دهد.")
+    if not request.user.is_superuser:
+        return HttpResponseForbidden("فقط ادمین می‌تواند این بخش را انجام دهد.")
 
     action = request.POST.get("action")
     if action == "purge_logs":
@@ -82,8 +89,8 @@ def maintenance_backup(request):
     This replaces the previous JSON dump logic and uses the server-side
     pg_dump utility to generate a binary/custom format backup.
     """
-    if get_user_role(request.user) != "manager":
-        return HttpResponseForbidden("فقط مدیر می‌تواند این بخش را مشاهده کند.")
+    if not _user_is_manager_or_superuser(request.user):
+        return HttpResponseForbidden("فقط مدیر یا ادمین می‌تواند این بخش را مشاهده کند.")
 
     try:
         from django.conf import settings
@@ -163,8 +170,8 @@ def maintenance_restore(request):
     The uploaded file must be a dump created by pg_dump. The restore is
     performed via pg_restore directly on the PostgreSQL server.
     """
-    if get_user_role(request.user) != "manager":
-        return HttpResponseForbidden("فقط مدیر می‌تواند این بخش را انجام دهد.")
+    if not request.user.is_superuser:
+        return HttpResponseForbidden("فقط ادمین می‌تواند این بخش را انجام دهد.")
 
     if request.method != 'POST':
         return redirect('maintenance:maintenance')
@@ -329,6 +336,8 @@ def _restore_from_upload(request, success_message: str) -> tuple[bool, str | Non
     uploaded_file = request.FILES.get('file') or request.FILES.get('backup_file')
     if not uploaded_file:
         return False, "هیچ فایلی برای بارگذاری انتخاب نشده است."
+    if not request.user.is_superuser:
+        return False, "فقط ادمین می‌تواند این عملیات را انجام دهد."
     try:
         with tempfile.NamedTemporaryFile(delete=False, suffix='.json') as tmp:
             for chunk in uploaded_file.chunks():
@@ -352,8 +361,8 @@ def _restore_from_upload(request, success_message: str) -> tuple[bool, str | Non
 # Inventory: ProductModel, Product, Part, Material, ProductComponent, ProductMaterial
 @login_required
 def backup_inventory(request):
-    if get_user_role(request.user) != "manager":
-        return HttpResponseForbidden("فقط مدیر می‌تواند این بخش را مشاهده کند.")
+    if not _user_is_manager_or_superuser(request.user):
+        return HttpResponseForbidden("فقط مدیر یا ادمین می‌تواند این بخش را مشاهده کند.")
     models = [
         'inventory.ProductModel',
         'inventory.Product',
@@ -369,8 +378,8 @@ def backup_inventory(request):
 @login_required
 @transaction.atomic
 def restore_inventory(request):
-    if get_user_role(request.user) != "manager":
-        return HttpResponseForbidden("فقط مدیر می‌تواند این بخش را انجام دهد.")
+    if not request.user.is_superuser:
+        return HttpResponseForbidden("فقط ادمین می‌تواند این بخش را انجام دهد.")
     if request.method != 'POST':
         return redirect('maintenance:maintenance')
     ok, err = _restore_from_upload(request, "پشتیبان انبار با موفقیت بارگذاری شد.")
@@ -382,8 +391,8 @@ def restore_inventory(request):
 # Accounting: FinanceRecord model (accounting app)
 @login_required
 def backup_accounting(request):
-    if get_user_role(request.user) != "manager":
-        return HttpResponseForbidden("فقط مدیر می‌تواند این بخش را مشاهده کند.")
+    if not _user_is_manager_or_superuser(request.user):
+        return HttpResponseForbidden("فقط مدیر یا ادمین می‌تواند این بخش را مشاهده کند.")
     models = ['accounting.FinanceRecord']
     # Persian filename: 'پشتیبان-حسابداری_YYYY-MM-DD_HH-MM-SS.json'
     return _dump_models_as_response(models, 'پشتیبان-حسابداری')
@@ -392,8 +401,8 @@ def backup_accounting(request):
 @login_required
 @transaction.atomic
 def restore_accounting(request):
-    if get_user_role(request.user) != "manager":
-        return HttpResponseForbidden("فقط مدیر می‌تواند این بخش را انجام دهد.")
+    if not request.user.is_superuser:
+        return HttpResponseForbidden("فقط ادمین می‌تواند این بخش را انجام دهد.")
     if request.method != 'POST':
         return redirect('maintenance:maintenance')
     ok, err = _restore_from_upload(request, "پشتیبان حسابداری با موفقیت بارگذاری شد.")
@@ -405,8 +414,8 @@ def restore_accounting(request):
 # Production line
 @login_required
 def backup_production(request):
-    if get_user_role(request.user) != "manager":
-        return HttpResponseForbidden("فقط مدیر می‌تواند این بخش را مشاهده کند.")
+    if not _user_is_manager_or_superuser(request.user):
+        return HttpResponseForbidden("فقط مدیر یا ادمین می‌تواند این بخش را مشاهده کند.")
     models = [
         'production_line.ProductionLine',
         'production_line.ProductStock',
@@ -418,8 +427,8 @@ def backup_production(request):
 @login_required
 @transaction.atomic
 def restore_production(request):
-    if get_user_role(request.user) != "manager":
-        return HttpResponseForbidden("فقط مدیر می‌تواند این بخش را انجام دهد.")
+    if not request.user.is_superuser:
+        return HttpResponseForbidden("فقط ادمین می‌تواند این بخش را انجام دهد.")
     if request.method != 'POST':
         return redirect('maintenance:maintenance')
     ok, err = _restore_from_upload(request, "پشتیبان خط تولید با موفقیت بارگذاری شد.")
@@ -431,8 +440,8 @@ def restore_production(request):
 # Jobs
 @login_required
 def backup_jobs(request):
-    if get_user_role(request.user) != "manager":
-        return HttpResponseForbidden("فقط مدیر می‌تواند این بخش را مشاهده کند.")
+    if not _user_is_manager_or_superuser(request.user):
+        return HttpResponseForbidden("فقط مدیر یا ادمین می‌تواند این بخش را مشاهده کند.")
     models = ['jobs.ProductionJob']
     return _dump_models_as_response(models, 'پشتیبان-کارها')
 
@@ -440,8 +449,8 @@ def backup_jobs(request):
 @login_required
 @transaction.atomic
 def restore_jobs(request):
-    if get_user_role(request.user) != "manager":
-        return HttpResponseForbidden("فقط مدیر می‌تواند این بخش را انجام دهد.")
+    if not request.user.is_superuser:
+        return HttpResponseForbidden("فقط ادمین می‌تواند این بخش را انجام دهد.")
     if request.method != 'POST':
         return redirect('maintenance:maintenance')
     ok, err = _restore_from_upload(request, "پشتیبان کارها با موفقیت بارگذاری شد.")
@@ -453,8 +462,8 @@ def restore_jobs(request):
 # Orders
 @login_required
 def backup_orders(request):
-    if get_user_role(request.user) != "manager":
-        return HttpResponseForbidden("فقط مدیر می‌تواند این بخش را مشاهده کند.")
+    if not _user_is_manager_or_superuser(request.user):
+        return HttpResponseForbidden("فقط مدیر یا ادمین می‌تواند این بخش را مشاهده کند.")
     models = ['orders.Order', 'orders.OrderItem']
     return _dump_models_as_response(models, 'پشتیبان-سفارش‌ها')
 
@@ -462,8 +471,8 @@ def backup_orders(request):
 @login_required
 @transaction.atomic
 def restore_orders(request):
-    if get_user_role(request.user) != "manager":
-        return HttpResponseForbidden("فقط مدیر می‌تواند این بخش را انجام دهد.")
+    if not request.user.is_superuser:
+        return HttpResponseForbidden("فقط ادمین می‌تواند این بخش را انجام دهد.")
     if request.method != 'POST':
         return redirect('maintenance:maintenance')
     ok, err = _restore_from_upload(request, "پشتیبان سفارش‌ها با موفقیت بارگذاری شد.")
@@ -475,8 +484,8 @@ def restore_orders(request):
 # Users
 @login_required
 def backup_users(request):
-    if get_user_role(request.user) != "manager":
-        return HttpResponseForbidden("فقط مدیر می‌تواند این بخش را مشاهده کند.")
+    if not _user_is_manager_or_superuser(request.user):
+        return HttpResponseForbidden("فقط مدیر یا ادمین می‌تواند این بخش را مشاهده کند.")
     models = ['users.CustomUser']
     return _dump_models_as_response(models, 'پشتیبان-کاربران')
 
@@ -484,8 +493,8 @@ def backup_users(request):
 @login_required
 @transaction.atomic
 def restore_users(request):
-    if get_user_role(request.user) != "manager":
-        return HttpResponseForbidden("فقط مدیر می‌تواند این بخش را انجام دهد.")
+    if not request.user.is_superuser:
+        return HttpResponseForbidden("فقط ادمین می‌تواند این بخش را انجام دهد.")
     if request.method != 'POST':
         return redirect('maintenance:maintenance')
     ok, err = _restore_from_upload(request, "پشتیبان کاربران با موفقیت بارگذاری شد.")

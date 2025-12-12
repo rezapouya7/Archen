@@ -22,10 +22,19 @@
   .maint-upload-input {
     display: none;
   }
+  .maint-disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
 </style>
 
 <!-- Use the same patterned, semi-opaque main surface as headers; keep inner cards unchanged -->
 <div class="max-w-3xl mx-auto surface-pattern surface-elevated rounded-xl p-6 space-y-6">
+  {% if not is_superuser %}
+    <div class="rounded-lg border border-amber-300 bg-amber-50 text-amber-900 px-4 py-3 text-sm font-bold">
+      برای استفاده از دکمه‌های بارگذاری و اقدامات مخرب باید با اکانت ادمین (سوپریوزر) وارد شوید.
+    </div>
+  {% endif %}
   <!-- Global backup/restore -->
   <h3 class="w-full text-center sm:order-none sm:w-auto text-right text-sm font-semibold text-gray-700">پشتیبان‌گیری کامل از سیستم</h3>
   <div class="border border-gray-200/60 rounded-lg bg-white/60 p-4 space-y-3">
@@ -39,7 +48,7 @@
     <!-- Stack form items vertically to match mobile and other cards -->
     <form method="post" action="{% url 'maintenance:maintenance_restore' %}" enctype="multipart/form-data" class="flex flex-col items-end gap-2" data-maint-upload="global">
       {% csrf_token %}
-      <input type="file" id="global-upload" name="backup_file" accept=".dump,.backup,.tar,.sql" class="maint-upload-input">
+      <input type="file" id="global-upload" name="backup_file" accept=".dump,.backup,.tar,.sql" class="maint-upload-input" {% if not is_superuser %}disabled{% endif %}>
       <!-- Place filename text below the choose-file button (vertical) -->
       <div class="flex flex-col items-end gap-1">
         <label for="global-upload" class="inline-flex items-center gap-1 px-3 py-2 text-xs sm:text-sm rounded-md border border-dashed border-gray-400 text-gray-700 hover:bg-gray-100 cursor-pointer">
@@ -48,7 +57,7 @@
         </label>
         <span class="text-xs text-gray-500" data-file-name data-default="فایلی انتخاب نشده است">فایلی انتخاب نشده است</span>
       </div>
-      <button type="submit" class="inline-flex items-center gap-1 px-3 py-2 text-xs sm:text-sm rounded-md border border-yellow-700 text-yellow-700 hover:bg-yellow-200" title="بارگذاری پشتیبان کامل پایگاه‌داده">
+      <button type="submit" {% if not is_superuser %}disabled aria-disabled="true" class="inline-flex items-center gap-1 px-3 py-2 text-xs sm:text-sm rounded-md border border-yellow-700 text-yellow-700 maint-disabled"{% else %}class="inline-flex items-center gap-1 px-3 py-2 text-xs sm:text-sm rounded-md border border-yellow-700 text-yellow-700 hover:bg-yellow-200"{% endif %} title="بارگذاری پشتیبان کامل پایگاه‌داده">
         {% include "maintenance/partials/icon_upload.svg" %}
         بارگذاری پشتیبان کامل
       </button>
@@ -71,7 +80,7 @@
         <!-- Stack inventory form items vertically (desktop too) -->
         <form method="post" action="{% url 'maintenance:restore_inventory' %}" enctype="multipart/form-data" class="flex flex-col items-end gap-2" data-maint-upload="inventory">
           {% csrf_token %}
-          <input type="file" id="inventory-upload" name="file" accept=".json" class="maint-upload-input">
+          <input type="file" id="inventory-upload" name="file" accept=".json" class="maint-upload-input" {% if not is_superuser %}disabled{% endif %}>
           <!-- Place filename text below the choose-file button (vertical) -->
           <div class="flex flex-col items-end gap-1">
             <label for="inventory-upload" class="inline-flex items-center gap-1 px-3 py-2 text-xs rounded-md border border-dashed border-gray-400 text-gray-700 hover:bg-gray-100 cursor-pointer">
@@ -80,7 +89,7 @@
             </label>
             <span class="text-xs text-gray-500" data-file-name data-default="فایلی انتخاب نشده است">فایلی انتخاب نشده است</span>
           </div>
-          <button type="submit" class="inline-flex items-center gap-1 px-3 py-2 text-xs rounded-md border border-yellow-700 text-yellow-700 hover:bg-yellow-200" title="بارگذاری پشتیبان انبار">
+          <button type="submit" {% if not is_superuser %}disabled aria-disabled="true" class="inline-flex items-center gap-1 px-3 py-2 text-xs rounded-md border border-yellow-700 text-yellow-700 maint-disabled"{% else %}class="inline-flex items-center gap-1 px-3 py-2 text-xs rounded-md border border-yellow-700 text-yellow-700 hover:bg-yellow-200"{% endif %} title="بارگذاری پشتیبان انبار">
             {% include "maintenance/partials/icon_upload.svg" %}
             بارگذاری
           </button>
@@ -99,7 +108,7 @@
         <!-- Stack accounting form items vertically (desktop too) -->
         <form method="post" action="{% url 'maintenance:restore_accounting' %}" enctype="multipart/form-data" class="flex flex-col items-end gap-2" data-maint-upload="accounting">
           {% csrf_token %}
-          <input type="file" id="accounting-upload" name="file" accept=".json" class="maint-upload-input">
+          <input type="file" id="accounting-upload" name="file" accept=".json" class="maint-upload-input" {% if not is_superuser %}disabled{% endif %}>
           <!-- Place filename text below the choose-file button (vertical) -->
           <div class="flex flex-col items-end gap-1">
             <label for="accounting-upload" class="inline-flex items-center gap-1 px-3 py-2 text-xs rounded-md border border-dashed border-gray-400 text-gray-700 hover:bg-gray-100 cursor-pointer">
@@ -108,7 +117,7 @@
             </label>
             <span class="text-xs text-gray-500" data-file-name data-default="فایلی انتخاب نشده است">فایلی انتخاب نشده است</span>
           </div>
-          <button type="submit" class="inline-flex items-center gap-1 px-3 py-2 text-xs rounded-md border border-yellow-700 text-yellow-700 hover:bg-yellow-200" title="بارگذاری پشتیبان حسابداری">
+          <button type="submit" {% if not is_superuser %}disabled aria-disabled="true" class="inline-flex items-center gap-1 px-3 py-2 text-xs rounded-md border border-yellow-700 text-yellow-700 maint-disabled"{% else %}class="inline-flex items-center gap-1 px-3 py-2 text-xs rounded-md border border-yellow-700 text-yellow-700 hover:bg-yellow-200"{% endif %} title="بارگذاری پشتیبان حسابداری">
             {% include "maintenance/partials/icon_upload.svg" %}
             بارگذاری
           </button>
@@ -127,7 +136,7 @@
         <!-- Stack production form items vertically (desktop too) -->
         <form method="post" action="{% url 'maintenance:restore_production' %}" enctype="multipart/form-data" class="flex flex-col items-end gap-2" data-maint-upload="production">
           {% csrf_token %}
-          <input type="file" id="production-upload" name="file" accept=".json" class="maint-upload-input">
+          <input type="file" id="production-upload" name="file" accept=".json" class="maint-upload-input" {% if not is_superuser %}disabled{% endif %}>
           <!-- Place filename text below the choose-file button (vertical) -->
           <div class="flex flex-col items-end gap-1">
             <label for="production-upload" class="inline-flex items-center gap-1 px-3 py-2 text-xs rounded-md border border-dashed border-gray-400 text-gray-700 hover:bg-gray-100 cursor-pointer">
@@ -136,7 +145,7 @@
             </label>
             <span class="text-xs text-gray-500" data-file-name data-default="فایلی انتخاب نشده است">فایلی انتخاب نشده است</span>
           </div>
-          <button type="submit" class="inline-flex items-center gap-1 px-3 py-2 text-xs rounded-md border border-yellow-700 text-yellow-700 hover:bg-yellow-200" title="بارگذاری پشتیبان خط تولید">
+          <button type="submit" {% if not is_superuser %}disabled aria-disabled="true" class="inline-flex items-center gap-1 px-3 py-2 text-xs rounded-md border border-yellow-700 text-yellow-700 maint-disabled"{% else %}class="inline-flex items-center gap-1 px-3 py-2 text-xs rounded-md border border-yellow-700 text-yellow-700 hover:bg-yellow-200"{% endif %} title="بارگذاری پشتیبان خط تولید">
             {% include "maintenance/partials/icon_upload.svg" %}
             بارگذاری
           </button>
@@ -155,7 +164,7 @@
         <!-- Stack jobs form items vertically (desktop too) -->
         <form method="post" action="{% url 'maintenance:restore_jobs' %}" enctype="multipart/form-data" class="flex flex-col items-end gap-2" data-maint-upload="jobs">
           {% csrf_token %}
-          <input type="file" id="jobs-upload" name="file" accept=".json" class="maint-upload-input">
+          <input type="file" id="jobs-upload" name="file" accept=".json" class="maint-upload-input" {% if not is_superuser %}disabled{% endif %}>
           <!-- Place filename text below the choose-file button (vertical) -->
           <div class="flex flex-col items-end gap-1">
             <label for="jobs-upload" class="inline-flex items-center gap-1 px-3 py-2 text-xs rounded-md border border-dashed border-gray-400 text-gray-700 hover:bg-gray-100 cursor-pointer">
@@ -164,7 +173,7 @@
             </label>
             <span class="text-xs text-gray-500" data-file-name data-default="فایلی انتخاب نشده است">فایلی انتخاب نشده است</span>
           </div>
-          <button type="submit" class="inline-flex items-center gap-1 px-3 py-2 text-xs rounded-md border border-yellow-700 text-yellow-700 hover:bg-yellow-200" title="بارگذاری پشتیبان کارها">
+          <button type="submit" {% if not is_superuser %}disabled aria-disabled="true" class="inline-flex items-center gap-1 px-3 py-2 text-xs rounded-md border border-yellow-700 text-yellow-700 maint-disabled"{% else %}class="inline-flex items-center gap-1 px-3 py-2 text-xs rounded-md border border-yellow-700 text-yellow-700 hover:bg-yellow-200"{% endif %} title="بارگذاری پشتیبان کارها">
             {% include "maintenance/partials/icon_upload.svg" %}
             بارگذاری
           </button>
@@ -183,7 +192,7 @@
         <!-- Stack orders form items vertically (desktop too) -->
         <form method="post" action="{% url 'maintenance:restore_orders' %}" enctype="multipart/form-data" class="flex flex-col items-end gap-2" data-maint-upload="orders">
           {% csrf_token %}
-          <input type="file" id="orders-upload" name="file" accept=".json" class="maint-upload-input">
+          <input type="file" id="orders-upload" name="file" accept=".json" class="maint-upload-input" {% if not is_superuser %}disabled{% endif %}>
           <!-- Place filename text below the choose-file button (vertical) -->
           <div class="flex flex-col items-end gap-1">
             <label for="orders-upload" class="inline-flex items-center gap-1 px-3 py-2 text-xs rounded-md border border-dashed border-gray-400 text-gray-700 hover:bg-gray-100 cursor-pointer">
@@ -192,7 +201,7 @@
             </label>
             <span class="text-xs text-gray-500" data-file-name data-default="فایلی انتخاب نشده است">فایلی انتخاب نشده است</span>
           </div>
-          <button type="submit" class="inline-flex items-center gap-1 px-3 py-2 text-xs rounded-md border border-yellow-700 text-yellow-700 hover:bg-yellow-200" title="بارگذاری پشتیبان سفارش‌ها">
+          <button type="submit" {% if not is_superuser %}disabled aria-disabled="true" class="inline-flex items-center gap-1 px-3 py-2 text-xs rounded-md border border-yellow-700 text-yellow-700 maint-disabled"{% else %}class="inline-flex items-center gap-1 px-3 py-2 text-xs rounded-md border border-yellow-700 text-yellow-700 hover:bg-yellow-200"{% endif %} title="بارگذاری پشتیبان سفارش‌ها">
             {% include "maintenance/partials/icon_upload.svg" %}
             بارگذاری
           </button>
@@ -211,7 +220,7 @@
         <!-- Stack users form items vertically (desktop too) -->
         <form method="post" action="{% url 'maintenance:restore_users' %}" enctype="multipart/form-data" class="flex flex-col items-end gap-2" data-maint-upload="users">
           {% csrf_token %}
-          <input type="file" id="users-upload" name="file" accept=".json" class="maint-upload-input">
+          <input type="file" id="users-upload" name="file" accept=".json" class="maint-upload-input" {% if not is_superuser %}disabled{% endif %}>
           <!-- Place filename text below the choose-file button (vertical) -->
           <div class="flex flex-col items-end gap-1">
             <label for="users-upload" class="inline-flex items-center gap-1 px-3 py-2 text-xs rounded-md border border-dashed border-gray-400 text-gray-700 hover:bg-gray-100 cursor-pointer">
@@ -220,7 +229,7 @@
             </label>
             <span class="text-xs text-gray-500" data-file-name data-default="فایلی انتخاب نشده است">فایلی انتخاب نشده است</span>
           </div>
-          <button type="submit" class="inline-flex items-center gap-1 px-3 py-2 text-xs rounded-md border border-yellow-700 text-yellow-700 hover:bg-yellow-200" title="بارگذاری پشتیبان کاربران">
+          <button type="submit" {% if not is_superuser %}disabled aria-disabled="true" class="inline-flex items-center gap-1 px-3 py-2 text-xs rounded-md border border-yellow-700 text-yellow-700 maint-disabled"{% else %}class="inline-flex items-center gap-1 px-3 py-2 text-xs rounded-md border border-yellow-700 text-yellow-700 hover:bg-yellow-200"{% endif %} title="بارگذاری پشتیبان کاربران">
             {% include "maintenance/partials/icon_upload.svg" %}
             بارگذاری
           </button>
@@ -237,7 +246,7 @@
     <form method="post" action="{% url 'maintenance:maintenance_action' %}">
       {% csrf_token %}
       <input type="hidden" name="action" value="purge_logs">
-      <button type="submit" class="w-full rounded-lg border border-red-700 text-red-700 px-4 py-2 font-bold hover:bg-red-200">
+      <button type="submit" data-maint-guard {% if not is_superuser %}disabled aria-disabled="true" class="w-full rounded-lg border border-red-700 text-red-700 px-4 py-2 font-bold maint-disabled"{% else %}class="w-full rounded-lg border border-red-700 text-red-700 px-4 py-2 font-bold hover:bg-red-200"{% endif %}>
         حذف همهٔ گزارش‌ها (ProductionLog)
       </button>
     </form>
@@ -245,7 +254,7 @@
     <form method="post" action="{% url 'maintenance:maintenance_action' %}">
       {% csrf_token %}
       <input type="hidden" name="action" value="purge_logs_and_zero">
-      <button type="submit" class="w-full rounded-lg border border-red-800 text-red-800 px-4 py-2 font-bold hover:bg-red-200">
+      <button type="submit" data-maint-guard {% if not is_superuser %}disabled aria-disabled="true" class="w-full rounded-lg border border-red-800 text-red-800 px-4 py-2 font-bold maint-disabled"{% else %}class="w-full rounded-lg border border-red-800 text-red-800 px-4 py-2 font-bold hover:bg-red-200"{% endif %}>
         حذف همهٔ گزارش‌ها + صفرکردن موجودی‌ها (Part &amp; ProductStock)
       </button>
     </form>
@@ -253,7 +262,7 @@
     <form method="post" action="{% url 'maintenance:maintenance_action' %}">
       {% csrf_token %}
       <input type="hidden" name="action" value="rebuild_stocks">
-      <button type="submit" class="w-full rounded-lg border border-blue-700 text-blue-700 px-4 py-2 font-bold hover:bg-blue-200">
+      <button type="submit" data-maint-guard {% if not is_superuser %}disabled aria-disabled="true" class="w-full rounded-lg border border-blue-700 text-blue-700 px-4 py-2 font-bold maint-disabled"{% else %}class="w-full rounded-lg border border-blue-700 text-blue-700 px-4 py-2 font-bold hover:bg-blue-200"{% endif %}>
         بازسازی موجودی‌ها از روی گزارش‌های فعلی
       </button>
     </form>
@@ -262,17 +271,35 @@
 
 <script>
   (function () {
-    document.querySelectorAll('[data-maint-upload]').forEach(function (wrapper) {
-      var input = wrapper.querySelector('input[type="file"]');
-      var label = wrapper.querySelector('[data-file-name]');
-      if (!input || !label) {
-        return;
+    var isSuperuser = {{ is_superuser|yesno:"true,false" }};
+    document.querySelectorAll('[data-maint-upload]').forEach(function (form) {
+      var input = form.querySelector('input[type="file"]');
+      var label = form.querySelector('[data-file-name]');
+      if (input && label) {
+        var defaultText = label.dataset.default || label.textContent;
+        input.addEventListener('change', function () {
+          label.textContent = input.files && input.files.length ? input.files[0].name : defaultText;
+        });
       }
-      var defaultText = label.dataset.default || label.textContent;
-      input.addEventListener('change', function () {
-        label.textContent = input.files && input.files.length ? input.files[0].name : defaultText;
-      });
+
+      if (!isSuperuser) {
+        form.classList.add('maint-disabled');
+        form.setAttribute('aria-disabled', 'true');
+        form.addEventListener('submit', function (evt) {
+          evt.preventDefault();
+          alert('برای انجام این عملیات باید با اکانت ادمین وارد شوید.');
+        });
+      }
     });
+
+    if (!isSuperuser) {
+      document.querySelectorAll('[data-maint-guard]').forEach(function (btn) {
+        btn.addEventListener('click', function (evt) {
+          evt.preventDefault();
+          alert('برای انجام این عملیات باید با اکانت ادمین وارد شوید.');
+        });
+      });
+    }
   })();
 </script>
 {% endblock %}

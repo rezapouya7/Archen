@@ -5,6 +5,23 @@
   .badge-live { background: linear-gradient(90deg,#22c55e,#16a34a); }
   .badge-off { background: linear-gradient(90deg,#94a3b8,#cbd5e1); }
   .ip-cell { font-family: "Courier New", monospace; direction: ltr; unicode-bidi: plaintext; text-align: center; font-variant-numeric: tabular-nums; }
+  .mobile-user-scroll { width: 100%; }
+  @media (max-width: 640px) {
+    .mobile-user-scroll {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin-inline: -0.75rem;
+      padding-inline: 0.75rem;
+    }
+    .mobile-user-scroll table {
+      min-width: 620px;
+    }
+    .mobile-user-scroll th,
+    .mobile-user-scroll td {
+      font-size: .8rem;
+      padding: .4rem .45rem;
+    }
+  }
 </style>
 <div class="mt-10" id="user-insights">
   <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
@@ -29,7 +46,7 @@
       <div class="text-sm font-black text-gray-800">ورودهای امروز</div>
       <span class="text-xs px-3 py-1 rounded-full bg-blue-50 text-blue-700 border border-blue-200">تعداد: {{ stats.logins_today }}</span>
     </div>
-    <div class="overflow-auto">
+    <div class="overflow-auto mobile-user-scroll">
       <table class="min-w-full text-sm border border-gray-200">
         <thead class="bg-gray-50 text-xs">
           <tr>

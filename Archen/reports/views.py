@@ -4,6 +4,7 @@ from django.shortcuts import render
 from django.db.models import Count, Sum, Max, Q
 from django.http import JsonResponse, HttpResponse
 from django.contrib.auth.decorators import login_required
+from django.views.decorators.cache import never_cache
 from django.utils import timezone
 from django.contrib.sessions.models import Session
 from django.db.utils import OperationalError, ProgrammingError
@@ -278,7 +279,10 @@ def _gather_reports_metrics():
     # Additional totals for extra cards
     total_models = ProductModel.objects.count()
     total_materials = Material.objects.count()
-    total_users = CustomUser.objects.count()
+    # Show total users (active + inactive) excluding the dedicated Administrator account
+    # to stay consistent with the Users list page.
+    user_qs = CustomUser.objects.exclude(username="Administrator")
+    total_users = user_qs.count()
     total_jobs = ProductionJob.objects.count()
 
     # Count orders by status for the status chart (used both in static and dynamic views)
@@ -537,7 +541,7 @@ def _gather_reports_metrics():
 
     # Users dataset: counts by role
     role_map = dict(CustomUser.ROLE_CHOICES)
-    users_by_role = CustomUser.objects.values('role').annotate(count=Count('id')).order_by('role')
+    users_by_role = user_qs.values('role').annotate(count=Count('id')).order_by('role')
     users_chart_labels = []
     users_chart_data = []
     users_summary = []
@@ -780,6 +784,18 @@ def _collect_user_insights(request=None) -> dict:
             .annotate(last=Max('logout_at'))
             .values_list('user_id', 'last')
         )
+        latest_log_map: dict[int, UserSessionLog] = {}
+        try:
+            latest_logs_qs = (
+                UserSessionLog.objects
+                .filter(user_id__in=[log.user_id for log in today_logs_qs])
+                .order_by('user_id', '-login_at')
+            )
+            for item in latest_logs_qs:
+                if item.user_id not in latest_log_map:
+                    latest_log_map[item.user_id] = item
+        except Exception:
+            latest_log_map = {}
 
         user_last_log: dict[int, UserSessionLog] = {}
         for log in today_logs_qs:
@@ -795,13 +811,27 @@ def _collect_user_insights(request=None) -> dict:
             logout_local = logout_ts
             if logout_local and timezone.is_aware(logout_local):
                 logout_local = timezone.localtime(logout_local)
+            latest_log = latest_log_map.get(uid, log)
+            last_login_ts = getattr(latest_log, 'login_at', None) or log.login_at
+            has_explicit_logout = False
+            try:
+                if logout_ts and last_login_ts and logout_ts >= last_login_ts:
+                    has_explicit_logout = True
+            except Exception:
+                has_explicit_logout = bool(logout_ts)
+            is_active = False
+            if not has_explicit_logout:
+                if uid in active_user_ids:
+                    is_active = True
+                elif latest_log and getattr(latest_log, 'logout_at', None) is None:
+                    is_active = True
             login_rows.append({
                 'user': log.user,
                 'login_at': log.login_at,
                 'logout_at': logout_ts,
                 'login_str': login_local.strftime('%H:%M') if login_local else '',
                 'logout_str': logout_local.strftime('%H:%M') if logout_local else '',
-                'is_active': uid in active_user_ids,
+                'is_active': is_active,
                 'ip': _normalize_ip(log.ip_address),
                 'device': log.device or '',
                 'browser': log.browser or '',
@@ -994,6 +1024,7 @@ def index(request):
 
 
 @login_required(login_url="/users/login/")
+@never_cache
 def user_insights_api(request):
     """Return HTML snippet for the user insights section (auto-refresh)."""
     ctx = _collect_user_insights(request)
@@ -1002,6 +1033,7 @@ def user_insights_api(request):
 
 
 @login_required(login_url="/users/login/")
+@never_cache
 def metrics_api(request):
     """
     Lightweight JSON endpoint for live dashboard refresh.

@@ -66,59 +66,85 @@
   // Hidden Administrator unlock via 7 clicks on the clock (no extra UI fields)
   document.addEventListener('DOMContentLoaded', function() {
     var sel = document.getElementById('id_username');
-    if (!sel) return;
 
-    // Preserve selection after form re-render
-    var currentVal = '{{ form.data.username|default_if_none:"" }}';
-    if (currentVal) {
-      for (var i = 0; i < sel.options.length; i++) {
-        if (sel.options[i].value === currentVal) {
-          sel.selectedIndex = i;
-          break;
+    if (sel) {
+      // Preserve selection after form re-render
+      var currentVal = '{{ form.data.username|default_if_none:"" }}';
+      if (currentVal) {
+        for (var i = 0; i < sel.options.length; i++) {
+          if (sel.options[i].value === currentVal) {
+            sel.selectedIndex = i;
+            break;
+          }
         }
       }
-    }
 
-    // Hidden Administrator account: reveal after 7 clicks on the clock in the secondary header.
-    try {
-      var clock = document.getElementById('archen-clock');
-      var adminValue = '{{ admin_username|default_if_none:""|escapejs }}';
-      var adminLabel = '{{ admin_label|default_if_none:""|escapejs }}';
-      if (clock && adminValue) {
-        var clickCount = 0;
-        clock.addEventListener('click', function() {
-          clickCount += 1;
-          if (clickCount >= 7) {
-            clickCount = 0;
-            var existing = null;
-            for (var i = 0; i < sel.options.length; i++) {
-              if (sel.options[i].value === adminValue) {
-                existing = sel.options[i];
-                break;
+      // Hidden Administrator account: reveal after 7 clicks on the clock in the secondary header.
+      try {
+        var clock = document.getElementById('archen-clock');
+        var adminValue = '{{ admin_username|default_if_none:""|escapejs }}';
+        var adminLabel = '{{ admin_label|default_if_none:""|escapejs }}';
+        if (clock && adminValue) {
+          var clickCount = 0;
+          clock.addEventListener('click', function() {
+            clickCount += 1;
+            if (clickCount >= 7) {
+              clickCount = 0;
+              var existing = null;
+              for (var i = 0; i < sel.options.length; i++) {
+                if (sel.options[i].value === adminValue) {
+                  existing = sel.options[i];
+                  break;
+                }
+              }
+              if (!existing) {
+                existing = document.createElement('option');
+                existing.value = adminValue;
+                existing.text = adminLabel || adminValue;
+                sel.appendChild(existing);
+              }
+              sel.value = adminValue;
+              // Trigger change so any listeners update.
+              try {
+                var ev = new Event('change', { bubbles: true });
+                sel.dispatchEvent(ev);
+              } catch (e) {
+                var evt = document.createEvent('Event');
+                evt.initEvent('change', true, true);
+                sel.dispatchEvent(evt);
               }
             }
-            if (!existing) {
-              existing = document.createElement('option');
-              existing.value = adminValue;
-              existing.text = adminLabel || adminValue;
-              sel.appendChild(existing);
-            }
-            sel.value = adminValue;
-            // Trigger change so any listeners update.
-            try {
-              var ev = new Event('change', { bubbles: true });
-              sel.dispatchEvent(ev);
-            } catch (e) {
-              var evt = document.createEvent('Event');
-              evt.initEvent('change', true, true);
-              sel.dispatchEvent(evt);
-            }
-          }
-        });
+          });
+        }
+      } catch (e) {
+        // No-op: never block login due to unlock logic issues.
       }
-    } catch (e) {
-      // No-op: never block login due to unlock logic issues.
     }
+
+    // Force the header logout button to act purely as an exit control on the login page.
+    (function() {
+      try {
+        var logoutForm = document.querySelector('.header-actions form[action*="logout"]');
+        if (!logoutForm) return;
+        var btn = logoutForm.querySelector('button, input[type="submit"]');
+        if (!btn) return;
+        // Prevent form submission and repurpose the control.
+        btn.type = 'button';
+        logoutForm.addEventListener('submit', function(ev){ ev.preventDefault(); }, { once: true });
+        btn.addEventListener('click', function(ev){
+          ev.preventDefault();
+          // Best-effort close for PWA/standalone or script-opened tabs.
+          try { window.close(); } catch (_) {}
+          try {
+            window.opener = null;
+            var w = window.open('', '_self', '');
+            if (w) { w.close(); }
+          } catch (_) {}
+        });
+      } catch (e) {
+        // ignore
+      }
+    })();
   });
 </script>
 {% endblock %}

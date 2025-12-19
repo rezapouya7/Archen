@@ -45,9 +45,29 @@ class RememberLoginView(LoginView):
         # Expose dedicated admin account meta so the template script can reveal it on demand.
         ctx['admin_username'] = "Administrator"
         ctx['admin_label'] = "ادمین - Administrator"
+        # Flag used in layout.html to customize logout button behaviour on login page.
+        ctx['is_login_page'] = True
         return ctx
 
     def dispatch(self, request, *args, **kwargs):
+        """
+        Normalize login URL and handle already authenticated users before
+        delegating to the base implementation.
+        """
+        # Normalize any anonymous GET login request that lacks a ``next`` param
+        # so that the rendered login page is always served from a canonical
+        # URL with an explicit ``?next=/`` suffix. We build the query string
+        # manually to avoid percent‑encoding the slash so that the resulting
+        # URL matches the working behaviour observed on /users/login/?next=/.
+        try:
+            user = getattr(request, 'user', None)
+            if (not user or not user.is_authenticated) and request.method == "GET" and 'next' not in request.GET:
+                base_path = request.path
+                return redirect(f"{base_path}?next=/")
+        except Exception:
+            # Never break login flow due to normalization issues
+            pass
+
         # If already authenticated and is accountant, always go to dashboard
         try:
             user = getattr(request, 'user', None)

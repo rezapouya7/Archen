@@ -406,12 +406,20 @@
       {% endblock %}
       {# Render back button if defined in the extending template; dashboard omits it by leaving the block empty #}
       {% block back_button %}{% endblock %}
-      <!-- Prefer POST for logout; view accepts GET as fallback -->
+      <!-- Prefer POST for logout; view accepts GET as fallback.
+           On the login page, this button becomes an "Exit app" control
+           that closes the PWA/tab without submitting the form. -->
       <form method="post" action="{% url 'users:logout' %}">
         {% csrf_token %}
-        <button type="submit"
-                class="inline-flex items-center px-2 py-1 text-sm font-bold rounded border border-red-700 text-red-700 hover:bg-red-200"
-                >خروج</button>
+        <button
+          {% if is_login_page %}
+            type="button"
+            onclick="try{window.close();}catch(e){}try{window.opener=null;var w=window.open('','_self','');if(w){w.close();}}catch(e){}"
+          {% else %}
+            type="submit"
+          {% endif %}
+          class="inline-flex items-center px-2 py-1 text-sm font-bold rounded border border-red-700 text-red-700 hover:bg-red-200"
+        >خروج</button>
       </form>
     </div>
   </div>

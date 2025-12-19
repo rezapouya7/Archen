@@ -7,9 +7,9 @@
 
 // Bump version to invalidate old caches after policy and feature changes
 // Bump when static pipeline/CSP changes to force clients to refetch assets
-// v16: bypass POST queue for auth/logout and invalidate old caches
-const CACHE_NAME = 'archen-static-v16';
-const PAGE_CACHE_NAME = 'archen-pages-v5';
+// v17: bypass caching for login/logout pages and invalidate old caches
+const CACHE_NAME = 'archen-static-v17';
+const PAGE_CACHE_NAME = 'archen-pages-v6';
 
 // App routes allowed for page caching and request queueing (same-origin)
 const ROUTE_ALLOWLIST = [
@@ -26,6 +26,12 @@ const ROUTE_ALLOWLIST = [
 
 function isAllowedPath(pathname) {
   return ROUTE_ALLOWLIST.some(prefix => pathname === prefix || pathname.startsWith(prefix + '/') || (prefix === '/' && pathname === '/'));
+}
+
+// Pages that must never be cached (auth endpoints)
+const HTML_BYPASS = ['/users/login', '/users/logout'];
+function isHtmlBypass(pathname) {
+  return HTML_BYPASS.some(prefix => pathname === prefix || pathname.startsWith(prefix + '/'));
 }
 
 // Never queue/bypass auth endpoints; these must hit network immediately
@@ -106,6 +112,18 @@ self.addEventListener('fetch', (event) => {
 
   // Navigations: network-first → cache fallback (prevents stale after POST/PUT)
   if (isHTML) {
+    if (isHtmlBypass(url.pathname)) {
+      event.respondWith((async () => {
+        try { return await fetch(req, { cache: 'no-store' }); }
+        catch (e) {
+          const staticCache = await caches.open(CACHE_NAME);
+          const offline = await staticCache.match('/offline/');
+          if (offline) return offline;
+          throw e;
+        }
+      })());
+      return;
+    }
     event.respondWith((async () => {
       const pageCache = await caches.open(PAGE_CACHE_NAME);
       const allowCache = isSameOrigin && isAllowedPath(url.pathname);

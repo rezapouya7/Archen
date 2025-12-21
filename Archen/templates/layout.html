@@ -518,18 +518,25 @@
 </script>
 
 <script>
-  // Notify SW to flush queued requests when connection restores
+  // Notify SW to flush queued requests and warm page caches when online.
   (function(){
-    function reqSync(){
+    function postToSw(message){
       try {
         if (navigator.serviceWorker && navigator.serviceWorker.controller) {
-          navigator.serviceWorker.controller.postMessage({type:'sync-queue'});
+          navigator.serviceWorker.controller.postMessage(message);
         }
       } catch(e){}
     }
-    window.addEventListener('online', reqSync);
+    function reqSync(){ postToSw({type:'sync-queue'}); }
+    function reqPrefetch(){ postToSw({type:'prefetch-pages'}); }
+    function handleOnline(){
+      if (!navigator.onLine) return;
+      reqSync();
+      reqPrefetch();
+    }
+    window.addEventListener('online', handleOnline);
     // Also attempt once on load to catch warm starts
-    window.addEventListener('load', function(){ if (navigator.onLine) reqSync(); });
+    window.addEventListener('load', handleOnline);
   })();
 </script>
   

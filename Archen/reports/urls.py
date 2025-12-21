@@ -26,6 +26,8 @@ urlpatterns = [
     # Log details panel (AJAX) and export
     path('log-details/', views.log_details_panel, name='log_details_panel'),
     path('log-details/<int:log_id>/export/<str:fmt>/', views.log_details_export, name='log_details_export'),
+    # Open jobs list tbody (AJAX) for dashboard filters/limit toggle
+    path('open-jobs-list/', views.open_jobs_list_api, name='open_jobs_list_api'),
     # Logs registered list tbody (AJAX) for dashboard limit/full toggle
     path('logs-list/', views.logs_list_api, name='logs_list_api'),
     # Logs list export (xlsx/pdf) with client-provided filters

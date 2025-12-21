@@ -264,6 +264,202 @@ def _pdf_response_from_html(html: str, filename: str, request=None) -> HttpRespo
     resp = HttpResponse(pdf, content_type='application/pdf')
     resp['Content-Disposition'] = f"attachment; filename={filename}.pdf"
     return resp
+
+
+# English: Default cap for open jobs list on the dashboard (mirrors other lists)
+OPEN_JOBS_DEFAULT_LIMIT = 200
+
+
+def _normalize_digits_str(value: str | None) -> str:
+    """Normalize Persian/Arabic digits to ASCII."""
+    s = (value or '')
+    fa = '۰۱۲۳۴۵۶۷۸۹'
+    ar = '٠١٢٣٤٥٦٧٨٩'
+    mapping = {fa[i]: str(i) for i in range(10)}
+    mapping.update({ar[i]: str(i) for i in range(10)})
+    return ''.join(mapping.get(ch, ch) for ch in s)
+
+
+def _normalize_search_text(value: str | None) -> str:
+    """Lowercase search text with digit normalization (Persian-safe)."""
+    return _normalize_digits_str((value or '').strip().lower())
+
+
+def _parse_jdate_str(value: str | None):
+    """Parse Jalali date from 'YYYY/MM/DD' or 'YYYY-MM-DD' to jdatetime.date."""
+    s = _normalize_digits_str((value or '').strip().replace('-', '/'))
+    if not s:
+        return None
+    try:
+        parts = [int(x) for x in s.split('/')]
+        if len(parts) == 3:
+            return jdatetime.date(parts[0], parts[1], parts[2])
+    except Exception:
+        return None
+    return None
+
+
+def _collect_open_jobs_data(
+    *,
+    section: str | None = None,
+    model: str | None = None,
+    date_from=None,
+    date_to=None,
+    search: str | None = None,
+    limit: int | None = None,
+    product_sections_order=None,
+    section_label_map=None,
+):
+    """
+    Build the open jobs rows used by the dashboard and exports.
+
+    Returns a tuple of (open_map, rows, total_rows, total_all, product_sections_order, section_label_map).
+    """
+    from production_line.models import SectionChoices
+
+    # Use provided ordering/maps when available to stay in sync with charts.
+    if product_sections_order is None or section_label_map is None:
+        product_sections_order = [
+            SectionChoices.ASSEMBLY,
+            SectionChoices.WORKPAGE,
+            SectionChoices.UNDERCOATING,
+            SectionChoices.PAINTING,
+            SectionChoices.SEWING,
+            SectionChoices.UPHOLSTERY,
+            SectionChoices.PACKAGING,
+        ]
+        section_label_map = dict(SectionChoices.choices)
+
+    open_map = {code: 0 for code in product_sections_order}
+
+    jobs_qs = (
+        ProductionJob.objects
+        .filter(finished_at__isnull=True)
+        .select_related('product__product_model', 'part')
+    )
+    job_ids = list(jobs_qs.values_list('id', flat=True))
+    job_logs: dict[int, set[str]] = {}
+    if job_ids:
+        for row in (
+            ProductionLog.objects
+            .filter(job_id__in=job_ids, section__in=product_sections_order)
+            .values('job_id', 'section')
+        ):
+            job_logs.setdefault(row['job_id'], set()).add(row['section'])
+
+    # Normalised allowed sections order (same as production_line.views.work_entry)
+    allowed_order = ['assembly', 'workpage', 'undercoating', 'painting', 'sewing', 'upholstery', 'packaging']
+    label_display_map = dict(ProductionJob.LABEL_CHOICES)
+
+    df = date_from if isinstance(date_from, jdatetime.date) else _parse_jdate_str(date_from)
+    dt = date_to if isinstance(date_to, jdatetime.date) else _parse_jdate_str(date_to)
+    model_filter = (model or '').strip().lower()
+    q_norm = _normalize_search_text(search)
+
+    rows: list[dict] = []
+    total_rows = 0
+
+    for job in jobs_qs:
+        logs_for_job = job_logs.get(job.id, set())
+        allowed = list(getattr(job, 'allowed_sections', []) or [])
+        allowed_norm = []
+        if allowed:
+            allowed_lower = {str(x).lower() for x in allowed}
+            allowed_norm = [s for s in allowed_order if s in allowed_lower]
+
+        # Compute model/item names once per job
+        product = getattr(job, 'product', None)
+        part = getattr(job, 'part', None)
+        model_name = ''
+        if product is not None:
+            model_name = getattr(getattr(product, 'product_model', None), 'name', '') or getattr(product, 'name', '')
+        elif part is not None:
+            model_name = getattr(part, 'product_model', None) or ''
+        item_name = ''
+        if part is not None:
+            item_name = getattr(part, 'name', '')
+        elif product is not None:
+            item_name = getattr(product, 'name', '')
+
+        # Jalali creation date/time strings for filters + display
+        created_date = ''
+        created_time = ''
+        created_jdate = None
+        try:
+            g_created = timezone.localtime(job.created_at) if job.created_at else None
+            if g_created is not None:
+                j_created = jdatetime.datetime.fromgregorian(datetime=g_created)
+                created_date = j_created.strftime('%Y-%m-%d')
+                created_time = j_created.strftime('%H:%M')
+                created_jdate = j_created.date()
+        except Exception:
+            if job.created_at:
+                created_date = job.created_at.strftime('%Y-%m-%d')
+                created_time = job.created_at.strftime('%H:%M')
+                created_jdate = _parse_jdate_str(created_date)
+
+        for section_code in product_sections_order:
+            section_slug = str(section_code)
+            # Equivalent to exclude(productionlog__section=section_slug)
+            if section_slug in logs_for_job:
+                continue
+            if allowed_norm:
+                if section_slug not in allowed_norm:
+                    continue
+                idx = allowed_norm.index(section_slug)
+                if idx > 0:
+                    prev = allowed_norm[idx - 1]
+                    if prev not in logs_for_job:
+                        continue
+
+            open_map[section_code] += 1
+
+            row = {
+                'job_number': job.job_number,
+                'section': section_slug,
+                'section_label': section_label_map.get(section_code, section_slug),
+                'model': model_name,
+                'item_name': item_name,
+                'label_display': label_display_map.get(job.job_label, ''),
+                'created_date': created_date,
+                'created_time': created_time,
+            }
+
+            # Apply filters (filters should not affect open_map counts)
+            include = True
+            if section and row['section'] != section:
+                include = False
+            if include and model_filter:
+                if (row['model'] or '').strip().lower() != model_filter:
+                    include = False
+            if include and df:
+                if created_jdate is None or created_jdate < df:
+                    include = False
+            if include and dt:
+                if created_jdate is None or created_jdate > dt:
+                    include = False
+            if include and q_norm:
+                hay = ' '.join(
+                    [
+                        str(row.get('job_number') or ''),
+                        str(row.get('section_label') or ''),
+                        str(row.get('model') or ''),
+                        str(row.get('item_name') or ''),
+                        str(row.get('label_display') or ''),
+                    ]
+                )
+                if q_norm not in _normalize_search_text(hay):
+                    include = False
+
+            if include:
+                total_rows += 1
+                if limit is None or len(rows) < limit:
+                    rows.append(row)
+
+    total_all = sum(open_map.values())
+
+    return open_map, rows, total_rows, total_all, product_sections_order, section_label_map
+
 def _gather_reports_metrics():
     """
     Compute and return all datasets used by the reports dashboard.
@@ -386,93 +582,11 @@ def _gather_reports_metrics():
     # Open work: count jobs that appear in the daily work-entry dropdown
     # for each section.  Mirror the logic from ``production_line.views.work_entry``
     # so that the chart matches the "شماره کار" list shown to operators.
-    open_map = {code: 0 for code in product_sections_order}
-    logs_open_jobs_list = []
-    # Consider only unfinished jobs
-    jobs_qs = (
-        ProductionJob.objects
-        .filter(finished_at__isnull=True)
-        .select_related('product__product_model', 'part')
+    open_map, logs_open_jobs_full, total_open_filtered, total_open_jobs, product_sections_order, section_label_map = _collect_open_jobs_data(
+        product_sections_order=product_sections_order,
+        section_label_map=section_label_map,
     )
-    job_ids = list(jobs_qs.values_list('id', flat=True))
-    job_logs = {}
-    if job_ids:
-        for row in (
-            ProductionLog.objects
-            .filter(job_id__in=job_ids, section__in=product_sections_order)
-            .values('job_id', 'section')
-        ):
-            job_logs.setdefault(row['job_id'], set()).add(row['section'])
-    # Normalise allowed sections order as in work_entry view
-    ORDER = ['assembly', 'workpage', 'undercoating', 'painting', 'sewing', 'upholstery', 'packaging']
-    label_display_map = dict(ProductionJob.LABEL_CHOICES)
-    for job in jobs_qs:
-        logs_for_job = job_logs.get(job.id, set())
-        allowed = list(getattr(job, 'allowed_sections', []) or [])
-        allowed_norm = []
-        if allowed:
-            allowed_lower = {str(x).lower() for x in allowed}
-            allowed_norm = [s for s in ORDER if s in allowed_lower]
-        for section_code in product_sections_order:
-            # Ensure we compare using the plain slug string
-            section_slug = str(section_code)
-            # Equivalent to ``exclude(productionlog__section=section_slug)``
-            if section_slug in logs_for_job:
-                continue
-            if allowed_norm:
-                if section_slug not in allowed_norm:
-                    continue
-                idx = allowed_norm.index(section_slug)
-                if idx > 0:
-                    prev = allowed_norm[idx - 1]
-                    # Only open when previous section has at least one log
-                    if prev not in logs_for_job:
-                        continue
-            open_map[section_code] += 1
-            # Build an entry for the open jobs list (used in logs panel)
-            product = getattr(job, 'product', None)
-            part = getattr(job, 'part', None)
-            model_name = ''
-            if product is not None:
-                model_name = getattr(getattr(product, 'product_model', None), 'name', '') or getattr(product, 'name', '')
-            elif part is not None:
-                model_name = getattr(part, 'product_model', None) or ''
-            item_name = ''
-            if part is not None:
-                item_name = getattr(part, 'name', '')
-            elif product is not None:
-                item_name = getattr(product, 'name', '')
-            # English: For the open jobs list, compute Jalali creation date/time
-            # strings similar to the logs table jdate + time columns.
-            try:
-                g_created = timezone.localtime(job.created_at) if job.created_at else None
-                if g_created is not None:
-                    j_created = jdatetime.datetime.fromgregorian(datetime=g_created)
-                    created_date = j_created.strftime('%Y-%m-%d')
-                    created_time = j_created.strftime('%H:%M')
-                else:
-                    created_date = ''
-                    created_time = ''
-            except Exception:
-                if job.created_at:
-                    created_date = job.created_at.strftime('%Y-%m-%d')
-                    created_time = job.created_at.strftime('%H:%M')
-                else:
-                    created_date = ''
-                    created_time = ''
-
-            logs_open_jobs_list.append(
-                {
-                    'job_number': job.job_number,
-                    'section': section_slug,
-                    'section_label': section_label_map.get(section_code, section_slug),
-                    'model': model_name,
-                    'item_name': item_name,
-                    'label_display': label_display_map.get(job.job_label, ''),
-                    'created_date': created_date,
-                    'created_time': created_time,
-                }
-            )
+    logs_open_jobs_list_preview = logs_open_jobs_full[:OPEN_JOBS_DEFAULT_LIMIT]
 
     logs_chart_open_data = [open_map[code] for code in product_sections_order]
 
@@ -714,8 +828,11 @@ def _gather_reports_metrics():
         # Summaries for list rendering
         'products_summary': products_summary,
         'parts_summary': parts_summary,
-	        'logs_summary': logs_summary,
-	        'logs_open_jobs_list': logs_open_jobs_list,
+        'logs_summary': logs_summary,
+        'logs_open_jobs_list': logs_open_jobs_full,
+        'logs_open_jobs_list_preview': logs_open_jobs_list_preview,
+        'logs_open_jobs_total': total_open_jobs,
+        'logs_open_jobs_limit': OPEN_JOBS_DEFAULT_LIMIT,
         'models_summary': models_summary,
         'materials_summary': materials_summary,
         'parts_inventory_summary': parts_inventory_summary,
@@ -1974,6 +2091,48 @@ def log_details_export(request, log_id: int, fmt: str):
 
     html = render_to_string('reports/log_details_export.html', ctx)
     return _pdf_response_from_html(html, f"log_{log.id}", request)
+
+
+@login_required(login_url="/users/login/")
+def open_jobs_list_api(request):
+    """Return open jobs table rows (limited or full) for dashboard AJAX."""
+    section = (request.GET.get('section') or '').strip()
+    mdl = (request.GET.get('model') or '').strip()
+    raw_q = (request.GET.get('q') or '').strip()
+    df = (request.GET.get('df') or '').strip()
+    dt = (request.GET.get('dt') or '').strip()
+    raw_limit = (request.GET.get('limit') or '').strip().lower()
+
+    has_filters = bool(section or mdl or raw_q or df or dt)
+
+    limit = None
+    if not has_filters:
+        if raw_limit and raw_limit != 'all':
+            try:
+                limit = int(raw_limit)
+            except (TypeError, ValueError):
+                limit = OPEN_JOBS_DEFAULT_LIMIT
+        elif not raw_limit:
+            limit = OPEN_JOBS_DEFAULT_LIMIT
+
+    _, rows, total_filtered, total_all, _, _ = _collect_open_jobs_data(
+        section=section or None,
+        model=mdl or None,
+        date_from=df,
+        date_to=dt,
+        search=raw_q,
+        limit=limit if (limit or 0) > 0 else None,
+    )
+
+    html = render_to_string('reports/partials/open_jobs_table_tbody.html', {'open_jobs': rows})
+    return JsonResponse({
+        "ok": True,
+        "html": html,
+        "total": total_all,
+        "filtered_total": total_filtered,
+        "rendered": len(rows),
+        "limited": (limit is not None and total_filtered > (limit or 0)),
+    })
 
 
 @login_required(login_url="/users/login/")

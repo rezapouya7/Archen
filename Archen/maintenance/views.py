@@ -22,6 +22,7 @@ import tempfile
 import os
 import json
 import subprocess
+from pathlib import Path
 
 from production_line.utils import get_user_role
 from production_line.models import ProductionLog, ProductStock
@@ -75,6 +76,33 @@ def maintenance_action(request):
         for log in ProductionLog.objects.order_by('logged_at').all():
             log.apply_inventory()
         messages.success(request, "موجودی‌ها بر اساس گزارش‌های فعلی مجدداً محاسبه شدند.")
+    elif action == "purge_passenger_log":
+        from django.conf import settings
+
+        # Truncate passenger log file (if exists) and run cleanup commands.
+        log_path = Path(getattr(settings, "BASE_DIR", Path(__file__).resolve().parent)).parent / "passenger.log"
+        try:
+            log_path.touch(exist_ok=True)
+            with open(log_path, "w", encoding="utf-8"):
+                pass
+        except Exception:
+            messages.error(request, f"خطا در پاک کردن فایل لاگ: {log_path}")
+            return redirect('maintenance:maintenance')
+
+        commands = [
+            ["find", ".", "-type", "d", "-name", ".Identifier", "-exec", "rm", "-r", "{}", "+"],
+            ["find", ".", "-type", "d", "-name", ".mypy_cache", "-exec", "rm", "-r", "{}", "+"],
+            ["find", ".", "-type", "d", "-name", "__pycache__", "-exec", "rm", "-r", "{}", "+"],
+        ]
+        base_cwd = str(getattr(settings, "BASE_DIR", Path(__file__).resolve().parent))
+        for cmd in commands:
+            try:
+                subprocess.run(cmd, cwd=base_cwd, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            except Exception:
+                messages.error(request, "پاک‌سازی فولدرهای موقت با خطا مواجه شد.")
+                return redirect('maintenance:maintenance')
+
+        messages.success(request, "فایل لاگ پاک شد و فولدرهای موقت حذف شدند.")
     else:
         messages.error(request, "اقدام نامعتبر.")
 

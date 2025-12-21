@@ -1,0 +1,13 @@
+{% for j in open_jobs %}
+<tr class="hover:bg-gray-50" data-section="{{ j.section }}" data-model="{{ j.model|default:'' }}" data-created="{{ j.created_date }}">
+  <td class="p-2 border border-gray-300 text-center">{{ j.job_number }}</td>
+  <td class="p-2 border border-gray-300 text-center">{{ j.section_label }}</td>
+  <td class="p-2 border border-gray-300 text-center">{{ j.model|default:'' }}</td>
+  <td class="p-2 border border-gray-300 text-center">{{ j.item_name|default:'' }}</td>
+  <td class="p-2 border border-gray-300 text-center">{{ j.label_display|default:'' }}</td>
+  <td class="p-2 border border-gray-300 text-center">
+    <span class="num-ltr">{{ j.created_date }}</span>
+    <span class="num-ltr">{{ j.created_time }}</span>
+  </td>
+</tr>
+{% endfor %}

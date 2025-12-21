@@ -266,6 +266,15 @@
         بازسازی موجودی‌ها از روی گزارش‌های فعلی
       </button>
     </form>
+
+    <form method="post" action="{% url 'maintenance:maintenance_action' %}">
+      {% csrf_token %}
+      <input type="hidden" name="action" value="purge_passenger_log">
+      <!-- English: Use Tailwind bg-* utilities so global soften-ui rules keep hover opacity consistent. -->
+      <button type="submit" data-maint-guard {% if not is_superuser %}disabled aria-disabled="true" class="w-full rounded-lg border border-purple-800 text-purple-800 px-4 py-2 font-bold maint-disabled"{% else %}class="w-full rounded-lg border border-purple-800 text-purple-800 px-4 py-2 font-bold hover:bg-purple-200"{% endif %}>
+        پاک کردن فایل لاگ سرور
+      </button>
+    </form>
   </div>
 </div>
 

@@ -67,6 +67,9 @@
   <!-- Per-app backup/restore actions -->
   <div class="space-y-4">
     <h3 class="text-sm font-semibold text-gray-700 text-right">پشتیبان‌گیری و بارگذاری داده‌ها به تفکیک اپ‌ها</h3>
+    <p class="text-xs text-gray-600 text-right">
+      به‌صورت پیش‌فرض، قبل از بارگذاری، داده‌های فعلی پاک می‌شوند تا تکرار ایجاد نشود.
+    </p>
     <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
       <!-- Inventory -->
   <div class="border border-gray-200/60 rounded-lg bg-white/60 p-4 space-y-3 shadow-none">
@@ -89,6 +92,10 @@
             </label>
             <span class="text-xs text-gray-500" data-file-name data-default="فایلی انتخاب نشده است">فایلی انتخاب نشده است</span>
           </div>
+          <label class="inline-flex items-center gap-2 text-xs text-gray-600">
+            <input type="checkbox" name="clear_before" value="1" checked class="h-4 w-4 text-blue-600 rounded border-gray-300" {% if not is_superuser %}disabled{% endif %}>
+            بارگذاری پاک (حذف داده‌های فعلی)
+          </label>
           <button type="submit" {% if not is_superuser %}disabled aria-disabled="true" class="inline-flex items-center gap-1 px-3 py-2 text-xs rounded-md border border-yellow-700 text-yellow-700 maint-disabled"{% else %}class="inline-flex items-center gap-1 px-3 py-2 text-xs rounded-md border border-yellow-700 text-yellow-700 hover:bg-yellow-200"{% endif %} title="بارگذاری پشتیبان انبار">
             {% include "maintenance/partials/icon_upload.svg" %}
             بارگذاری
@@ -117,6 +124,10 @@
             </label>
             <span class="text-xs text-gray-500" data-file-name data-default="فایلی انتخاب نشده است">فایلی انتخاب نشده است</span>
           </div>
+          <label class="inline-flex items-center gap-2 text-xs text-gray-600">
+            <input type="checkbox" name="clear_before" value="1" checked class="h-4 w-4 text-blue-600 rounded border-gray-300" {% if not is_superuser %}disabled{% endif %}>
+            بارگذاری پاک (حذف داده‌های فعلی)
+          </label>
           <button type="submit" {% if not is_superuser %}disabled aria-disabled="true" class="inline-flex items-center gap-1 px-3 py-2 text-xs rounded-md border border-yellow-700 text-yellow-700 maint-disabled"{% else %}class="inline-flex items-center gap-1 px-3 py-2 text-xs rounded-md border border-yellow-700 text-yellow-700 hover:bg-yellow-200"{% endif %} title="بارگذاری پشتیبان حسابداری">
             {% include "maintenance/partials/icon_upload.svg" %}
             بارگذاری
@@ -145,6 +156,10 @@
             </label>
             <span class="text-xs text-gray-500" data-file-name data-default="فایلی انتخاب نشده است">فایلی انتخاب نشده است</span>
           </div>
+          <label class="inline-flex items-center gap-2 text-xs text-gray-600">
+            <input type="checkbox" name="clear_before" value="1" checked class="h-4 w-4 text-blue-600 rounded border-gray-300" {% if not is_superuser %}disabled{% endif %}>
+            بارگذاری پاک (حذف داده‌های فعلی)
+          </label>
           <button type="submit" {% if not is_superuser %}disabled aria-disabled="true" class="inline-flex items-center gap-1 px-3 py-2 text-xs rounded-md border border-yellow-700 text-yellow-700 maint-disabled"{% else %}class="inline-flex items-center gap-1 px-3 py-2 text-xs rounded-md border border-yellow-700 text-yellow-700 hover:bg-yellow-200"{% endif %} title="بارگذاری پشتیبان خط تولید">
             {% include "maintenance/partials/icon_upload.svg" %}
             بارگذاری
@@ -173,6 +188,10 @@
             </label>
             <span class="text-xs text-gray-500" data-file-name data-default="فایلی انتخاب نشده است">فایلی انتخاب نشده است</span>
           </div>
+          <label class="inline-flex items-center gap-2 text-xs text-gray-600">
+            <input type="checkbox" name="clear_before" value="1" checked class="h-4 w-4 text-blue-600 rounded border-gray-300" {% if not is_superuser %}disabled{% endif %}>
+            بارگذاری پاک (حذف داده‌های فعلی)
+          </label>
           <button type="submit" {% if not is_superuser %}disabled aria-disabled="true" class="inline-flex items-center gap-1 px-3 py-2 text-xs rounded-md border border-yellow-700 text-yellow-700 maint-disabled"{% else %}class="inline-flex items-center gap-1 px-3 py-2 text-xs rounded-md border border-yellow-700 text-yellow-700 hover:bg-yellow-200"{% endif %} title="بارگذاری پشتیبان کارها">
             {% include "maintenance/partials/icon_upload.svg" %}
             بارگذاری
@@ -201,6 +220,10 @@
             </label>
             <span class="text-xs text-gray-500" data-file-name data-default="فایلی انتخاب نشده است">فایلی انتخاب نشده است</span>
           </div>
+          <label class="inline-flex items-center gap-2 text-xs text-gray-600">
+            <input type="checkbox" name="clear_before" value="1" checked class="h-4 w-4 text-blue-600 rounded border-gray-300" {% if not is_superuser %}disabled{% endif %}>
+            بارگذاری پاک (حذف داده‌های فعلی)
+          </label>
           <button type="submit" {% if not is_superuser %}disabled aria-disabled="true" class="inline-flex items-center gap-1 px-3 py-2 text-xs rounded-md border border-yellow-700 text-yellow-700 maint-disabled"{% else %}class="inline-flex items-center gap-1 px-3 py-2 text-xs rounded-md border border-yellow-700 text-yellow-700 hover:bg-yellow-200"{% endif %} title="بارگذاری پشتیبان سفارش‌ها">
             {% include "maintenance/partials/icon_upload.svg" %}
             بارگذاری
@@ -229,6 +252,10 @@
             </label>
             <span class="text-xs text-gray-500" data-file-name data-default="فایلی انتخاب نشده است">فایلی انتخاب نشده است</span>
           </div>
+          <label class="inline-flex items-center gap-2 text-xs text-gray-600">
+            <input type="checkbox" name="clear_before" value="1" checked class="h-4 w-4 text-blue-600 rounded border-gray-300" {% if not is_superuser %}disabled{% endif %}>
+            بارگذاری پاک (حذف داده‌های فعلی)
+          </label>
           <button type="submit" {% if not is_superuser %}disabled aria-disabled="true" class="inline-flex items-center gap-1 px-3 py-2 text-xs rounded-md border border-yellow-700 text-yellow-700 maint-disabled"{% else %}class="inline-flex items-center gap-1 px-3 py-2 text-xs rounded-md border border-yellow-700 text-yellow-700 hover:bg-yellow-200"{% endif %} title="بارگذاری پشتیبان کاربران">
             {% include "maintenance/partials/icon_upload.svg" %}
             بارگذاری

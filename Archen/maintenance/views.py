@@ -11,6 +11,9 @@ runtime checks using the shared ``get_user_role`` helper from the
 production_line app.
 """
 
+from django.apps import apps
+from django.db import connection
+from django.db.models import AutoField, BigAutoField, SmallAutoField
 from django.shortcuts import render, redirect
 from django.contrib.auth.decorators import login_required
 from django.contrib import messages
@@ -27,6 +30,26 @@ from pathlib import Path
 from production_line.utils import get_user_role
 from production_line.models import ProductionLog, ProductStock
 from inventory.models import Part, Material
+
+
+# Shared model sets for per-app backup/restore
+INVENTORY_MODELS = [
+    'inventory.ProductModel',
+    'inventory.Product',
+    'inventory.Part',
+    'inventory.Material',
+    'inventory.ProductComponent',
+    'inventory.ProductMaterial',
+]
+ACCOUNTING_MODELS = ['accounting.FinanceRecord']
+PRODUCTION_MODELS = [
+    'production_line.ProductionLine',
+    'production_line.ProductStock',
+    'production_line.ProductionLog',
+]
+JOBS_MODELS = ['jobs.ProductionJob']
+ORDERS_MODELS = ['orders.Order', 'orders.OrderItem']
+USERS_MODELS = ['users.CustomUser']
 
 
 def _user_is_manager_or_superuser(user) -> bool:
@@ -359,20 +382,65 @@ def _dump_models_as_response(models: list[str], filename_prefix: str) -> HttpRes
     return response
 
 
-def _restore_from_upload(request, success_message: str) -> tuple[bool, str | None]:
+def _clear_models_for_restore(model_labels: list[str]) -> None:
+    """Delete existing rows for the given model labels before restoring fixtures."""
+    if not model_labels:
+        return
+    # Reverse order to reduce FK violations when relationships exist.
+    for label in reversed(model_labels):
+        model = apps.get_model(label)
+        model.objects.all().delete()
+
+
+def _reset_sequences_for_models(model_labels: list[str]) -> None:
+    """Align database sequences with the current max PK to avoid collisions."""
+    if not model_labels:
+        return
+    qn = connection.ops.quote_name
+    for label in model_labels:
+        model = apps.get_model(label)
+        pk_field = model._meta.pk
+        if not isinstance(pk_field, (AutoField, BigAutoField, SmallAutoField)):
+            continue
+        table = model._meta.db_table
+        column = pk_field.column
+        with connection.cursor() as cursor:
+            cursor.execute("select pg_get_serial_sequence(%s, %s)", [table, column])
+            seq_name = cursor.fetchone()[0]
+            if not seq_name:
+                continue
+            table_q = qn(table)
+            column_q = qn(column)
+            cursor.execute(
+                f"select setval(%s, (select coalesce(max({column_q}), 1) from {table_q}), true)",
+                [seq_name],
+            )
+
+
+def _restore_from_upload(
+    request,
+    success_message: str,
+    models: list[str] | None = None,
+) -> tuple[bool, str | None]:
     """Common restore flow using Django loaddata. Returns (ok, error_message)."""
     uploaded_file = request.FILES.get('file') or request.FILES.get('backup_file')
     if not uploaded_file:
         return False, "هیچ فایلی برای بارگذاری انتخاب نشده است."
     if not request.user.is_superuser:
         return False, "فقط ادمین می‌تواند این عملیات را انجام دهد."
+    model_labels = models or []
+    clear_before = request.POST.get('clear_before') == '1'
     try:
         with tempfile.NamedTemporaryFile(delete=False, suffix='.json') as tmp:
             for chunk in uploaded_file.chunks():
                 tmp.write(chunk)
             tmp_path = tmp.name
         try:
+            if clear_before and model_labels:
+                _clear_models_for_restore(model_labels)
             management.call_command('loaddata', tmp_path, verbosity=0)
+            if model_labels:
+                _reset_sequences_for_models(model_labels)
             messages.success(request, success_message)
             return True, None
         except Exception as e:
@@ -391,16 +459,8 @@ def _restore_from_upload(request, success_message: str) -> tuple[bool, str | Non
 def backup_inventory(request):
     if not _user_is_manager_or_superuser(request.user):
         return HttpResponseForbidden("فقط مدیر یا ادمین می‌تواند این بخش را مشاهده کند.")
-    models = [
-        'inventory.ProductModel',
-        'inventory.Product',
-        'inventory.Part',
-        'inventory.Material',
-        'inventory.ProductComponent',
-        'inventory.ProductMaterial',
-    ]
     # Persian filename: 'پشتیبان-انبار_YYYY-MM-DD_HH-MM-SS.json'
-    return _dump_models_as_response(models, 'پشتیبان-انبار')
+    return _dump_models_as_response(INVENTORY_MODELS, 'پشتیبان-انبار')
 
 
 @login_required
@@ -410,7 +470,11 @@ def restore_inventory(request):
         return HttpResponseForbidden("فقط ادمین می‌تواند این بخش را انجام دهد.")
     if request.method != 'POST':
         return redirect('maintenance:maintenance')
-    ok, err = _restore_from_upload(request, "پشتیبان انبار با موفقیت بارگذاری شد.")
+    ok, err = _restore_from_upload(
+        request,
+        "پشتیبان انبار با موفقیت بارگذاری شد.",
+        INVENTORY_MODELS,
+    )
     if not ok and err:
         messages.error(request, err)
     return redirect('maintenance:maintenance')
@@ -421,9 +485,8 @@ def restore_inventory(request):
 def backup_accounting(request):
     if not _user_is_manager_or_superuser(request.user):
         return HttpResponseForbidden("فقط مدیر یا ادمین می‌تواند این بخش را مشاهده کند.")
-    models = ['accounting.FinanceRecord']
     # Persian filename: 'پشتیبان-حسابداری_YYYY-MM-DD_HH-MM-SS.json'
-    return _dump_models_as_response(models, 'پشتیبان-حسابداری')
+    return _dump_models_as_response(ACCOUNTING_MODELS, 'پشتیبان-حسابداری')
 
 
 @login_required
@@ -433,7 +496,11 @@ def restore_accounting(request):
         return HttpResponseForbidden("فقط ادمین می‌تواند این بخش را انجام دهد.")
     if request.method != 'POST':
         return redirect('maintenance:maintenance')
-    ok, err = _restore_from_upload(request, "پشتیبان حسابداری با موفقیت بارگذاری شد.")
+    ok, err = _restore_from_upload(
+        request,
+        "پشتیبان حسابداری با موفقیت بارگذاری شد.",
+        ACCOUNTING_MODELS,
+    )
     if not ok and err:
         messages.error(request, err)
     return redirect('maintenance:maintenance')
@@ -444,12 +511,7 @@ def restore_accounting(request):
 def backup_production(request):
     if not _user_is_manager_or_superuser(request.user):
         return HttpResponseForbidden("فقط مدیر یا ادمین می‌تواند این بخش را مشاهده کند.")
-    models = [
-        'production_line.ProductionLine',
-        'production_line.ProductStock',
-        'production_line.ProductionLog',
-    ]
-    return _dump_models_as_response(models, 'پشتیبان-خط-تولید')
+    return _dump_models_as_response(PRODUCTION_MODELS, 'پشتیبان-خط-تولید')
 
 
 @login_required
@@ -459,7 +521,11 @@ def restore_production(request):
         return HttpResponseForbidden("فقط ادمین می‌تواند این بخش را انجام دهد.")
     if request.method != 'POST':
         return redirect('maintenance:maintenance')
-    ok, err = _restore_from_upload(request, "پشتیبان خط تولید با موفقیت بارگذاری شد.")
+    ok, err = _restore_from_upload(
+        request,
+        "پشتیبان خط تولید با موفقیت بارگذاری شد.",
+        PRODUCTION_MODELS,
+    )
     if not ok and err:
         messages.error(request, err)
     return redirect('maintenance:maintenance')
@@ -470,8 +536,7 @@ def restore_production(request):
 def backup_jobs(request):
     if not _user_is_manager_or_superuser(request.user):
         return HttpResponseForbidden("فقط مدیر یا ادمین می‌تواند این بخش را مشاهده کند.")
-    models = ['jobs.ProductionJob']
-    return _dump_models_as_response(models, 'پشتیبان-کارها')
+    return _dump_models_as_response(JOBS_MODELS, 'پشتیبان-کارها')
 
 
 @login_required
@@ -481,7 +546,11 @@ def restore_jobs(request):
         return HttpResponseForbidden("فقط ادمین می‌تواند این بخش را انجام دهد.")
     if request.method != 'POST':
         return redirect('maintenance:maintenance')
-    ok, err = _restore_from_upload(request, "پشتیبان کارها با موفقیت بارگذاری شد.")
+    ok, err = _restore_from_upload(
+        request,
+        "پشتیبان کارها با موفقیت بارگذاری شد.",
+        JOBS_MODELS,
+    )
     if not ok and err:
         messages.error(request, err)
     return redirect('maintenance:maintenance')
@@ -492,8 +561,7 @@ def restore_jobs(request):
 def backup_orders(request):
     if not _user_is_manager_or_superuser(request.user):
         return HttpResponseForbidden("فقط مدیر یا ادمین می‌تواند این بخش را مشاهده کند.")
-    models = ['orders.Order', 'orders.OrderItem']
-    return _dump_models_as_response(models, 'پشتیبان-سفارش‌ها')
+    return _dump_models_as_response(ORDERS_MODELS, 'پشتیبان-سفارش‌ها')
 
 
 @login_required
@@ -503,7 +571,11 @@ def restore_orders(request):
         return HttpResponseForbidden("فقط ادمین می‌تواند این بخش را انجام دهد.")
     if request.method != 'POST':
         return redirect('maintenance:maintenance')
-    ok, err = _restore_from_upload(request, "پشتیبان سفارش‌ها با موفقیت بارگذاری شد.")
+    ok, err = _restore_from_upload(
+        request,
+        "پشتیبان سفارش‌ها با موفقیت بارگذاری شد.",
+        ORDERS_MODELS,
+    )
     if not ok and err:
         messages.error(request, err)
     return redirect('maintenance:maintenance')
@@ -514,8 +586,7 @@ def restore_orders(request):
 def backup_users(request):
     if not _user_is_manager_or_superuser(request.user):
         return HttpResponseForbidden("فقط مدیر یا ادمین می‌تواند این بخش را مشاهده کند.")
-    models = ['users.CustomUser']
-    return _dump_models_as_response(models, 'پشتیبان-کاربران')
+    return _dump_models_as_response(USERS_MODELS, 'پشتیبان-کاربران')
 
 
 @login_required
@@ -525,7 +596,11 @@ def restore_users(request):
         return HttpResponseForbidden("فقط ادمین می‌تواند این بخش را انجام دهد.")
     if request.method != 'POST':
         return redirect('maintenance:maintenance')
-    ok, err = _restore_from_upload(request, "پشتیبان کاربران با موفقیت بارگذاری شد.")
+    ok, err = _restore_from_upload(
+        request,
+        "پشتیبان کاربران با موفقیت بارگذاری شد.",
+        USERS_MODELS,
+    )
     if not ok and err:
         messages.error(request, err)
     return redirect('maintenance:maintenance')

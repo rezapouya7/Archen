@@ -1,6 +1,8 @@
 # PATH: /Archen/users/forms.py
 from django import forms
+from django.contrib.auth import authenticate
 from django.contrib.auth.forms import AuthenticationForm
+from django.core.exceptions import MultipleObjectsReturned
 from .models import CustomUser
 
 # ===== Tailwind styling =====
@@ -244,7 +246,9 @@ class LoginAuthenticationForm(TailwindFormMixin, AuthenticationForm):
             'توجه داشته باشید که هر دو فیلد ممکن است به بزرگی و کوچکی حروف حساس باشند.'
         ),
         # Shown when the user account is inactive
-        'inactive': 'این حساب کاربری غیرفعال است.'
+        'inactive': 'این حساب کاربری غیرفعال است.',
+        # Shown when duplicate usernames exist in the database
+        'duplicate_username': 'برای این نام کاربری چند حساب وجود دارد. لطفاً با مدیر سیستم تماس بگیرید.'
     }
 
     def __init__(self, *args, **kwargs):
@@ -254,3 +258,24 @@ class LoginAuthenticationForm(TailwindFormMixin, AuthenticationForm):
             self.fields['username'].label = 'نام کاربری'
         if 'password' in self.fields:
             self.fields['password'].label = 'گذرواژه'
+
+    def clean(self):
+        username = self.cleaned_data.get('username')
+        password = self.cleaned_data.get('password')
+
+        if username and password:
+            try:
+                self.user_cache = authenticate(self.request, username=username, password=password)
+            except MultipleObjectsReturned:
+                # Prevent a 500 error and show a clear message for duplicate usernames.
+                raise forms.ValidationError(
+                    self.error_messages['duplicate_username'],
+                    code='duplicate_username',
+                )
+
+            if self.user_cache is None:
+                raise self.get_invalid_login_error()
+
+            self.confirm_login_allowed(self.user_cache)
+
+        return self.cleaned_data

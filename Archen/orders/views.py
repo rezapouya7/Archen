@@ -915,17 +915,18 @@ class _ItemsSaverMixin:
             return 'در انبار'
         return 'در حال ساخت'
 
-    def _resolve_final_status(self, requested_status, jobs, old_status=None):
+    def _resolve_final_status(self, requested_status, jobs, old_status=None, force_ship=False):
         """
         Apply status rules:
         - If user requests ارسال شده/لغو شده/گارانتی, honor it (shipping only when all jobs are تولید شده,
           unless the previous status was already ارسال شده).
+        - When force_ship is True, allow ارسال شده regardless of job completion (used when a driver phone exists).
         - Otherwise, status follows the automatic value derived from jobs.
         """
         auto_status = self._auto_status_from_jobs(jobs)
         req = (requested_status or '').strip()
         if req in ('ارسال شده', 'لغو شده', 'گارانتی'):
-            if req == 'ارسال شده' and old_status != 'ارسال شده' and auto_status != 'در انبار':
+            if req == 'ارسال شده' and not force_ship and old_status != 'ارسال شده' and auto_status != 'در انبار':
                 return None, auto_status, "برای تغییر وضعیت به «ارسال شده» باید همه شماره کارها برچسب «تولید شده» داشته باشند."
             return req or auto_status, auto_status, None
         return auto_status, auto_status, None
@@ -1250,10 +1251,18 @@ class OrderCreateView(LoginRequiredMixin, _ItemsSaverMixin, CreateView):
             except Exception:
                 selected_jobs = []
 
+        # Driver phone forces shipped status on save.
+        driver_phone = (form.cleaned_data.get('driver_phone') or '').strip()
+        requested_status = form.cleaned_data.get('status')
+        force_ship = False
+        if driver_phone:
+            requested_status = 'ارسال شده'
+            force_ship = True
         final_status, _auto_status, status_error = self._resolve_final_status(
-            form.cleaned_data.get('status'),
+            requested_status,
             selected_jobs,
             old_status=None,
+            force_ship=force_ship,
         )
         if status_error:
             form.add_error('status', status_error)
@@ -1513,8 +1522,10 @@ class OrderUpdateView(LoginRequiredMixin, _ItemsSaverMixin, UpdateView):
         try:
             prev_order = self.get_object()
             old_status = getattr(prev_order, "status", None)
+            old_driver_phone = (getattr(prev_order, "driver_phone", "") or "").strip()
         except Exception:
             old_status = None
+            old_driver_phone = ''
         selected_jobs: list = []
         raw_ids = form.cleaned_data.get('job_numbers') or []
         try:
@@ -1527,10 +1538,25 @@ class OrderUpdateView(LoginRequiredMixin, _ItemsSaverMixin, UpdateView):
             except Exception:
                 selected_jobs = []
 
+        # Driver phone forces shipped status; when removed, prefer the stored previous status.
+        driver_phone = (form.cleaned_data.get('driver_phone') or '').strip()
+        status_before_driver = (self.request.POST.get('status_before_driver_phone') or '').strip()
+        requested_status = form.cleaned_data.get('status')
+        requested_status_value = (requested_status or '').strip()
+        force_ship = False
+        if driver_phone:
+            requested_status = 'ارسال شده'
+            force_ship = True
+        elif old_driver_phone and not driver_phone:
+            if status_before_driver and (not requested_status_value or requested_status_value == 'ارسال شده'):
+                requested_status = status_before_driver
+            elif requested_status_value == 'ارسال شده':
+                requested_status = ''
         final_status, _auto_status, status_error = self._resolve_final_status(
-            form.cleaned_data.get('status'),
+            requested_status,
             selected_jobs,
             old_status=old_status,
+            force_ship=force_ship,
         )
         if status_error:
             form.add_error('status', status_error)

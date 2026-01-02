@@ -70,6 +70,7 @@
         {{ form.product_models }}
         {{ form.requested_products }}
         <input type="hidden" name="qr_code" value="{{ pre_qr_code|default:form.instance.qr_code|default:'' }}">
+        <input type="hidden" name="status_before_driver_phone" id="status-before-driver-phone" value="">
       </div>
 
       {% if form.non_field_errors %}
@@ -380,6 +381,8 @@
     const jobsEmptyNotice = document.getElementById('jobs-empty-notice');
     const statusSelect = document.getElementById('id_status');
     const MANUAL_STATUS_VALUES = ['ارسال شده','لغو شده','گارانتی'];
+    const driverPhoneInput = document.getElementById('id_driver_phone');
+    const statusBeforeDriverPhoneInput = document.getElementById('status-before-driver-phone');
     // Job number search input for client-side filtering
     const jobSearchInput = document.getElementById('job-search-input');
     if (jobSearchInput) {
@@ -460,10 +463,50 @@
       return statusSelect && (statusSelect.value || '').trim() === 'گارانتی';
     }
 
-    function computeAutoStatusFromSelectedJobs() {
+    function getTrimValue(el) {
+      return (el && el.value ? el.value : '').trim();
+    }
+
+    function storeStatusBeforeDriverPhone() {
+      if (!statusBeforeDriverPhoneInput) return;
+      if (!statusBeforeDriverPhoneInput.value) {
+        statusBeforeDriverPhoneInput.value = getTrimValue(statusSelect);
+      }
+    }
+
+    function restoreStatusAfterDriverPhone() {
+      if (!statusSelect) return;
+      const previous = getTrimValue(statusBeforeDriverPhoneInput);
+      if (previous) {
+        statusSelect.value = previous;
+        statusBeforeDriverPhoneInput.value = '';
+      } else {
+        computeAutoStatusFromSelectedJobs(true);
+      }
+    }
+
+    function syncStatusWithDriverPhone() {
+      if (!statusSelect || !driverPhoneInput) return;
+      const hasDriverPhone = Boolean(getTrimValue(driverPhoneInput));
+      const currentStatus = getTrimValue(statusSelect);
+      if (hasDriverPhone) {
+        storeStatusBeforeDriverPhone();
+        if (currentStatus !== 'ارسال شده') {
+          statusSelect.value = 'ارسال شده';
+          statusSelect.dispatchEvent(new Event('change', { bubbles: true }));
+        }
+        return;
+      }
+      if (currentStatus === 'ارسال شده') {
+        restoreStatusAfterDriverPhone();
+        statusSelect.dispatchEvent(new Event('change', { bubbles: true }));
+      }
+    }
+
+    function computeAutoStatusFromSelectedJobs(force) {
       if (!statusSelect) return;
       const currentVal = (statusSelect.value || '').trim();
-      if (MANUAL_STATUS_VALUES.includes(currentVal)) return;
+      if (!force && MANUAL_STATUS_VALUES.includes(currentVal)) return;
       const jobsArray = Array.from(selectedJobs.values());
       if (!jobsArray.length) {
         statusSelect.value = 'در انتظار';
@@ -493,8 +536,16 @@
     // Ensure quantities are synced right before submission (covers cases where spinners
     // don't emit input events on some browsers).
     if (orderForm) {
-      orderForm.addEventListener('submit', function () {
+      orderForm.addEventListener('submit', function (event) {
         updateRequestedProducts();
+        if (statusSelect) {
+          const currentStatus = getTrimValue(statusSelect);
+          const statusLabel = currentStatus ? `«${currentStatus}»` : 'بدون وضعیت';
+          const ok = window.confirm(`آیا از انتخاب وضعیت ${statusLabel} مطمئن هستید؟`);
+          if (!ok) {
+            event.preventDefault();
+          }
+        }
       });
     }
 
@@ -739,6 +790,10 @@
     }
     if (statusSelect) {
       statusSelect.addEventListener('change', function () {
+        const hasDriverPhone = Boolean(getTrimValue(driverPhoneInput));
+        if (hasDriverPhone && getTrimValue(statusSelect) !== 'ارسال شده') {
+          statusSelect.value = 'ارسال شده';
+        }
         const val = (statusSelect.value || '').trim();
         if (val === 'لغو شده') {
           selectedJobs.clear();
@@ -749,8 +804,13 @@
         fetchJobs();
       });
     }
+    if (driverPhoneInput) {
+      driverPhoneInput.addEventListener('input', syncStatusWithDriverPhone);
+      driverPhoneInput.addEventListener('change', syncStatusWithDriverPhone);
+    }
     // Initial render from server-provided data
     setAvailableJobsData(availableJobsData);
+    syncStatusWithDriverPhone();
 
     /**
      * Render the product list UI for the given products.  Each entry

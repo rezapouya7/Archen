@@ -69,6 +69,7 @@ class Order(models.Model):
         help_text="آخرین مرحله انجام‌شده در خط تولید."
     )
     description = models.TextField(blank=True, null=True)
+    is_priority = models.BooleanField(default=False, verbose_name="اولویت دارد")
 
     # Each order is assigned a unique QR code on creation.  This string can be
     # encoded into a QR graphic externally.  It is populated automatically

@@ -88,6 +88,10 @@ class OrderListView(LoginRequiredMixin, ListView):
         status_filter = (self.request.GET.get('status') or '').strip()
         if status_filter:
             qs = qs.filter(status=status_filter)
+        priority_raw = (self.request.GET.get('priority') or '').strip().lower()
+        priority_only = priority_raw in ('1', 'true', 'yes', 'on')
+        if priority_only:
+            qs = qs.filter(is_priority=True)
         # Apply server-side search across multiple fields if provided
         search_raw = (self.request.GET.get('search') or '').strip()
         if search_raw:
@@ -242,7 +246,7 @@ class OrderListView(LoginRequiredMixin, ListView):
                 search_q |= Q(id__in=job_order_ids)
 
             qs = qs.filter(search_q).distinct()
-        has_filters = bool(status_filter or search_raw)
+        has_filters = bool(status_filter or search_raw or priority_only)
         limit_param = (self.request.GET.get('limit') or '').strip().lower()
         is_export = getattr(self, '_exporting', False)
         if has_filters or is_export or limit_param == 'all':
@@ -262,6 +266,8 @@ class OrderListView(LoginRequiredMixin, ListView):
         context['current_status'] = (self.request.GET.get('status') or '').strip()
         # Pass through search query so the value persists in the input box
         context['search_query'] = (self.request.GET.get('search') or '').strip()
+        priority_raw = (self.request.GET.get('priority') or '').strip().lower()
+        context['priority_only'] = priority_raw in ('1', 'true', 'yes', 'on')
         # Total count of orders (unfiltered) for status bar display
         try:
             context['orders_total'] = Order.objects.count()
@@ -375,6 +381,7 @@ def orders_list_export_xlsx(request):
             getattr(order, 'color_code', '') or '',
             getattr(order, 'fabric_description', '') or '',
             getattr(order, 'description', '') or '',
+            'بله' if getattr(order, 'is_priority', False) else 'خیر',
             join_clean(model_tokens),
             join_clean(items_summary),
             join_clean(job_numbers),
@@ -399,6 +406,7 @@ def orders_list_export_xlsx(request):
         'کد رنگ',
         'توضیحات پارچه',
         'توضیحات سفارش',
+        'اولویت دارد',
         'مدل‌های انتخاب‌شده',
         'محصولات انتخاب‌شده',
         'شماره کارها',

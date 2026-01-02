@@ -62,6 +62,7 @@ TW_SELECT = (
     "w-full border border-gray-300 rounded px-3 py-2 text-sm bg-white "
     "focus:outline-none focus:ring-2 focus:ring-green-600 focus:border-green-600"
 )
+TW_CHECKBOX = "h-4 w-4"
 
 
 COMMON_DATE_ATTRS = {
@@ -171,6 +172,7 @@ class OrderForm(forms.ModelForm):
             "color_code": "کد رنگ",
             "status": "وضعیت",
             "description": "توضیحات",
+            "is_priority": "اولویت دارد",
             # New field labels
             "badge_number": "شماره بیجک",
             "producer": "تولید کننده",
@@ -199,6 +201,7 @@ class OrderForm(forms.ModelForm):
             "color_code": forms.TextInput(attrs={"class": TW_INPUT}),
             "status": forms.Select(attrs={"class": TW_SELECT}),
             "description": forms.Textarea(attrs={"class": TW_TEXTAREA, "rows": 2}),
+            "is_priority": forms.CheckboxInput(attrs={"class": TW_CHECKBOX}),
         }
 
     def __init__(self, *args, **kwargs):

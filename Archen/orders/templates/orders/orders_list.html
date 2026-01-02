@@ -42,10 +42,14 @@
 {% endblock %}
 {% block content %}
     <div class="mt-2 text-[11px] text-gray-600 text-right space-y-0.5">
-      <div class="w-full flex justify-start">
+      <div class="w-full flex flex-wrap items-center justify-start gap-4">
         <label class="inline-flex items-center gap-1">
           <span>نمایش کل لیست</span>
           <input id="orders_show_all" type="checkbox" class="h-3 w-3 rounded border-gray-300">
+        </label>
+        <label class="inline-flex items-center gap-1">
+          <span>نمایش فقط سفارش‌هایی که اولویت دارد</span>
+          <input id="orders_priority_only" type="checkbox" class="h-3 w-3 rounded border-gray-300" {% if priority_only %}checked{% endif %}>
         </label>
       </div>
     </div>
@@ -55,7 +59,7 @@
       <span id="ordersTotal" data-total="{{ orders_total }}" class="hidden"></span><table id="ordersTable" class="min-w-full border border-gray-200 whitespace-nowrap sm:whitespace-normal">        <thead class="bg-gray-50">          <tr class="text-xs sm:text-sm">            <th class="p-2 border text-center"><span class="sr-only">انتخاب</span></th>            <th class="p-2 border text-center">              <button type="button" class="sort-btn bg-transparent text-inherit text-xs sm:text-sm font-medium inline-flex items-center" data-col="1" onclick="sortByCol(this, 'ordersTable')">                شماره بیجک                <svg class="sort-indicator ms-1 w-3 h-3 text-gray-500 opacity-40 transition-all duration-150" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 14l-5-7h10l-5 7z"/></svg>              </button>            </th>            <th class="p-2 border text-center">              <button type="button" class="sort-btn bg-transparent text-inherit text-xs sm:text-sm font-medium inline-flex items-center" data-col="2" onclick="sortByCol(this, 'ordersTable')">                مشتری                <svg class="sort-indicator ms-1 w-3 h-3 text-gray-500 opacity-40 transition-all duration-150" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 14l-5-7h10l-5 7z"/></svg>              </button>            </th>            <th class="p-2 border text-center">              <button type="button" class="sort-btn bg-transparent text-inherit text-xs sm:text-sm font-medium inline-flex items-center" data-col="3" onclick="sortByCol(this, 'ordersTable')">                نام فروشگاه                <svg class="sort-indicator ms-1 w-3 h-3 text-gray-500 opacity-40 transition-all duration-150" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 14l-5-7h10l-5 7z"/></svg>              </button>            </th>            <th class="p-2 border text-center">              <button type="button" class="sort-btn bg-transparent text-inherit text-xs sm:text-sm font-medium inline-flex items-center" data-col="4" onclick="sortByColDate(this, 'ordersTable')">                تاریخ سفارش                <svg class="sort-indicator ms-1 w-3 h-3 text-gray-500 opacity-40 transition-all duration-150" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 14l-5-7h10l-5 7z"/></svg>              </button>            </th>            <th class="p-2 border text-center">              <button type="button" class="sort-btn bg-transparent text-inherit text-xs sm:text-sm font-medium inline-flex items-center" data-col="5" onclick="sortByCol(this, 'ordersTable')">                وضعیت                <svg class="sort-indicator ms-1 w-3 h-3 text-gray-500 opacity-40 transition-all duration-150" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 14l-5-7h10l-5 7z"/></svg>              </button>            </th>          </tr>        </thead>        
         <tbody>
           {% for order in orders %}
-          <tr class="text-center border-b order-row cursor-pointer" data-edit-url="{% url 'orders:edit' order.id %}">
+          <tr class="text-center border-b order-row cursor-pointer{% if order.is_priority %} priority-order{% endif %}" data-edit-url="{% url 'orders:edit' order.id %}">
             <td class="p-2 border">
               <input type="checkbox" form="bulkForm" name="selected_orders" value="{{ order.id }}" aria-label="select">
             </td>
@@ -92,6 +96,14 @@
       #ordersTable tbody tr.order-row:focus-within {
         background-color: rgba(191,219,254,0.45);
         box-shadow: inset 0 0 0 1px rgba(59,130,246,0.35);
+      }
+      #ordersTable tbody tr.priority-order {
+        background-color: rgba(253, 230, 138, 0.45);
+      }
+      #ordersTable tbody tr.priority-order:hover,
+      #ordersTable tbody tr.priority-order:focus-within {
+        background-color: rgba(253, 224, 71, 0.55);
+        box-shadow: inset 0 0 0 1px rgba(217, 119, 6, 0.35);
       }
       .badge-cell {
         direction: ltr;
@@ -145,9 +157,11 @@ document.addEventListener('DOMContentLoaded', ensureCsrfCookie);
   function hasOrdersFilter(){
     const searchInput = document.getElementById('searchInput');
     const statusSel = document.getElementById('statusFilter');
+    const priorityOnly = document.getElementById('orders_priority_only');
     const q = (searchInput && searchInput.value ? searchInput.value : '').trim();
     const statusVal = (statusSel && statusSel.value) || '';
-    return Boolean(q || statusVal);
+    const priorityVal = priorityOnly && priorityOnly.checked;
+    return Boolean(q || statusVal || priorityVal);
   }
   function fetchAndSwap(){
     try {
@@ -159,6 +173,8 @@ document.addEventListener('DOMContentLoaded', ensureCsrfCookie);
       const q = (searchInput && searchInput.value ? searchInput.value : '').trim();
       if (q) params.set('search', q);
       if (statusSel && statusSel.value) params.set('status', statusSel.value);
+      const priorityOnly = document.getElementById('orders_priority_only');
+      if (priorityOnly && priorityOnly.checked) params.set('priority', '1');
       const hasFilters = hasOrdersFilter();
       const effectiveLimit = hasFilters ? 'all' : ordersCurrentLimit;
       if (effectiveLimit === 'all') {
@@ -199,6 +215,7 @@ document.addEventListener('DOMContentLoaded', ensureCsrfCookie);
   document.addEventListener('DOMContentLoaded', function(){
     const searchInput = document.getElementById('searchInput');
     const statusSel = document.getElementById('statusFilter');
+    const priorityOnly = document.getElementById('orders_priority_only');
     // Neutralize inline handlers so no form submit/enter is required
     try { if (statusSel) statusSel.onchange = null; } catch(_){ }
     try { if (searchInput) searchInput.onkeydown = null; } catch(_){ }
@@ -210,6 +227,10 @@ document.addEventListener('DOMContentLoaded', ensureCsrfCookie);
       const params = new URLSearchParams(window.location.search || '');
       const limitParam = (params.get('limit') || '').toLowerCase();
       ordersCurrentLimit = limitParam === 'all' ? 'all' : ORDERS_LIMIT_DEFAULT;
+      const priorityParam = (params.get('priority') || '').toLowerCase();
+      if (priorityOnly) {
+        priorityOnly.checked = ['1', 'true', 'yes', 'on'].includes(priorityParam);
+      }
       const initialHasFilters = hasOrdersFilter();
       ordersHasLoadedAll = initialHasFilters || ordersCurrentLimit === 'all';
       const showAllCheckbox = document.getElementById('orders_show_all');
@@ -227,6 +248,11 @@ document.addEventListener('DOMContentLoaded', ensureCsrfCookie);
             return;
           }
           ordersCurrentLimit = showAllCheckbox.checked ? 'all' : ORDERS_LIMIT_DEFAULT;
+          fetchAndSwap();
+        });
+      }
+      if (priorityOnly) {
+        priorityOnly.addEventListener('change', function(){
           fetchAndSwap();
         });
       }
@@ -391,16 +417,20 @@ document.addEventListener('DOMContentLoaded', function(){
     var params = new URLSearchParams();
     var statusSelect = document.getElementById('statusFilter');
     var searchInput = document.getElementById('searchInput');
+    var priorityOnly = document.getElementById('orders_priority_only');
     if (statusSelect && statusSelect.value) params.set('status', statusSelect.value);
     if (searchInput && searchInput.value) params.set('search', searchInput.value.trim());
+    if (priorityOnly && priorityOnly.checked) params.set('priority', '1');
     var qs = params.toString();
     exportBtn.href = qs ? baseHref + '?' + qs : baseHref;
   }
   updateExportHref();
   var statusSelect = document.getElementById('statusFilter');
   var searchInput = document.getElementById('searchInput');
+  var priorityOnly = document.getElementById('orders_priority_only');
   if (statusSelect) statusSelect.addEventListener('change', updateExportHref);
   if (searchInput) searchInput.addEventListener('input', updateExportHref);
+  if (priorityOnly) priorityOnly.addEventListener('change', updateExportHref);
 });
 
 </script>{% endblock %}

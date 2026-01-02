@@ -90,17 +90,12 @@
       </div>
 
       {% for field in form.visible_fields %}
-        {% if field.name == 'fabric_description' or field.name == 'description' %}
+        {% if field.name == 'is_priority' %}
           <div class="flex flex-col sm:col-span-2">
-        {% elif field.name == 'badge_number' %}
-          <div class="flex flex-col" id="badge-field">
-        {% else %}
-          <div class="flex flex-col">
-        {% endif %}
-            <label for="{{ field.id_for_label }}" class="text-sm text-gray-700 mb-1 font-bold">
-              {{ field.label }}{% if field.field.required %}<span class="text-red-600">*</span>{% endif %}
+            <label class="inline-flex items-center gap-2 text-xs bg-gray-50 border border-gray-200 px-2 py-1 rounded hover:bg-gray-100 w-fit">
+              {{ field }}
+              <span class="text-gray-700">{{ field.label }}</span>
             </label>
-            {{ field }}
             {% if field.help_text %}
               <p class="text-xs text-gray-500 mt-1">{{ field.help_text }}</p>
             {% endif %}
@@ -110,6 +105,28 @@
               </div>
             {% endif %}
           </div>
+        {% else %}
+          {% if field.name == 'fabric_description' or field.name == 'description' %}
+            <div class="flex flex-col sm:col-span-2">
+          {% elif field.name == 'badge_number' %}
+            <div class="flex flex-col" id="badge-field">
+          {% else %}
+            <div class="flex flex-col">
+          {% endif %}
+              <label for="{{ field.id_for_label }}" class="text-sm text-gray-700 mb-1 font-bold">
+                {{ field.label }}{% if field.field.required %}<span class="text-red-600">*</span>{% endif %}
+              </label>
+              {{ field }}
+              {% if field.help_text %}
+                <p class="text-xs text-gray-500 mt-1">{{ field.help_text }}</p>
+              {% endif %}
+              {% if field.errors %}
+                <div class="text-xs text-red-600 mt-1">
+                  {% for e in field.errors %}<p>{{ e }}</p>{% endfor %}
+                </div>
+              {% endif %}
+            </div>
+        {% endif %}
       {% endfor %}
 
       {# QR UI is moved to the top-left container; no label or code text shown. #}

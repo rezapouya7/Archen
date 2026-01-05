@@ -250,11 +250,11 @@ class Part(models.Model):
         ]
 
     def is_below_threshold(self) -> bool:
-        """Return True if either stock bucket is below its threshold."""
+        """Return True if total stock is below the threshold."""
         thr = self.threshold or 0
         cut = self.stock_cut or 0
         cnc = self.stock_cnc_tools or 0
-        return (cut < thr) or (cnc < thr)
+        return (cut + cnc) < thr
 
     def __str__(self) -> str:
         return f"{self.product_model} - {self.name}"

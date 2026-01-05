@@ -77,6 +77,9 @@
           <th class="p-2 border">
             <button type="button" id="bulkHeaderCnc" class="bg-transparent text-inherit text-sm font-medium inline-flex items-center" title="ویرایش گروهی ستون سی‌ان‌سی و ابزار">سی‌ان‌سی و ابزار</button>
           </th>
+          <th class="p-2 border">
+            <button type="button" id="bulkHeaderThreshold" class="bg-transparent text-inherit text-sm font-medium inline-flex items-center" title="ویرایش گروهی ستون آستانه هشدار">آستانه هشدار</button>
+          </th>
         </tr>
       </thead>
       <tbody>
@@ -90,23 +93,26 @@
             <a href="{% url 'inventory:parts_edit' p.pk %}" class="block w-full h-full px-2 py-2 text-black hover:bg-cyan-300 focus:bg-cyan-300 rounded transition-colors duration-100 text-sm truncate-ellipsis">{{ p.name }}</a>
           </td>
           <td class="p-2 border">{{ p.product_model }}</td>
-          {# Display stock_cut: show 0 instead of dash; highlight if stock is below or equal to threshold. #}
-          {% with cut=p.stock_cut|default_if_none:0 thr=p.threshold|default_if_none:0 %}
+          {# Display stock cells: highlight both if total (cut + cnc) is at/below threshold. #}
+          {% with cut=p.stock_cut|default_if_none:0 cnc=p.stock_cnc_tools|default_if_none:0 thr=p.threshold|default_if_none:0 %}
+          {% with total=cut|add:cnc %}
           <td class="p-2 border text-center">
-            <span class="editable font-bold {% if cut <= thr %}text-red-700{% else %}text-green-700{% endif %}"
+            <span class="editable font-bold {% if total <= thr %}text-red-700{% else %}text-green-700{% endif %}"
                   data-id="{{ p.id }}" data-field="stock_cut" title="برای ویرایش کلیک کنید">{{ cut }}</span>
           </td>
-          {% endwith %}
-          {# Display stock_cnc_tools: show 0 instead of dash; highlight if below or equal to threshold. #}
-          {% with cnc=p.stock_cnc_tools|default_if_none:0 thr=p.threshold|default_if_none:0 %}
           <td class="p-2 border text-center">
-            <span class="editable font-bold {% if cnc <= thr %}text-red-700{% else %}text-green-700{% endif %}"
+            <span class="editable font-bold {% if total <= thr %}text-red-700{% else %}text-green-700{% endif %}"
                   data-id="{{ p.id }}" data-field="stock_cnc_tools" title="برای ویرایش کلیک کنید">{{ cnc }}</span>
           </td>
+          <td class="p-2 border text-center">
+            <span class="editable font-bold text-gray-700"
+                  data-id="{{ p.id }}" data-field="threshold" title="برای ویرایش کلیک کنید">{{ thr }}</span>
+          </td>
+          {% endwith %}
           {% endwith %}
         </tr>
         {% empty %}
-        <tr><td colspan="5" class="p-4 text-center text-gray-500">موردی یافت نشد.</td></tr>
+        <tr><td colspan="6" class="p-4 text-center text-gray-500">موردی یافت نشد.</td></tr>
         {% endfor %}
       </tbody>
     </table>
@@ -236,14 +242,28 @@
     return '';
   }
 
-  function applyColor(el, value, thr) {
-    const v = Number(value) || 0;
+  function isBelowThreshold(cut, cnc, thr) {
+    const c = Number(cut) || 0;
+    const n = Number(cnc) || 0;
     const t = Number(thr) || 0;
-    el.classList.remove('text-red-700', 'text-green-700');
-    el.classList.add(v <= t ? 'text-red-700' : 'text-green-700');
+    return (c + n) <= t;
+  }
+
+  function applyRowColors(row) {
+    if (!row) return;
+    const cut = Number(row.getAttribute('data-cut') || 0);
+    const cnc = Number(row.getAttribute('data-cnc') || 0);
+    const thr = Number(row.getAttribute('data-thr') || 0);
+    const isLow = isBelowThreshold(cut, cnc, thr);
+    const addClass = isLow ? 'text-red-700' : 'text-green-700';
+    row.querySelectorAll('span.editable[data-field="stock_cut"], span.editable[data-field="stock_cnc_tools"]').forEach((el) => {
+      el.classList.remove('text-red-700', 'text-green-700');
+      el.classList.add(addClass);
+    });
   }
 
   function updateRowData(row, cut, cnc, thr) {
+    if (!row) return;
     row.setAttribute('data-cut', String(cut));
     row.setAttribute('data-cnc', String(cnc));
     row.setAttribute('data-thr', String(thr));
@@ -297,7 +317,10 @@
       const row = span.closest('tr');
       let currentVal = 0;
       if (row) {
-        const attr = field === 'stock_cut' ? row.getAttribute('data-cut') : row.getAttribute('data-cnc');
+        const attrName = field === 'stock_cut'
+          ? 'data-cut'
+          : (field === 'stock_cnc_tools' ? 'data-cnc' : 'data-thr');
+        const attr = row.getAttribute(attrName);
         if (attr !== null && attr !== undefined) {
           const parsed = Number(attr);
           currentVal = Number.isFinite(parsed) ? parsed : 0;
@@ -326,7 +349,9 @@
       function commit() {
         const raw = input.value;
         const currentAttr = row
-          ? (field === 'stock_cut' ? row.getAttribute('data-cut') : row.getAttribute('data-cnc'))
+          ? (field === 'stock_cut'
+            ? row.getAttribute('data-cut')
+            : (field === 'stock_cnc_tools' ? row.getAttribute('data-cnc') : row.getAttribute('data-thr')))
           : null;
         const fallbackVal = currentAttr !== null && currentAttr !== undefined ? Number(currentAttr) || 0 : 0;
         const val = toNonNegativeInt(raw, fallbackVal);
@@ -344,7 +369,7 @@
           span.textContent = String(data.value);
           const row = span.closest('tr');
           updateRowData(row, data.cut, data.cnc, data.thr);
-          applyColor(span, data.value, data.thr);
+          applyRowColors(row);
           updateBelowCounterParts();
         }).catch(() => {
           // noop; keep old value
@@ -371,6 +396,7 @@
       };
       bind('bulkHeaderCut', 'stock_cut');
       bind('bulkHeaderCnc', 'stock_cnc_tools');
+      bind('bulkHeaderThreshold', 'threshold');
     } catch(e){ console.error('Init parts inline edit failed:', e); }
   }
   if (document.readyState === 'loading') {
@@ -383,14 +409,16 @@
   if (!window.__partsHeaderDelegationBound) {
     window.__partsHeaderDelegationBound = true;
     document.addEventListener('click', function(e){
-      const headerBtn = e.target && e.target.closest ? e.target.closest('#bulkHeaderCut, #bulkHeaderCnc') : null;
+      const headerBtn = e.target && e.target.closest ? e.target.closest('#bulkHeaderCut, #bulkHeaderCnc, #bulkHeaderThreshold') : null;
       if (!headerBtn) return;
       // If direct handler was bound in initPartsInlineUI, skip fallback to avoid double trigger
       if (headerBtn.dataset && headerBtn.dataset.bound === '1') return;
       if (headerBtn.dataset.__firing === '1') return; // guard duplicate
       headerBtn.dataset.__firing = '1';
       e.preventDefault();
-      const field = headerBtn.id === 'bulkHeaderCut' ? 'stock_cut' : 'stock_cnc_tools';
+      const field = headerBtn.id === 'bulkHeaderCut'
+        ? 'stock_cut'
+        : (headerBtn.id === 'bulkHeaderCnc' ? 'stock_cnc_tools' : 'threshold');
       bulkEdit(field).finally(()=>{ delete headerBtn.dataset.__firing; });
     }, false);
   }
@@ -409,7 +437,10 @@
       const row = span.closest('tr');
       let currentVal = 0;
       if (row) {
-        const attr = field === 'stock_cut' ? row.getAttribute('data-cut') : row.getAttribute('data-cnc');
+        const attrName = field === 'stock_cut'
+          ? 'data-cut'
+          : (field === 'stock_cnc_tools' ? 'data-cnc' : 'data-thr');
+        const attr = row.getAttribute(attrName);
         if (attr !== null && attr !== undefined) {
           const parsed = Number(attr);
           currentVal = Number.isFinite(parsed) ? parsed : 0;
@@ -425,7 +456,9 @@
       function commit(){
         const raw = input.value;
         const currentAttr = row
-          ? (field === 'stock_cut' ? row.getAttribute('data-cut') : row.getAttribute('data-cnc'))
+          ? (field === 'stock_cut'
+            ? row.getAttribute('data-cut')
+            : (field === 'stock_cnc_tools' ? row.getAttribute('data-cnc') : row.getAttribute('data-thr')))
           : null;
         const fallbackVal = currentAttr !== null && currentAttr !== undefined ? Number(currentAttr) || 0 : 0;
         const val = toNonNegativeInt(raw, fallbackVal);
@@ -443,7 +476,7 @@
           span.textContent = String(data.value);
           const row = span.closest('tr');
           updateRowData(row, data.cut, data.cnc, data.thr);
-          applyColor(span, data.value, data.thr);
+          applyRowColors(row);
           updateBelowCounterParts();
         }).catch(()=>{}).finally(cleanup);
       }
@@ -495,10 +528,10 @@
         // Update cell text and colors
         const span = row.querySelector('span.editable[data-field="' + field + '"]');
         if (span) {
-          const newVal = field === 'stock_cut' ? it.cut : it.cnc;
+          const newVal = field === 'stock_cut' ? it.cut : (field === 'stock_cnc_tools' ? it.cnc : it.thr);
           span.textContent = String(newVal);
-          applyColor(span, newVal, it.thr);
         }
+        applyRowColors(row);
       });
       updateBelowCounterParts();
     }).catch(() => {});
@@ -519,7 +552,7 @@
     });
   }
 
-  // Update shortage counter (<= threshold) for visible rows
+  // Update shortage counter (total <= threshold) for visible rows
   function updateBelowCounterParts() {
     const rows = Array.from(document.querySelectorAll('#partsTable tbody tr')).filter(r => r.style.display !== 'none');
     let below = 0;
@@ -527,7 +560,7 @@
       const cut = Number(r.getAttribute('data-cut') || 0);
       const cnc = Number(r.getAttribute('data-cnc') || 0);
       const thr = Number(r.getAttribute('data-thr') || 0);
-      if (cut <= thr || cnc <= thr) below += 1;
+      if (isBelowThreshold(cut, cnc, thr)) below += 1;
     });
     const el = document.getElementById('belowCounterParts');
     if (el) el.textContent = String(below);

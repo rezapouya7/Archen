@@ -630,8 +630,8 @@ def _gather_reports_metrics():
     materials_summary = low_stock_list[:10]
 
     # Parts inventory dataset: count parts by shortage status.
-    # English comment: A part is in shortage if ANY unit bucket (cut or cnc/tools)
-    # is at or below threshold (<=). Normal only when BOTH buckets are above.
+    # English comment: A part is in shortage if total stock (cut + cnc/tools)
+    # is at or below threshold (<=).
     below_p = 0
     normal_p = 0
     low_parts = []
@@ -639,12 +639,11 @@ def _gather_reports_metrics():
         cut = getattr(p, 'stock_cut', 0) or 0
         cnc = getattr(p, 'stock_cnc_tools', 0) or 0
         thr = getattr(p, 'threshold', 0) or 0
-        is_low = (cut <= thr) or (cnc <= thr)
-        # For summary sorting, use the lower unit bucket as the key
-        min_unit_stock = cut if cut <= cnc else cnc
+        total = cut + cnc
+        is_low = total <= thr
         if is_low:
             below_p += 1
-            low_parts.append({'label': p.name, 'count': min_unit_stock})
+            low_parts.append({'label': p.name, 'count': total})
         else:
             normal_p += 1
     low_parts.sort(key=lambda x: (x['count'] if x['count'] is not None else 0))

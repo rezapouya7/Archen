@@ -19,7 +19,7 @@ from django.contrib.auth.decorators import login_required, user_passes_test
 from django.shortcuts import render, redirect, get_object_or_404
 from django.http import JsonResponse, HttpResponseBadRequest, HttpResponse, HttpResponseServerError
 from django.views.decorators.http import require_POST
-from django.db.models import F, Q, Value, Count, FloatField
+from django.db.models import F, Q, Value, Count, FloatField, IntegerField, ExpressionWrapper
 from django.db.models.functions import Coalesce
 
 # Local models/forms
@@ -138,9 +138,11 @@ def parts_list_view(request):
         cut=Coalesce('stock_cut', Value(0)),
         # Use the renamed stock_cnc_tools field to compute the CNC/tools stock
         cnc=Coalesce('stock_cnc_tools', Value(0)),
+    ).annotate(
+        total=ExpressionWrapper(F('cut') + F('cnc'), output_field=IntegerField()),
     )
     # Treat at-or-below threshold as shortage to align with dashboard logic
-    below_threshold_count = parts_ann.filter(Q(cut__lte=F('thr')) | Q(cnc__lte=F('thr'))).count()
+    below_threshold_count = parts_ann.filter(total__lte=F('thr')).count()
 
     ctx = {
         'parts': qs,
@@ -255,9 +257,9 @@ def parts_bulk_delete_view(request):
 @user_passes_test(is_manager)
 @require_POST
 def parts_inline_update(request):
-    """Inline update of a single numeric stock field for a Part.
+    """Inline update of a single numeric stock/threshold field for a Part.
 
-    Expected JSON body: {"id": <int>, "field": "stock_cut"|"stock_cnc_tools", "value": <int>}
+    Expected JSON body: {"id": <int>, "field": "stock_cut"|"stock_cnc_tools"|"threshold", "value": <int>}
     Returns JSON with normalized values and threshold to update UI state.
     """
     try:
@@ -269,7 +271,7 @@ def parts_inline_update(request):
     field = (payload.get('field') or '').strip()
     value = payload.get('value')
 
-    allowed = {'stock_cut', 'stock_cnc_tools'}
+    allowed = {'stock_cut', 'stock_cnc_tools', 'threshold'}
     if field not in allowed:
         return HttpResponseBadRequest('Invalid field')
 
@@ -309,11 +311,11 @@ def parts_inline_update(request):
 @user_passes_test(is_manager)
 @require_POST
 def parts_bulk_update(request):
-    """Bulk update a numeric stock field for multiple Part rows.
+    """Bulk update a numeric stock/threshold field for multiple Part rows.
 
     Expected JSON body: {
       "ids": [<int>, ...],
-      "field": "stock_cut"|"stock_cnc_tools",
+      "field": "stock_cut"|"stock_cnc_tools"|"threshold",
       "mode": "set"|"inc"|"dec",   # default: set
       "value": <int>
     }
@@ -330,7 +332,7 @@ def parts_bulk_update(request):
     mode = (payload.get('mode') or 'set').strip().lower()
     value = payload.get('value')
 
-    allowed = {'stock_cut', 'stock_cnc_tools'}
+    allowed = {'stock_cut', 'stock_cnc_tools', 'threshold'}
     if field not in allowed:
         return HttpResponseBadRequest('Invalid field')
 

@@ -29,7 +29,7 @@ from pathlib import Path
 
 from production_line.utils import get_user_role
 from production_line.models import ProductionLog, ProductStock
-from inventory.models import Part, Material
+from inventory.models import Part, Material, Product
 
 
 # Shared model sets for per-app backup/restore
@@ -82,9 +82,13 @@ def maintenance_action(request):
     elif action == "purge_logs_and_zero":
         ProductionLog.objects.all().delete()
         Part.objects.update(stock_cut=0, stock_cnc_tools=0)
+        # Ensure all Products have ProductStock records (create if missing)
+        # This ensures that all products will be properly zeroed
+        for product in Product.objects.all():
+            ProductStock.objects.get_or_create(product=product)
         ProductStock.objects.update(
-            stock_undercoating=0, stock_painting=0, stock_sewing=0,
-            stock_upholstery=0, stock_assembly=0, stock_packaging=0
+            stock_workpage=0, stock_undercoating=0, stock_painting=0, 
+            stock_sewing=0, stock_upholstery=0, stock_assembly=0, stock_packaging=0
         )
         # Also zero warehouse raw materials quantities so the inventory list shows zeros
         # English: Ensure Materials list (dashboard › warehouse › raw materials) reflects zero quantities.
@@ -92,9 +96,12 @@ def maintenance_action(request):
         messages.success(request, "تمام گزارش‌ها حذف و همهٔ موجودی‌ها صفر شدند.")
     elif action == "rebuild_stocks":
         Part.objects.update(stock_cut=0, stock_cnc_tools=0)
+        # Ensure all Products have ProductStock records (create if missing)
+        for product in Product.objects.all():
+            ProductStock.objects.get_or_create(product=product)
         ProductStock.objects.update(
-            stock_undercoating=0, stock_painting=0, stock_sewing=0,
-            stock_upholstery=0, stock_assembly=0, stock_packaging=0
+            stock_workpage=0, stock_undercoating=0, stock_painting=0,
+            stock_sewing=0, stock_upholstery=0, stock_assembly=0, stock_packaging=0
         )
         for log in ProductionLog.objects.order_by('logged_at').all():
             log.apply_inventory()

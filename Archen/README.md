@@ -7,7 +7,7 @@ The codebase follows **PEP 8**, the standard Django project layout, and modern f
 ## 1) Tech Stack & Requirements
 - Python 3.10+
 - Django (see requirements.txt)
-- Database: SQLite by default (switchable to Postgres/MySQL)
+- Database: PostgreSQL by default (switchable to SQLite/MySQL via environment settings)
 - Node.js (optional, if you manage frontend assets)
 ---
 ## 2) Configuration

@@ -153,18 +153,27 @@ def maintenance_backup(request):
     try:
         from django.conf import settings
 
-        # Database connection settings (can be overridden from settings)
-        db_name = getattr(settings, "ARCHEN_PG_DB_NAME", "archenmo_db")
-        db_user = getattr(settings, "ARCHEN_PG_DB_USER", "archenmo_archenmo")
-        db_host = getattr(settings, "ARCHEN_PG_DB_HOST", "127.0.0.1")
-        db_password = getattr(
-            settings,
-            "ARCHEN_PG_DB_PASSWORD",
-            "uuX61R09aT![Vl",
-        )
+        # English: read the connection parameters from the active DATABASES
+        # configuration so the backup always targets the same database the
+        # application uses.  Environment variables (DB_*) take precedence,
+        # mirroring settings.py.  No credentials are hard-coded here.
+        db_conf = getattr(settings, "DATABASES", {}).get("default", {})
+        db_name = os.environ.get("DB_NAME") or db_conf.get("NAME") or ""
+        db_user = os.environ.get("DB_USER") or db_conf.get("USER") or ""
+        db_host = os.environ.get("DB_HOST") or db_conf.get("HOST") or "127.0.0.1"
+        db_port = os.environ.get("DB_PORT") or str(db_conf.get("PORT") or "5432")
+        db_password = os.environ.get("DB_PASSWORD") or db_conf.get("PASSWORD") or ""
+
+        if not db_name:
+            return HttpResponse(
+                "تنظیمات اتصال به پایگاه‌داده یافت نشد؛ ابتدا DB_NAME را تنظیم کنید.",
+                status=500,
+                content_type="text/plain; charset=utf-8",
+            )
 
         env = os.environ.copy()
-        env["PGPASSWORD"] = db_password
+        if db_password:
+            env["PGPASSWORD"] = db_password
 
         # Run pg_dump and capture output in memory
         cmd = [
@@ -173,6 +182,8 @@ def maintenance_backup(request):
             db_user,
             "-h",
             db_host,
+            "-p",
+            db_port,
             "-F",
             "c",
             "-b",
@@ -220,13 +231,17 @@ def maintenance_backup(request):
 
 
 @login_required
-@transaction.atomic
 def maintenance_restore(request):
     """
     Restore the full PostgreSQL database from an uploaded pg_dump file.
 
     The uploaded file must be a dump created by pg_dump. The restore is
     performed via pg_restore directly on the PostgreSQL server.
+
+    English: no Django transaction is wrapped around this view on purpose —
+    pg_restore manages its own transactions and drops/recreates tables over a
+    separate connection; a surrounding atomic block would only hold a stale
+    database connection while the subprocess runs.
     """
     if not request.user.is_superuser:
         return HttpResponseForbidden("فقط ادمین می‌تواند این بخش را انجام دهد.")
@@ -252,17 +267,17 @@ def maintenance_restore(request):
         try:
             from django.conf import settings
 
-            db_name = getattr(settings, "ARCHEN_PG_DB_NAME", "archenmo_db")
-            db_user = getattr(settings, "ARCHEN_PG_DB_USER", "archenmo_archenmo")
-            db_host = getattr(settings, "ARCHEN_PG_DB_HOST", "127.0.0.1")
-            db_password = getattr(
-                settings,
-                "ARCHEN_PG_DB_PASSWORD",
-                "uuX61R09aT![Vl",
-            )
+            # English: same DATABASES-driven configuration as the backup view.
+            db_conf = getattr(settings, "DATABASES", {}).get("default", {})
+            db_name = os.environ.get("DB_NAME") or db_conf.get("NAME") or ""
+            db_user = os.environ.get("DB_USER") or db_conf.get("USER") or ""
+            db_host = os.environ.get("DB_HOST") or db_conf.get("HOST") or "127.0.0.1"
+            db_port = os.environ.get("DB_PORT") or str(db_conf.get("PORT") or "5432")
+            db_password = os.environ.get("DB_PASSWORD") or db_conf.get("PASSWORD") or ""
 
             env = os.environ.copy()
-            env["PGPASSWORD"] = db_password
+            if db_password:
+                env["PGPASSWORD"] = db_password
 
             # Simple text status file next to the uploaded dump for operators.
             status_path = f"{tmp_path}.status.txt"
@@ -282,6 +297,8 @@ def maintenance_restore(request):
                 db_user,
                 "-h",
                 db_host,
+                "-p",
+                db_port,
                 "-d",
                 db_name,
                 "--clean",

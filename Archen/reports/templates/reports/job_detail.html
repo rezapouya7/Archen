@@ -1,0 +1,90 @@
+<!-- PATH: /Archen/reports/templates/reports/job_detail.html -->
+{% extends 'layout.html' %}
+
+{% load static %}
+{% load jalali_filters %}
+{% block title %}جزئیات شماره کار {{ job.job_number }} | صنایع چوبی آرچن{% endblock %}
+{% block page_title %}جزئیات شماره کار{% endblock %}
+{% block content %}
+<div class="p-6 rtl text-right space-y-4">
+  <style>
+    /* LTR islands for date/time inside RTL pages */
+    .num-ltr { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+  </style>
+
+  <!-- Header + back link -->
+  <div class="flex items-center justify-between flex-wrap gap-2">
+    <div>
+      <div class="text-lg font-bold text-gray-800">شماره کار: <span class="num-ltr">{{ job.job_number }}</span></div>
+      <div class="text-xs text-gray-500">
+        {# Show label • status only when they differ; otherwise show once. #}
+        {% if job.job_label == job.status %}
+          {{ job.get_status_display }}
+        {% else %}
+          {{ job.get_job_label_display }} • {{ job.get_status_display }}
+        {% endif %}
+      </div>
+    </div>
+    <a href="{% url 'reports:list' %}"
+       class="inline-flex items-center px-2 py-1 text-sm font-bold rounded border border-blue-600 text-blue-700 hover:bg-blue-200">بازگشت به گزارش‌ها</a>
+  </div>
+
+  <!-- General info -->
+  <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 bg-gray-50/60 rounded-lg p-3 border border-gray-200/70">
+    <div><div class="text-xs text-gray-500">محصول</div><div class="text-sm font-bold break-words">{{ job.product.name|default:'-' }}</div></div>
+    <div><div class="text-xs text-gray-500">مدل</div><div class="text-sm font-bold break-words">{{ job.product.product_model.name|default:'-' }}</div></div>
+    <div><div class="text-xs text-gray-500">قطعه</div><div class="text-sm font-bold break-words">{{ job.part.name|default:'-' }}</div></div>
+    <div><div class="text-xs text-gray-500">بخش فعلی</div><div class="text-sm font-bold">{{ job.get_current_section_display|default:'-' }}</div></div>
+    <div>
+      <div class="text-xs text-gray-500">تاریخ ایجاد</div>
+      <div class="text-sm"><span class="num-ltr">{{ job.created_at|to_jalali:"%Y/%m/%d %H:%M" }}</span></div>
+    </div>
+    <div>
+      <div class="text-xs text-gray-500">تاریخ بسته شدن</div>
+      <div class="text-sm"><span class="num-ltr">{% if job.finished_at %}{{ job.finished_at|to_jalali:"%Y/%m/%d %H:%M" }}{% else %}-{% endif %}</span></div>
+    </div>
+  </div>
+
+  {% if total_duration %}
+  <div class="text-sm text-gray-700">مدت تولید (اولین تا آخرین ثبت): <span class="num-ltr font-bold">{{ total_duration }}</span></div>
+  {% endif %}
+
+  <!-- Daily production logs -->
+  <div class="overflow-x-auto surface-pattern surface-elevated rounded-xl p-2">
+    <table class="min-w-full bg-transparent border whitespace-nowrap sm:whitespace-normal">
+      <thead>
+        <tr class="bg-gray-100 text-gray-700">
+          <th class="px-4 py-2 border">تاریخ</th>
+          <th class="px-4 py-2 border">ساعت</th>
+          <th class="px-4 py-2 border">بخش</th>
+          <th class="px-4 py-2 border">کاربر</th>
+          <th class="px-4 py-2 border">نوع ثبت</th>
+          <th class="px-4 py-2 border">توضیحات</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for entry in log_entries %}
+          <tr>
+            <td class="px-4 py-2 border"><span class="num-ltr">{{ entry.jdate }}</span></td>
+            <td class="px-4 py-2 border"><span class="num-ltr">{{ entry.time }}</span></td>
+            <td class="px-4 py-2 border">{{ entry.section }}</td>
+            <td class="px-4 py-2 border">{{ entry.user }}</td>
+            <td class="px-4 py-2 border">
+              {% if entry.is_scrap %}
+                <span class="px-2 py-0.5 rounded-full text-xs font-bold bg-red-600 text-white">اسقاط</span>
+              {% elif entry.is_external %}
+                <span class="px-2 py-0.5 rounded-full text-xs font-bold bg-blue-600 text-white">کلاف بیرون</span>
+              {% else %}
+                <span class="px-2 py-0.5 rounded-full text-xs font-bold bg-green-400 text-white">معمولی</span>
+              {% endif %}
+            </td>
+            <td class="px-4 py-2 border">{{ entry.note|default:'' }}</td>
+          </tr>
+        {% empty %}
+          <tr><td colspan="6" class="p-4 text-center text-gray-500">برای این شماره کار ثبت روزانه‌ای وجود ندارد.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

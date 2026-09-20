@@ -2,6 +2,9 @@
 
 from __future__ import annotations
 
+import logging
+import os
+
 from django.contrib.auth import get_user_model
 from django.contrib.auth.signals import user_logged_in, user_logged_out
 from django.db.models.signals import post_migrate
@@ -73,9 +76,17 @@ def _parse_user_agent(ua: str | None) -> tuple[str, str, str]:
 @receiver(post_migrate)
 def ensure_core_admin_user(sender, **kwargs):
     """
-    Ensure that the dedicated Administrator superuser exists and demote the
-    legacy superuser account for Hamidreza to a normal manager-level user.
-    This hook is idempotent and runs after users app migrations.
+    Ensure the dedicated Administrator account exists (fresh installs only).
+
+    English (security rules):
+    - No password is ever hard-coded here.  On first creation the password is
+      read from the ``DJANGO_ADMIN_PASSWORD`` environment variable; if it is
+      not set, the account is created with an unusable password and must be
+      configured explicitly (e.g. ``python manage.py changepassword
+      Administrator``).
+    - Existing accounts are never modified by this hook: no silent
+      re-promotion to superuser and no forced re-activation, so manual
+      changes made by administrators survive future ``migrate`` runs.
     """
     app_label = getattr(sender, "label", "")
     if app_label != "users":
@@ -87,71 +98,42 @@ def ensure_core_admin_user(sender, **kwargs):
         return
 
     try:
-        admin_user, created = User.objects.get_or_create(
-            username="Administrator",
-            defaults={
-                "full_name": "ادمین",
-                "role": "admin",
-                "is_superuser": True,
-                "is_staff": True,
-                "is_active": True,
-            },
-        )
+        if User.objects.filter(username="Administrator").exists():
+            # Account already exists: leave it exactly as the administrators
+            # configured it (never re-promote or re-activate silently).
+            return
     except (OperationalError, ProgrammingError):
         # Tables are not ready yet; skip silently.
         return
     except Exception:
         return
 
-    # Set the initial password only when the account is first created.
-    if created:
-        try:
-            admin_user.set_password("@rch3n#1404")
-            admin_user.save()
-        except Exception:
-            # Avoid breaking migrations if password hashing fails unexpectedly.
-            pass
-    else:
-        changed = False
-        if not admin_user.is_superuser:
-            admin_user.is_superuser = True
-            changed = True
-        if not admin_user.is_staff:
-            admin_user.is_staff = True
-            changed = True
-        if not admin_user.is_active:
-            admin_user.is_active = True
-            changed = True
-        if not getattr(admin_user, "full_name", ""):
-            admin_user.full_name = "ادمین"
-            changed = True
-        if getattr(admin_user, "role", "") != "admin":
-            admin_user.role = "admin"
-            changed = True
-        if changed:
-            try:
-                admin_user.save()
-            except Exception:
-                pass
-
-    # Demote the existing Hamidreza superuser account to a normal manager.
     try:
-        hamid = (
-            User.objects.filter(full_name="حمیدرضا نجاری", is_superuser=True)
-            .exclude(username="Administrator")
-            .first()
+        admin_user = User(
+            username="Administrator",
+            full_name="ادمین",
+            role="admin",
+            is_superuser=True,
+            is_staff=True,
+            is_active=True,
         )
-        if hamid:
-            hamid.is_superuser = False
-            # Keep staff status so the user can still access the admin UI.
-            if not hamid.is_staff:
-                hamid.is_staff = True
-            if getattr(hamid, "role", "") != "manager":
-                hamid.role = "manager"
-            hamid.save(update_fields=["is_superuser", "is_staff", "role"])
+        initial_password = os.environ.get("DJANGO_ADMIN_PASSWORD", "")
+        if initial_password:
+            admin_user.set_password(initial_password)
+        else:
+            admin_user.set_unusable_password()
+        admin_user.save()
+        if not initial_password:
+            logging.getLogger(__name__).warning(
+                "Administrator account created with an unusable password. "
+                "Set it via 'python manage.py changepassword Administrator' "
+                "or define DJANGO_ADMIN_PASSWORD before running migrations."
+            )
+    except (OperationalError, ProgrammingError):
+        # Tables are not ready yet; skip silently.
+        return
     except Exception:
-        # Never block migrations because of data adjustment issues.
-        pass
+        return
 
 
 @receiver(user_logged_in)

@@ -7,6 +7,35 @@ from django.urls import reverse_lazy  # type: ignore
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
+
+def _load_env_file() -> None:
+    """
+    English: Load optional KEY=VALUE overrides from BASE_DIR/.env (git-ignored).
+
+    Secrets (DB password, SECRET_KEY, ...) must not live in the repository.
+    Values are only injected when the real environment does not already
+    define the variable, so production env vars always win over .env.
+    """
+    env_path = BASE_DIR / '.env'
+    if not env_path.exists():
+        return
+    try:
+        for raw_line in env_path.read_text(encoding='utf-8').splitlines():
+            line = raw_line.strip()
+            if not line or line.startswith('#') or '=' not in line:
+                continue
+            key, _, value = line.partition('=')
+            key = key.strip()
+            value = value.strip().strip('"').strip("'")
+            if key and key not in os.environ:
+                os.environ[key] = value
+    except Exception:
+        # Never block startup because of an unreadable .env file.
+        pass
+
+
+_load_env_file()
+
 # NOTE: In production, SECRET_KEY must come from environment for security.
 # English comment: Prefer to set SECRET_KEY via environment; fallback is for local dev only.
 SECRET_KEY = os.environ.get('SECRET_KEY', 'django-insecure-archen-key')
@@ -125,7 +154,7 @@ else:
             'ENGINE': _db_engine, 
             'NAME': os.environ.get('DB_NAME','archenmo_db'),
             'USER': os.environ.get('DB_USER','archenmo_archenmo'),
-            'PASSWORD': os.environ.get('DB_PASSWORD','uuX61R09aT![Vl'),
+            'PASSWORD': os.environ.get('DB_PASSWORD', ''),
             'HOST': os.environ.get('DB_HOST','127.0.0.1'),
             'PORT': os.environ.get('DB_PORT','5432'),
             # English comment: For managed SSL DBs, allow optional connection options.

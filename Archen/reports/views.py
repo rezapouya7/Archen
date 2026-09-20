@@ -16,8 +16,8 @@ import re
 from inventory.models import Product, Part, ProductModel, Material
 from orders.models import Order
 from orders.status_styles import get_status_badge_classes
-from orders.status_utils import effective_status, sync_orders_status
-from production_line.models import ProductionLog, today_jdate
+from orders.status_utils import effective_status
+from production_line.models import ProductionLog, SectionChoices, today_jdate
 from users.models import CustomUser, UserSessionLog, UserActivityLog
 from jobs.models import ProductionJob
 from utils.xlsx import base_styles, build_table_response, sanitize_value, write_table
@@ -1404,30 +1404,6 @@ def job_detail(request, job_number: str):
     return render(request, 'reports/job_detail.html', context)
 
 
-# ------------------------------------------------------------------
-# Jobs report: list and detail
-# ------------------------------------------------------------------
-from django.shortcuts import get_object_or_404
-from django.utils.timezone import now
-from jobs.models import ProductionJob
-
-@login_required(login_url="/users/login/")
-def jobs_list(request):
-    jobs = ProductionJob.objects.all().order_by('-created_at')
-    context = {'jobs': jobs}
-    return render(request, 'reports/jobs_list.html', context)
-
-@login_required(login_url="/users/login/")
-def job_detail(request, job_id: int):
-    job = get_object_or_404(ProductionJob, pk=job_id)
-    logs = ProductionLog.objects.filter(job=job).order_by('logged_at')
-    # Compute elapsed production time (first to last log)
-    elapsed = None
-    if logs:
-        elapsed = (logs.last().logged_at - logs.first().logged_at)
-    context = {'job': job, 'logs': logs, 'elapsed': elapsed}
-    return render(request, 'reports/job_detail.html', context)
-
 # -------------------------------------------------------------
 # Job Details panel (dashboard) + Export endpoints
 # -------------------------------------------------------------
@@ -1814,7 +1790,7 @@ def order_details_panel(request):
         })
     job_status_badges = list(job_status_map.items())
 
-    current_status = effective_status(order, jobs=jobs, persist=True)
+    current_status = effective_status(order, jobs=jobs, persist=False)
     status_flow = ['در انتظار', 'در حال ساخت', 'در انبار', 'ارسال شده', 'لغو شده', 'گارانتی']
     status_display = current_status or ''
     if hasattr(order, 'get_status_display'):

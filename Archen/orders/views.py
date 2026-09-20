@@ -803,7 +803,13 @@ def public_order_summary(request, serial: str):
     )
     jobs_list = list(jobs_qs)
     try:
-        effective_status(order, jobs=jobs_list, persist=True)
+        # English: reflect the job-derived status for DISPLAY only. This is a
+        # public, unauthenticated page - it must never write to the database
+        # (persist=True previously let anonymous scans mutate order status
+        # and even detach jobs from orders).
+        computed_status = effective_status(order, jobs=jobs_list, persist=False)
+        if computed_status:
+            order.status = computed_status
     except Exception:
         pass
 
@@ -941,44 +947,23 @@ class _ItemsSaverMixin:
 
     def _save_items_from_requested(self, order, requested_map, old_status=None):
         """
-        Persist the requested products into OrderItem rows and adjust the parts inventory.
+        Persist the requested products into OrderItem rows.
 
         Parameters:
             order:        The Order instance being created or updated.
             requested_map: A dict mapping product_id to quantity.
             old_status:   The previous status of the order before this save, or None for new orders.
 
-        The logic follows these rules:
-            - If old_status is not None and not equal to 'لغو شده', the existing items' quantities
-              were previously deducted from inventory and must be added back before applying new items.
-            - If the new order status is not 'لغو شده', the new items' quantities will be deducted
-              from inventory. Otherwise, inventory is left unchanged for cancelled orders.
-            - Inventory adjustments apply to the parts' ``stock_cut`` and ``stock_cnc_tools`` fields (not ``stock_assembly``).
-            - Matching of parts is case-insensitive on the part name and its associated product model name.
+        English: this method intentionally does NOT adjust parts/materials
+        inventory.  Stock movements are owned by the production logging
+        system (``ProductionLog.apply_inventory``); order items only record
+        what the customer requested.  Earlier revisions computed BOM deltas
+        here but never applied them (``Product.components`` does not exist);
+        that dead code has been removed so the behaviour matches the code.
         """
         # Normalize requested_map keys to ints
         pids = [int(pid) for pid in requested_map.keys()]
         products = {p.id: p for p in Product.objects.filter(id__in=pids)}
-
-        new_status = getattr(order, "status", None)
-        previous_status = old_status
-
-        # Determine whether to reverse inventory for existing items
-        reverse_inventory = False
-        if previous_status is not None and str(previous_status).strip() != 'لغو شده':
-            reverse_inventory = True
-
-        if reverse_inventory:
-            # Add back quantities for existing items
-            for existing in order.items.all():
-                comps = getattr(existing.product, 'components', []) or []
-                for comp in comps:
-                    part_name = comp.get('part_name') or comp.get('name') or comp.get('part')
-                    if not part_name:
-                        continue
-                    qty_required = int(comp.get('qty') or 1)
-                    delta = qty_required * existing.quantity
-
 
         # Remove all existing items (they will be recreated)
         try:
@@ -997,21 +982,6 @@ class _ItemsSaverMixin:
         # Save new items to DB
         if bulk_items:
             OrderItem.objects.bulk_create(bulk_items)
-
-            # Decide whether to deduct inventory for new items
-            deduct_inventory = True
-            if str(new_status).strip() == 'لغو شده':
-                deduct_inventory = False
-
-            if deduct_inventory:
-                for item in bulk_items:
-                    comps = getattr(item.product, 'components', []) or []
-                    for comp in comps:
-                        part_name = comp.get('part_name') or comp.get('name') or comp.get('part')
-                        if not part_name:
-                            continue
-                        qty_required = int(comp.get('qty') or 1)
-                        delta = qty_required * item.quantity
 
     def _auto_set_in_stock_status(self, order):
         """
@@ -1293,12 +1263,17 @@ class OrderCreateView(LoginRequiredMixin, _ItemsSaverMixin, CreateView):
         obj.status = final_status
         self.object = obj
         try:
-            self.object.save()
+            with transaction.atomic():
+                self.object.save()
         except IntegrityError as exc:
             message = str(exc)
             if 'orders_order_qr_code_key' in message:
-                self.object.qr_code = _generate_unique_qr_code()
-                self.object.save()
+                # English: retry inside a nested atomic block (savepoint) so the
+                # failed statement does not poison the surrounding transaction
+                # (on PostgreSQL a bare retry would raise TransactionManagementError).
+                with transaction.atomic():
+                    self.object.qr_code = _generate_unique_qr_code()
+                    self.object.save()
             elif 'badge_number' in message or 'orders_order_badge_number_key' in message:
                 form.add_error('badge_number', "شماره بیجک وارد شده تکراری است. لطفاً شماره دیگری وارد کنید.")
                 return self.form_invalid(form)
@@ -1582,24 +1557,35 @@ class OrderUpdateView(LoginRequiredMixin, _ItemsSaverMixin, UpdateView):
         qr_from_form = (self.request.POST.get('qr_code') or '').strip()
         obj = form.save(commit=False)
         if not getattr(obj, 'qr_code', None) and qr_from_form:
-            obj.qr_code = qr_from_form
+            # English: unlike the create view, guard the posted QR against
+            # collisions so a duplicate cannot reach the database unchecked.
+            obj.qr_code = _ensure_unique_qr_code(qr_from_form, exclude_pk=obj.pk)
         obj.status = final_status
         self.object = obj
         try:
-            self.object.save()
+            with transaction.atomic():
+                self.object.save()
         except IntegrityError as exc:
             message = str(exc)
             if 'badge_number' in message or 'orders_order_badge_number_key' in message:
                 form.add_error('badge_number', "شماره بیجک وارد شده تکراری است. لطفاً شماره دیگری وارد کنید.")
                 return self.form_invalid(form)
-            raise
+            if 'qr_code' in message:
+                # English: regenerate a unique QR inside a nested atomic block
+                # (savepoint) so the failed statement does not poison the
+                # surrounding transaction.
+                with transaction.atomic():
+                    self.object.qr_code = _generate_unique_qr_code(exclude_pk=self.object.pk)
+                    self.object.save()
+            else:
+                raise
 
         try:
-            import uuid as _uuid
             if not getattr(self.object, 'qr_code', None):
-                self.object.qr_code = _uuid.uuid4().hex
+                self.object.qr_code = _generate_unique_qr_code(exclude_pk=self.object.pk)
                 self.object.save(update_fields=["qr_code"])
         except Exception:
+            # English: proceed without a QR; the backfill command can populate it later.
             pass
         requested = form.cleaned_data.get("requested_products") or {}
         self._save_items_from_requested(self.object, requested, old_status=old_status)
@@ -1655,20 +1641,11 @@ class OrderBulkDeleteView(LoginRequiredMixin, View):
     def post(self, request, *args, **kwargs):
         ids = request.POST.getlist('selected_orders')
         if ids:
-            orders_to_delete = Order.objects.filter(id__in=ids).prefetch_related('items', 'items__product')
+            # English: inventory deltas were previously computed here but never
+            # applied (dead code); deleting an order makes no stock adjustments.
+            orders_to_delete = Order.objects.filter(id__in=ids)
             deleted_count = 0
             for order in orders_to_delete:
-
-                if str(order.status).strip() != 'لغو شده':
-                    for item in order.items.all():
-                        comps = getattr(item.product, 'components', []) or []
-                        for comp in comps:
-                            part_name = comp.get('part_name') or comp.get('name') or comp.get('part')
-                            if not part_name:
-                                continue
-                            qty_required = int(comp.get('qty') or 1)
-                            delta = qty_required * item.quantity
-
                 order.delete()
                 deleted_count += 1
             messages.success(request, f"{deleted_count} سفارش حذف شد.")
@@ -1873,11 +1850,10 @@ class LiveOrdersFeedView(LoginRequiredMixin, View):
 
         badge = _normalize_digits(request.GET.get('badge'))
         search = _normalize_digits(request.GET.get('q'))
+        # English: no status sync here. This endpoint runs on every dashboard
+        # poll and must stay read-only; the effective status is computed per
+        # row below via effective_status() (display only).
         qs = Order.objects.order_by('-id').prefetch_related('jobs')
-        try:
-            sync_orders_status(qs)
-        except Exception:
-            pass
         if badge:
             qs = qs.filter(
                 models.Q(badge_number__iexact=badge) |

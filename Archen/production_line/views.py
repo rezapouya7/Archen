@@ -342,26 +342,29 @@ def work_entry_view(request):
                                 job_obj.save(update_fields=['is_default'])
 
                         # Create the production log entry (atomically with inventory checks)
+                        log_created = False
                         try:
                             with transaction.atomic():
-                                # For deposit (امانی) jobs, force is_external off
+                                # For deposit (امانی) jobs, external coils are not allowed
                                 if getattr(job_obj, 'job_label', '') == 'deposit' and bool(is_external):
                                     form.add_error(None, "برای کار امانی امکان انتخاب کلاف بیرون وجود ندارد.")
-                                    raise Exception('deposit_external_not_allowed')
-                                ProductionLog.objects.create(
-                                    user=request.user, role=role or "", section=section,
-                                    model=form.cleaned_data['model'], part=selected_part, product=selected_product,
-                                    job=job_obj, is_scrap=bool(is_scrap), is_external=(False if getattr(job_obj, 'job_label', '') == 'deposit' else bool(is_external)),
-                                    note=form.cleaned_data.get('note'),
-                                )
+                                else:
+                                    ProductionLog.objects.create(
+                                        user=request.user, role=role or "", section=section,
+                                        model=form.cleaned_data['model'], part=selected_part, product=selected_product,
+                                        job=job_obj, is_scrap=bool(is_scrap), is_external=(False if getattr(job_obj, 'job_label', '') == 'deposit' else bool(is_external)),
+                                        note=form.cleaned_data.get('note'),
+                                    )
+                                    log_created = True
                         except IntegrityError:
                             form.add_error('job_number', "این شماره کار پیش‌تر در این بخش ثبت شده است.")
                         except Exception:
                             # Surface inventory/constraint errors as inline non-field error.
                             form.add_error(None, "موجودی محصول کافی نیست")
 
-                        # If marked as scrap (اسقاط), immediately close the job.
-                        if bool(is_scrap):
+                        # English: close the job only when its scrap log was actually
+                        # created - a failed registration must never close the job.
+                        if log_created and bool(is_scrap):
                             job_obj.status = 'scrapped'
                             job_obj.job_label = 'scrapped'
                             job_obj.finished_at = timezone.now()
@@ -951,29 +954,38 @@ def work_entry_manager_view(request, section: str):
                             job_obj.save(update_fields=['is_default'])
 
                         # Create the production log entry (handle inventory errors)
+                        # English: for deposit (امانی) jobs, external coils are not allowed
+                        if getattr(job_obj, 'job_label', '') == 'deposit' and bool(is_external):
+                            messages.error(request, "برای کار امانی امکان انتخاب کلاف بیرون وجود ندارد.")
+                            return redirect('production_line:work_entry_manager', section=section)
+                        log_created = False
                         try:
-                            # For deposit (امانی) jobs, force is_external off
-                            if getattr(job_obj, 'job_label', '') == 'deposit' and bool(is_external):
-                                messages.error(request, "برای کار امانی امکان انتخاب کلاف بیرون وجود ندارد.")
-                                return redirect('production_line:work_entry_manager', section=section)
-                            ProductionLog.objects.create(
-                                user=request.user,
-                                role="manager",
-                                section=canonical_section,
-                                model=form.cleaned_data['model'],
-                                part=selected_part,
-                                product=selected_product,
-                                job=job_obj,
-                                is_scrap=bool(is_scrap),
-                                is_external=(False if getattr(job_obj, 'job_label', '') == 'deposit' else bool(is_external)),
-                                note=form.cleaned_data.get('note'),
-                            )
+                            # English: the atomic block is required so that a failed
+                            # inventory application also rolls back the log INSERT
+                            # (ProductionLog.save() inserts first, then applies stock).
+                            with transaction.atomic():
+                                ProductionLog.objects.create(
+                                    user=request.user,
+                                    role="manager",
+                                    section=canonical_section,
+                                    model=form.cleaned_data['model'],
+                                    part=selected_part,
+                                    product=selected_product,
+                                    job=job_obj,
+                                    is_scrap=bool(is_scrap),
+                                    is_external=(False if getattr(job_obj, 'job_label', '') == 'deposit' else bool(is_external)),
+                                    note=form.cleaned_data.get('note'),
+                                )
+                                log_created = True
+                        except IntegrityError:
+                            messages.error(request, "این شماره کار پیش‌تر در این بخش ثبت شده است.")
+                            return redirect('production_line:work_entry_manager', section=section)
                         except Exception:
-                            messages.error(request, "موجودی قطعه کافی نیست")
+                            messages.error(request, "موجودی محصول/قطعه کافی نیست")
                             return redirect('production_line:work_entry_manager', section=section)
 
-                        # If scrap is marked, close the job immediately
-                        if bool(is_scrap):
+                        # English: close the job only when its scrap log was actually created.
+                        if log_created and bool(is_scrap):
                             job_obj.status = 'scrapped'
                             job_obj.job_label = 'scrapped'
                             job_obj.finished_at = timezone.now()

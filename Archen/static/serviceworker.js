@@ -9,7 +9,7 @@
 // Bump when static pipeline/CSP changes to force clients to refetch assets
 // v18: widen offline coverage and prefetch core pages
 const CACHE_NAME = 'archen-static-v18';
-const PAGE_CACHE_NAME = 'archen-pages-v7';
+const PAGE_CACHE_NAME = 'archen-pages-v8';
 
 // App routes allowed for offline request queueing (same-origin)
 const ROUTE_ALLOWLIST = [

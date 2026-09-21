@@ -14,7 +14,7 @@ inventory/views.py
 from typing import List, Dict
 from django.contrib import messages
 from django.db.models.deletion import ProtectedError
-from django.db import IntegrityError
+from django.db import IntegrityError, transaction
 from django.contrib.auth.decorators import login_required, user_passes_test
 from django.shortcuts import render, redirect, get_object_or_404
 from django.http import JsonResponse, HttpResponseBadRequest, HttpResponse, HttpResponseServerError
@@ -791,80 +791,84 @@ def products_add(request):
     if request.method == 'POST':
         form = ProductForm(request.POST, request.FILES)
         if form.is_valid():
-            # Persist the Product instance first
-            product = form.save()
-
-            # After saving the product, persist the stock threshold on the
-            # associated ProductStock.  The threshold value is collected via
-            # the extra ``threshold`` field on the ProductForm and is not
-            # mapped to any Product model field.  Default to 0 when the
-            # field is missing or invalid.  Import locally to avoid
-            # circular dependencies at module import time.
+            # Persist product + stock threshold + BOM rows in ONE transaction:
+            # a database failure rolls everything back so no orphan product
+            # or partial BOM can ever be left behind.
             try:
-                threshold_val = form.cleaned_data.get('threshold')
-                if threshold_val is None:
-                    threshold_val = 0
-                from production_line.models import ProductStock
-                stock, _ = ProductStock.objects.get_or_create(product=product)
-                stock.threshold = threshold_val or 0
-                stock.save(update_fields=['threshold'])
-            except Exception:
-                # Swallow exceptions to avoid blocking product creation if
-                # stock updates fail; threshold will remain its default.
-                pass
-            # Parse client‑provided BOM JSON.  Missing or invalid JSON
-            # yields an empty list gracefully.
-            comps_raw = request.POST.get('components_data') or '[]'
-            mats_raw = request.POST.get('materials_data') or '[]'
-            try:
-                comps_list = json.loads(comps_raw) if comps_raw else []
-            except Exception:
-                comps_list = []
-            try:
-                mats_list = json.loads(mats_raw) if mats_raw else []
-            except Exception:
-                mats_list = []
+                with transaction.atomic():
+                    # Persist the Product instance first
+                    product = form.save()
 
-            # Create ProductComponent rows for each component.  There will be
-            # no existing BOM rows on a newly created product, so we simply
-            # iterate and insert.  Invalid part IDs or quantities are skipped.
-            for comp in comps_list:
-                part_id = comp.get('part_id')
-                qty = comp.get('qty')
-                try:
-                    pid = int(part_id)
-                    q = int(qty)
-                    if q < 1:
-                        continue
-                except (TypeError, ValueError):
-                    continue
-                try:
-                    part_obj = Part.objects.get(pk=pid)
-                except Part.DoesNotExist:
-                    continue
-                ProductComponent.objects.create(product=product, part=part_obj, qty=q)
+                    # Persist the stock threshold on the associated
+                    # ProductStock.  The threshold value is collected via the
+                    # extra ``threshold`` field on the ProductForm and is not
+                    # mapped to any Product model field.  Default to 0 when
+                    # the field is missing or invalid.
+                    try:
+                        threshold_val = form.cleaned_data.get('threshold')
+                        if threshold_val is None:
+                            threshold_val = 0
+                        stock, _ = ProductStock.objects.get_or_create(product=product)
+                        stock.threshold = threshold_val or 0
+                        stock.save(update_fields=['threshold'])
+                    except Exception:
+                        # Non-fatal: threshold keeps its default value.
+                        pass
 
-            # Create ProductMaterial rows for each material.  Quantities are
-            # parsed as Decimals to preserve fractional units.
-            for mat in mats_list:
-                material_id = mat.get('material_id')
-                qty = mat.get('qty')
-                try:
-                    mid = int(material_id)
-                    # Accept numeric strings or numbers; fall back to 0 on error
-                    q = Decimal(str(qty))
-                    if q <= 0:
-                        continue
-                except (TypeError, ValueError, InvalidOperation):
-                    continue
-                try:
-                    material_obj = Material.objects.get(pk=mid)
-                except Material.DoesNotExist:
-                    continue
-                ProductMaterial.objects.create(product=product, material=material_obj, qty=q)
+                    # Parse client‑provided BOM JSON.  Missing or invalid JSON
+                    # yields an empty list gracefully.
+                    comps_raw = request.POST.get('components_data') or '[]'
+                    mats_raw = request.POST.get('materials_data') or '[]'
+                    try:
+                        comps_list = json.loads(comps_raw) if comps_raw else []
+                    except Exception:
+                        comps_list = []
+                    try:
+                        mats_list = json.loads(mats_raw) if mats_raw else []
+                    except Exception:
+                        mats_list = []
 
-            messages.success(request, 'محصول با موفقیت ایجاد شد.')
-            return redirect('inventory:products_list')
+                    # Build valid (id -> qty) maps; invalid rows are skipped.
+                    comp_map = {}
+                    for comp in comps_list:
+                        try:
+                            pid = int(comp.get('part_id'))
+                            q = int(comp.get('qty'))
+                        except (TypeError, ValueError):
+                            continue
+                        if q >= 1:
+                            comp_map[pid] = q
+                    mat_map = {}
+                    for mat in mats_list:
+                        try:
+                            mid = int(mat.get('material_id'))
+                            # Accept numeric strings or numbers; Decimal keeps
+                            # fractional units.
+                            q = Decimal(str(mat.get('qty')))
+                        except (TypeError, ValueError, InvalidOperation):
+                            continue
+                        if q > 0:
+                            mat_map[mid] = q
+
+                    # Single bulk insert per BOM table (no N+1 queries).
+                    # Unknown part/material ids are skipped silently, as before.
+                    parts_map = Part.objects.in_bulk(comp_map.keys())
+                    ProductComponent.objects.bulk_create([
+                        ProductComponent(product=product, part=parts_map[pid], qty=q)
+                        for pid, q in comp_map.items() if pid in parts_map
+                    ])
+                    materials_map = Material.objects.in_bulk(mat_map.keys())
+                    ProductMaterial.objects.bulk_create([
+                        ProductMaterial(product=product, material=materials_map[mid], qty=q)
+                        for mid, q in mat_map.items() if mid in materials_map
+                    ])
+            except Exception:
+                # Surface a Persian error and re-render the bound form so
+                # entered values are preserved for a retry.
+                messages.error(request, 'ثبت محصول با خطا مواجه شد؛ لطفاً دوباره تلاش کنید.')
+            else:
+                messages.success(request, 'محصول با موفقیت ایجاد شد.')
+                return redirect('inventory:products_list')
     else:
         form = ProductForm()
 
@@ -921,84 +925,103 @@ def products_edit(request, pk: int):
     if request.method == 'POST':
         form = ProductForm(request.POST, request.FILES, instance=obj)
         if form.is_valid():
-            product = form.save()
-
-            # Update the ProductStock threshold after saving the product
+            # Apply all product changes in ONE transaction: product fields,
+            # stock threshold and BOM upserts either all succeed or all
+            # roll back together.
             try:
-                threshold_val = form.cleaned_data.get('threshold')
-                if threshold_val is None:
-                    threshold_val = 0
-                from production_line.models import ProductStock
-                stock, _ = ProductStock.objects.get_or_create(product=product)
-                stock.threshold = threshold_val or 0
-                stock.save(update_fields=['threshold'])
-            except Exception:
-                # Non‑fatal: ignore errors updating stock to avoid losing
-                # other changes
-                pass
-            comps_raw = request.POST.get('components_data') or '[]'
-            mats_raw = request.POST.get('materials_data') or '[]'
-            try:
-                comps_list = json.loads(comps_raw) if comps_raw else []
-            except Exception:
-                comps_list = []
-            try:
-                mats_list = json.loads(mats_raw) if mats_raw else []
-            except Exception:
-                mats_list = []
+                with transaction.atomic():
+                    product = form.save()
 
-            # Build a map of part_id -> qty for easy lookup and deduplication
-            comp_map = {}
-            for comp in comps_list:
-                try:
-                    pid = int(comp.get('part_id'))
-                    q = int(comp.get('qty'))
-                    if q < 1:
-                        continue
-                    comp_map[pid] = q
-                except (TypeError, ValueError):
-                    continue
-            # Delete BOM components not present in the submitted list
-            ProductComponent.objects.filter(product=product).exclude(part_id__in=comp_map.keys()).delete()
-            # Upsert each component
-            for pid, q in comp_map.items():
-                try:
-                    part_obj = Part.objects.get(pk=pid)
-                except Part.DoesNotExist:
-                    continue
-                ProductComponent.objects.update_or_create(
-                    product=product,
-                    part=part_obj,
-                    defaults={'qty': q},
-                )
+                    # Update the ProductStock threshold after saving the product
+                    try:
+                        threshold_val = form.cleaned_data.get('threshold')
+                        if threshold_val is None:
+                            threshold_val = 0
+                        stock, _ = ProductStock.objects.get_or_create(product=product)
+                        stock.threshold = threshold_val or 0
+                        stock.save(update_fields=['threshold'])
+                    except Exception:
+                        # Non‑fatal: ignore errors updating stock to avoid losing
+                        # other changes
+                        pass
+                    comps_raw = request.POST.get('components_data') or '[]'
+                    mats_raw = request.POST.get('materials_data') or '[]'
+                    try:
+                        comps_list = json.loads(comps_raw) if comps_raw else []
+                    except Exception:
+                        comps_list = []
+                    try:
+                        mats_list = json.loads(mats_raw) if mats_raw else []
+                    except Exception:
+                        mats_list = []
 
-            # Build a map of material_id -> qty for materials
-            mat_map = {}
-            for mat in mats_list:
-                try:
-                    mid = int(mat.get('material_id'))
-                    q = Decimal(str(mat.get('qty')))
-                    if q <= 0:
-                        continue
-                    mat_map[mid] = q
-                except (TypeError, ValueError, InvalidOperation):
-                    continue
-            # Delete material BOM rows not present
-            ProductMaterial.objects.filter(product=product).exclude(material_id__in=mat_map.keys()).delete()
-            # Upsert each material
-            for mid, q in mat_map.items():
-                try:
-                    material_obj = Material.objects.get(pk=mid)
-                except Material.DoesNotExist:
-                    continue
-                ProductMaterial.objects.update_or_create(
-                    product=product,
-                    material=material_obj,
-                    defaults={'qty': q},
-                )
+                    # Build a map of part_id -> qty for easy lookup and deduplication
+                    comp_map = {}
+                    for comp in comps_list:
+                        try:
+                            pid = int(comp.get('part_id'))
+                            q = int(comp.get('qty'))
+                            if q < 1:
+                                continue
+                            comp_map[pid] = q
+                        except (TypeError, ValueError):
+                            continue
+                    # Delete BOM components not present in the submitted list
+                    ProductComponent.objects.filter(product=product).exclude(part_id__in=comp_map.keys()).delete()
+                    # Bulk-insert new components; update quantities of the rest.
+                    # This avoids one UPDATE_OR_CREATE query pair per row.
+                    parts_map = Part.objects.in_bulk(comp_map.keys())
+                    existing_parts = {
+                        row.part_id: row
+                        for row in ProductComponent.objects.filter(product=product)
+                    }
+                    ProductComponent.objects.bulk_create([
+                        ProductComponent(product=product, part=parts_map[pid], qty=q)
+                        for pid, q in comp_map.items()
+                        if pid in parts_map and pid not in existing_parts
+                    ])
+                    for pid, q in comp_map.items():
+                        row = existing_parts.get(pid)
+                        if row is not None and row.qty != q:
+                            row.qty = q
+                            row.save(update_fields=['qty'])
 
-            messages.success(request, 'تغییرات محصول ذخیره شد.')
-            return redirect('inventory:products_list')
+                    # Build a map of material_id -> qty for materials
+                    mat_map = {}
+                    for mat in mats_list:
+                        try:
+                            mid = int(mat.get('material_id'))
+                            q = Decimal(str(mat.get('qty')))
+                            if q <= 0:
+                                continue
+                            mat_map[mid] = q
+                        except (TypeError, ValueError, InvalidOperation):
+                            continue
+                    # Delete material BOM rows not present
+                    ProductMaterial.objects.filter(product=product).exclude(material_id__in=mat_map.keys()).delete()
+                    # Bulk-insert new materials; update quantities of the rest
+                    materials_map = Material.objects.in_bulk(mat_map.keys())
+                    existing_mats = {
+                        row.material_id: row
+                        for row in ProductMaterial.objects.filter(product=product)
+                    }
+                    ProductMaterial.objects.bulk_create([
+                        ProductMaterial(product=product, material=materials_map[mid], qty=q)
+                        for mid, q in mat_map.items()
+                        if mid in materials_map and mid not in existing_mats
+                    ])
+                    for mid, q in mat_map.items():
+                        row = existing_mats.get(mid)
+                        if row is not None and row.qty != q:
+                            row.qty = q
+                            row.save(update_fields=['qty'])
+            except Exception:
+                # Surface a Persian error; the bound form is re-rendered so
+                # entered values are preserved for a retry.
+                messages.error(request, 'ذخیره تغییرات محصول با خطا مواجه شد؛ لطفاً دوباره تلاش کنید.')
+            else:
+                messages.success(request, 'تغییرات محصول ذخیره شد.')
+                return redirect('inventory:products_list')
     else:
         form = ProductForm(instance=obj)
 

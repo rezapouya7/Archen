@@ -1,6 +1,7 @@
 # PATH: /Archen/production_line/models.py
 # -*- coding: utf-8 -*-
 from django.db import models, transaction
+from django.db.models import F
 from django.conf import settings
 from django.utils import timezone
 from django_jalali.db import models as jmodels
@@ -229,6 +230,10 @@ class ProductionLog(models.Model):
         """
         Increment inventory for the *current* section (default +1 when quantity
         is omitted). No-op if entity/section unsupported.
+
+        All stock updates are executed as atomic, in-database updates (row
+        lock or ``F()`` expression) so concurrent submissions can never
+        overwrite each other with stale in-memory values.
         """
         produced = int(getattr(self, 'produced_qty', 0) or 0)
         scrap = int(getattr(self, 'scrap_qty', 0) or 0)
@@ -238,30 +243,35 @@ class ProductionLog(models.Model):
             if not self.part:
                 return
             if self.section == SectionChoices.CUTTING:
-                # Validate that resulting stock does not become negative
-                current_cut = int(self.part.stock_cut or 0)
+                # Validate that resulting stock does not become negative.
+                # The row is re-read under a row lock so the availability
+                # check cannot race with a concurrent submission.
                 increment = produced or 1
-                projected = current_cut + increment - scrap
-                if projected < 0:
-                    # Prevent negative inventory and surface a user-facing message
-                    raise ValidationError(_('موجودی قطعه کافی نیست'))
-                self.part.stock_cut = projected
-                self.part.save(update_fields=['stock_cut'])
+                with transaction.atomic():
+                    part = Part.objects.select_for_update().get(pk=self.part.pk)
+                    projected = int(part.stock_cut or 0) + increment - scrap
+                    if projected < 0:
+                        # Prevent negative inventory and surface a user-facing message
+                        raise ValidationError(_('موجودی قطعه کافی نیست'))
+                    part.stock_cut = projected
+                    part.save(update_fields=['stock_cut'])
             else:
-                # Increment CNC/Tools stock for parts
+                # Increment CNC/Tools stock for parts (single atomic UPDATE)
                 increment = produced or 1
-                self.part.stock_cnc_tools = (self.part.stock_cnc_tools or 0) + increment
-                self.part.save(update_fields=['stock_cnc_tools'])
+                Part.objects.filter(pk=self.part.pk).update(
+                    stock_cnc_tools=F('stock_cnc_tools') + increment
+                )
             return
 
         # Product sections
         if not self.product:
             return
-        stock, _ = ProductStock.objects.get_or_create(product=self.product)
         fname = self._product_field_map().get(self.section)
         if fname:
-            setattr(stock, fname, (getattr(stock, fname, 0) or 0) + 1)
-            stock.save(update_fields=[fname])
+            with transaction.atomic():
+                stock, _created = ProductStock.objects.get_or_create(product=self.product)
+                # Atomic in-database increment; immune to lost updates.
+                ProductStock.objects.filter(pk=stock.pk).update(**{fname: F(fname) + 1})
 
     def decrement_previous(self):
         """
@@ -290,32 +300,39 @@ class ProductionLog(models.Model):
             if not self.part:
                 return
             if prev_section == SectionChoices.CUTTING:
-                current_cut = int(self.part.stock_cut or 0)
-                if current_cut < 1:
+                # Guarded atomic decrement: the UPDATE only matches rows
+                # with stock >= 1, so availability check and write cannot
+                # race and stock can never go negative.
+                updated = Part.objects.filter(
+                    pk=self.part.pk, stock_cut__gte=1
+                ).update(stock_cut=F('stock_cut') - 1)
+                if not updated:
                     raise ValidationError(_('موجودی قطعه کافی نیست'))
-                self.part.stock_cut = current_cut - 1
-                self.part.save(update_fields=['stock_cut'])
             else:
-                # Decrement CNC/Tools stock for parts
-                current_cnc = int(self.part.stock_cnc_tools or 0)
-                if current_cnc < 1:
+                # Decrement CNC/Tools stock for parts (guarded atomic UPDATE)
+                updated = Part.objects.filter(
+                    pk=self.part.pk, stock_cnc_tools__gte=1
+                ).update(stock_cnc_tools=F('stock_cnc_tools') - 1)
+                if not updated:
                     raise ValidationError(_('موجودی قطعه کافی نیست'))
-                self.part.stock_cnc_tools = current_cnc - 1
-                self.part.save(update_fields=['stock_cnc_tools'])
             return
 
 
         if not self.product:
             return
-        stock, _ = ProductStock.objects.get_or_create(product=self.product)
         fname = self._product_field_map().get(prev_section)
         if fname:
-            current_val = int(getattr(stock, fname, 0) or 0)
-            if current_val < 1:
-                # Product stock insufficient for movement
-                raise ValidationError(_('موجودی محصول کافی نیست'))
-            setattr(stock, fname, current_val - 1)
-            stock.save(update_fields=[fname])
+            with transaction.atomic():
+                # NOTE: do not unpack into `_` here — that would shadow the
+                # gettext_lazy alias used by ValidationError messages below.
+                stock, _created = ProductStock.objects.get_or_create(product=self.product)
+                # Guarded atomic decrement (see comment above).
+                updated = ProductStock.objects.filter(
+                    pk=stock.pk, **{fname + '__gte': 1}
+                ).update(**{fname: F(fname) - 1})
+                if not updated:
+                    # Product stock insufficient for movement
+                    raise ValidationError(_('موجودی محصول کافی نیست'))
 
     # -------------------------
     # Core logic
@@ -438,14 +455,20 @@ class ProductionLog(models.Model):
                     return
                 if not self.product:
                     return
-                stock, _ = ProductStock.objects.get_or_create(product=self.product)
                 fname = self._product_field_map().get(prev_section)
-                if fname:
-                    current_val = int(getattr(stock, fname, 0) or 0)
-                    if current_val < 1:
+                if not fname:
+                    return
+                with transaction.atomic():
+                    # NOTE: do not unpack into `_` — it would shadow the
+                    # gettext alias used by the ValidationError below.
+                    stock, _created = ProductStock.objects.get_or_create(product=self.product)
+                    # Guarded atomic decrement: only succeeds when at least
+                    # one item exists; check and write cannot race.
+                    updated = ProductStock.objects.filter(
+                        pk=stock.pk, **{fname + '__gte': 1}
+                    ).update(**{fname: F(fname) - 1})
+                    if not updated:
                         raise ValidationError(_('موجودی محصول کافی نیست'))
-                    setattr(stock, fname, current_val - 1)
-                    stock.save(update_fields=[fname])
 
             if self.is_scrap:
                 # Scrap for deposit: only decrement previous (if any) and close
@@ -690,13 +713,13 @@ class ProductionLog(models.Model):
     def _adjust_product_stock(self, section_slug: str | None, delta: int):
         if not self.product or not section_slug or not delta:
             return
-        stock, _ = ProductStock.objects.get_or_create(product=self.product)
         field = self._product_field_map().get(section_slug)
         if not field:
             return
-        current = int(getattr(stock, field, 0) or 0)
-        setattr(stock, field, current + delta)
-        stock.save(update_fields=[field])
+        with transaction.atomic():
+            stock, _created = ProductStock.objects.get_or_create(product=self.product)
+            # Atomic in-database adjustment: safe under concurrent submissions.
+            ProductStock.objects.filter(pk=stock.pk).update(**{field: F(field) + delta})
 
     def _restore_consumed_inputs(self):
         components = get_components_for_product(self.product)
@@ -826,10 +849,19 @@ class ProductionLog(models.Model):
     def save(self, *args, **kwargs):
         """
         Persist and then apply inventory side-effects on first creation.
+
+        English: the log INSERT and its inventory movements run inside one
+        transaction, so a failed movement (e.g. insufficient stock) rolls
+        back the log row too and never leaves a phantom log behind. Views
+        that already wrap creation in ``transaction.atomic()`` simply nest
+        (savepoints), which is safe.
         """
         is_new = self.pk is None
-        super().save(*args, **kwargs)
-        if is_new:
+        if not is_new:
+            super().save(*args, **kwargs)
+            return
+        with transaction.atomic():
+            super().save(*args, **kwargs)
             # Any exception should bubble up to surface invalid transitions during development.
             self.apply_inventory()
 

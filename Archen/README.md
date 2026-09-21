@@ -109,8 +109,24 @@ bash scripts/serve_gunicorn_with_tunnel.sh 8000
 
 Environment variables for production:
 - `DEBUG=0`
-- `SECRET_KEY=<strong-secret>`
-- `ALLOWED_HOSTS="your.domain another.domain"`
+- `SECRET_KEY=<strong-secret>` (required — startup fails fast if missing/weak when `DEBUG=0`)
+- `ALLOWED_HOSTS="your.domain another.domain"` (defaults to `archenmobl.com www.archenmobl.com` when unset)
+
+Additional production-hardening switches (all applied only when `DEBUG=0`):
+
+| Variable | Default | Purpose |
+| --- | --- | --- |
+| `SECURE_HSTS_SECONDS` | `86400` | HSTS duration; raise to `31536000` after verifying HTTPS |
+| `SECURE_SSL_REDIRECT` | `0` | Set `1` only if your proxy sends `X-Forwarded-Proto` (otherwise the edge/Cloudflare should force HTTPS) |
+| `SESSION_COOKIE_SECURE` | `1` | Secure-only session cookie |
+| `CSRF_COOKIE_SECURE` | `1` | Secure-only CSRF cookie |
+
+### Tests
+
+```bash
+# Runs hermetically on an in-memory SQLite database (no PostgreSQL needed)
+python manage.py test
+```
 
 ### Offline (PWA)
 - First online visit installs the Service Worker and precaches essential assets.

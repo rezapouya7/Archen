@@ -1,5 +1,6 @@
 # PATH: /Archen/Archen/settings.py
 import os
+import sys
 from pathlib import Path
 from django.urls import reverse_lazy  # type: ignore
 # import locale
@@ -60,6 +61,43 @@ CSRF_TRUSTED_ORIGINS = [
     'https://www.archenmobl.com',
 ]
 # CSRF_TRUSTED_ORIGINS = ['http://192.168.31.114:8000']  # Actual computer IP
+
+# ---------------------------------------------------------------------------
+# Production hardening — applied only when DEBUG is explicitly disabled.
+# ---------------------------------------------------------------------------
+if not DEBUG:
+    from django.core.exceptions import ImproperlyConfigured
+
+    # English: Fail fast instead of silently running with a weak/generic key.
+    if SECRET_KEY.startswith('django-insecure-') or len(SECRET_KEY) < 50:
+        raise ImproperlyConfigured(
+            "SECRET_KEY is missing or insecure. Set a strong SECRET_KEY "
+            "environment variable (or .env entry) in production."
+        )
+
+    # English: Lock hosts to the known domains unless explicitly provided
+    # via the ALLOWED_HOSTS environment variable.
+    if not _env_allowed:
+        ALLOWED_HOSTS = ['archenmobl.com', 'www.archenmobl.com']
+
+    # English: Force HTTPS in production. The site sits behind a proxy that
+    # sends X-Forwarded-Proto (see SECURE_PROXY_SSL_HEADER above). If your
+    # proxy does NOT send that header, set SECURE_SSL_REDIRECT=0 to avoid a
+    # redirect loop. Default is off (opt-in) because a misconfigured proxy
+    # would otherwise loop; Cloudflare/edge can already force HTTPS.
+    SECURE_SSL_REDIRECT = str(os.environ.get('SECURE_SSL_REDIRECT', '0')).lower() in {'1', 'true', 'yes'}
+    # English: Start HSTS conservatively (1 day); raise to 31536000 once the
+    # HTTPS flow is verified end-to-end. Enable preload only later.
+    SECURE_HSTS_SECONDS = int(os.environ.get('SECURE_HSTS_SECONDS', '86400'))
+    SECURE_HSTS_INCLUDE_SUBDOMAINS = True
+    SECURE_HSTS_PRELOAD = False
+    # English: Secure cookies (env override exists only for local plain-HTTP tests).
+    SESSION_COOKIE_SECURE = str(os.environ.get('SESSION_COOKIE_SECURE', '1')).lower() in {'1', 'true', 'yes'}
+    SESSION_COOKIE_HTTPONLY = True
+    CSRF_COOKIE_SECURE = str(os.environ.get('CSRF_COOKIE_SECURE', '1')).lower() in {'1', 'true', 'yes'}
+    SECURE_CONTENT_TYPE_NOSNIFF = True
+    SECURE_REFERRER_POLICY = 'same-origin'
+    X_FRAME_OPTIONS = 'DENY'
 
 INSTALLED_APPS = [
     'django.contrib.admin',
@@ -137,9 +175,15 @@ ASGI_APPLICATION = 'Archen.asgi.application'
 
 AUTH_USER_MODEL = 'users.CustomUser'
 
-# English comment: Default DB is SQLite. Can be overridden with env vars for Postgres/MySQL.
-#_db_engine = os.environ.get('DB_ENGINE', 'django.db.backends.sqlite3')
-_db_engine = os.environ.get('DB_ENGINE', 'django.db.backends.postgresql')
+# English comment: Default DB is PostgreSQL. Can be overridden with env vars for SQLite/MySQL.
+# English: Tests default to SQLite so `manage.py test` runs hermetically on
+# any machine without a PostgreSQL server available.
+if os.environ.get('DB_ENGINE'):
+    _db_engine = os.environ['DB_ENGINE']
+elif 'test' in sys.argv:
+    _db_engine = 'django.db.backends.sqlite3'
+else:
+    _db_engine = 'django.db.backends.postgresql'
 if _db_engine == 'django.db.backends.sqlite3':
     DATABASES = {
         'default': {
@@ -165,7 +209,8 @@ else:
 LANGUAGE_CODE = 'fa'
 TIME_ZONE = 'Asia/Tehran'
 USE_I18N = True
-USE_L10N = True
+# NOTE: USE_L10N was removed — deprecated since Django 4.0 and always enabled
+# (localized formatting is on whenever USE_I18N is True).
 USE_TZ = True
 
 LOCALE_PATHS = [
@@ -251,4 +296,18 @@ if not DEBUG:
         MIDDLEWARE.append('whitenoise.middleware.WhiteNoiseMiddleware')
     # English: Use non-manifest storage to avoid hashed path mismatches on shared hosts
     # and to keep URLs predictable (/static/...). Enable gzip/brotli via WhiteNoise.
-    STATICFILES_STORAGE = 'whitenoise.storage.CompressedStaticFilesStorage'
+    # Modern Django >= 4.2 STORAGES setting (replaces deprecated STATICFILES_STORAGE).
+    STORAGES = {
+        "default": {"BACKEND": "django.core.files.storage.FileSystemStorage"},
+        "staticfiles": {
+            "BACKEND": "whitenoise.storage.CompressedStaticFilesStorage",
+        },
+    }
+else:
+    # Keep Django's defaults explicit in development.
+    STORAGES = {
+        "default": {"BACKEND": "django.core.files.storage.FileSystemStorage"},
+        "staticfiles": {
+            "BACKEND": "django.contrib.staticfiles.storage.StaticFilesStorage",
+        },
+    }

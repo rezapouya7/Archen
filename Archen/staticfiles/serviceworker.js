@@ -1,17 +1,17 @@
 // PATH: /Archen/static/serviceworker.js
 /* Safe, minimal service worker for django-pwa
- * - Never intercept POST/PUT/DELETE
- * - Don't handle HTML navigations aggressively
+ * - Queue allowed POST/PUT/DELETE when offline
+ * - Keep HTML navigations network-first with cache fallback
  * - Make install robust even if some assets 404
  */
 
 // Bump version to invalidate old caches after policy and feature changes
 // Bump when static pipeline/CSP changes to force clients to refetch assets
-// v17: bypass caching for login/logout pages and invalidate old caches
-const CACHE_NAME = 'archen-static-v17';
-const PAGE_CACHE_NAME = 'archen-pages-v6';
+// v18: widen offline coverage and prefetch core pages
+const CACHE_NAME = 'archen-static-v18';
+const PAGE_CACHE_NAME = 'archen-pages-v7';
 
-// App routes allowed for page caching and request queueing (same-origin)
+// App routes allowed for offline request queueing (same-origin)
 const ROUTE_ALLOWLIST = [
   '/',
   '/dashboard',
@@ -21,21 +21,47 @@ const ROUTE_ALLOWLIST = [
   '/jobs',
   '/reports',
   '/maintenance',
+  // Accounting screens should be available offline after a first online visit.
+  '/accounting',
   '/users',
 ];
 
+const QUEUE_ALLOW_ALL = true;
+
 function isAllowedPath(pathname) {
+  if (QUEUE_ALLOW_ALL) return true;
   return ROUTE_ALLOWLIST.some(prefix => pathname === prefix || pathname.startsWith(prefix + '/') || (prefix === '/' && pathname === '/'));
 }
 
+// Cache HTML pages broadly to enable full offline navigation after first visit.
+const PAGE_CACHE_ALLOW_ALL = true;
+const PAGE_PREFETCH_URLS = [
+  '/',
+  '/dashboard/',
+  '/orders/',
+  '/inventory/',
+  '/production_line/',
+  '/jobs/',
+  '/reports/',
+  '/maintenance/',
+  '/accounting/',
+  '/users/',
+  '/admin/',
+];
+
+function isPageCacheAllowed(pathname) {
+  if (PAGE_CACHE_ALLOW_ALL) return true;
+  return isAllowedPath(pathname);
+}
+
 // Pages that must never be cached (auth endpoints)
-const HTML_BYPASS = ['/users/login', '/users/logout'];
+const HTML_BYPASS = ['/users/login', '/users/logout', '/admin/login', '/admin/logout'];
 function isHtmlBypass(pathname) {
   return HTML_BYPASS.some(prefix => pathname === prefix || pathname.startsWith(prefix + '/'));
 }
 
 // Never queue/bypass auth endpoints; these must hit network immediately
-const QUEUE_BYPASS = ['/users/logout', '/users/login'];
+const QUEUE_BYPASS = ['/users/logout', '/users/login', '/admin/login', '/admin/logout'];
 function isQueueBypass(pathname) {
   return QUEUE_BYPASS.some(prefix => pathname === prefix || pathname.startsWith(prefix + '/'));
 }
@@ -46,18 +72,66 @@ const PRECACHE_URLS = [
   // Core app shell
   '/offline/',
   '/manifest.json',
+  // Static assets (full project)
+  '/static/accounting/dashboard.js',
   '/static/css/app.min.css',
-  '/static/js/jquery.min.js',
-  // UI assets
+  '/static/css/fallback.css',
+  '/static/css/pdf.css',
+  '/static/favicon.ico',
+  '/static/fonts/Vazirmatn/Vazirmatn-Bold.ttf',
+  '/static/fonts/Vazirmatn/Vazirmatn-Bold.woff2',
+  '/static/fonts/Vazirmatn/Vazirmatn-Regular.ttf',
+  '/static/fonts/Vazirmatn/Vazirmatn-Regular.woff2',
+  '/static/icons/999G.png',
+  '/static/icons/BG-01.jpg',
+  '/static/icons/BG-02.jpg',
+  '/static/icons/archen_instagram_qr.png',
   '/static/icons/archen_pattern.png',
-  // Persian datepicker (orders/create) — ensure offline calendar works
+  '/static/icons/carpentry_assembly.png',
+  '/static/icons/carpentry_cnc_tools.png',
+  '/static/icons/carpentry_cutting.png',
+  '/static/icons/dashboard_accounting.png',
+  '/static/icons/dashboard_inventory.png',
+  '/static/icons/dashboard_jobs.png',
+  '/static/icons/dashboard_maintenance.png',
+  '/static/icons/dashboard_orders.png',
+  '/static/icons/dashboard_production_line.png',
+  '/static/icons/dashboard_reports.png',
+  '/static/icons/dashboard_users.png',
+  '/static/icons/default.png',
+  '/static/icons/icon-192x192.png',
+  '/static/icons/icon-512x512.png',
+  '/static/icons/inventory_materials.png',
+  '/static/icons/inventory_models.png',
+  '/static/icons/inventory_parts.png',
+  '/static/icons/inventory_products.png',
+  '/static/icons/unit_carpentry.png',
+  '/static/icons/unit_packaging.png',
+  '/static/icons/unit_painting.png',
+  '/static/icons/unit_undercoating.png',
+  '/static/icons/unit_upholstery.png',
+  '/static/icons/unit_workpage.png',
+  '/static/icons/upholstery_sewing.png',
+  '/static/icons/upholstery_upholstery.png',
+  '/static/js/chart.lite.js',
+  '/static/js/chart.lite.v2.js',
+  '/static/js/jquery-ui.min.js',
+  '/static/js/jquery.min.js',
+  '/static/js/select-all-on-focus.js',
+  '/static/js/sort.js',
+  '/static/js/validation-fa.js',
+  '/static/manifest.json',
+  '/static/orders/css/persian-datepicker.min.css',
+  '/static/orders/css/persian-datepicker.min.css.map',
   '/static/orders/js/persian-date.min.js',
   '/static/orders/js/persian-datepicker.min.js',
-  '/static/orders/css/persian-datepicker.min.css',
-  // jQuery UI used by some widgets
-  '/static/js/jquery-ui.min.js',
-  // Charts
-  '/static/js/chart.lite.v2.js',
+  '/static/orders/js/qrcode.min.js',
+  '/static/orders/js/qrcodegen.min.js',
+  '/static/serviceworker.js',
+  // Versioned aliases referenced by templates
+  '/static/icons/archen_pattern.png?v=20251012a',
+  '/static/js/sort.js?v=20251115a',
+  '/static/js/chart.lite.v2.js?v=20251016',
 ];
 
 // Allowlist of external CDNs we intentionally cache for offline usage
@@ -67,15 +141,40 @@ const CDN_ALLOWLIST = [
   'https://code.jquery.com',
 ];
 
+async function prefetchPages() {
+  const pageCache = await caches.open(PAGE_CACHE_NAME);
+  await Promise.all(
+    PAGE_PREFETCH_URLS.map(async (path) => {
+      try {
+        const res = await fetch(path, { cache: 'no-store', credentials: 'same-origin' });
+        if (!res || !res.ok || res.type !== 'basic') return;
+        if (res.redirected && (res.url.includes('/users/login') || res.url.includes('/admin/login'))) return;
+        await pageCache.put(path, res.clone());
+      } catch (_) {
+        // Ignore prefetch failures; cache will fill during normal use
+      }
+    })
+  );
+}
+
 // Install: try to cache known URLs, but don't fail the install if any 404
 self.addEventListener('install', (event) => {
   event.waitUntil(
     (async () => {
       const cache = await caches.open(CACHE_NAME);
+      await Promise.all(
+        PRECACHE_URLS.map(async (url) => {
+          try {
+            await cache.add(url);
+          } catch (_) {
+            // Ignore individual precache failures
+          }
+        })
+      );
       try {
-        await cache.addAll(PRECACHE_URLS);
+        await prefetchPages();
       } catch (e) {
-        // Ignore errors during install precache
+        // Ignore errors during install page prefetch
       }
       self.skipWaiting();
     })()
@@ -126,7 +225,7 @@ self.addEventListener('fetch', (event) => {
     }
     event.respondWith((async () => {
       const pageCache = await caches.open(PAGE_CACHE_NAME);
-      const allowCache = isSameOrigin && isAllowedPath(url.pathname);
+      const allowCache = isSameOrigin && isPageCacheAllowed(url.pathname);
       try {
         const fresh = await fetch(req, { cache: 'no-store' });
         if (allowCache && fresh && fresh.ok && fresh.type === 'basic') {
@@ -297,7 +396,12 @@ self.addEventListener('sync', (event) => {
 });
 
 self.addEventListener('message', (event) => {
-  if (event && event.data && event.data.type === 'sync-queue') {
+  if (!event || !event.data || !event.data.type) return;
+  if (event.data.type === 'sync-queue') {
     event.waitUntil(flushQueue());
+    return;
+  }
+  if (event.data.type === 'prefetch-pages') {
+    event.waitUntil(prefetchPages());
   }
 });

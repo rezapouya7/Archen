@@ -8,16 +8,16 @@ related models, such as automatically creating ProductStock records
 when a new Product is created.
 """
 
+from django.apps import apps
 from django.db.models.signals import post_save
 from django.dispatch import receiver
-from django.apps import apps
 
 
 @receiver(post_save, sender='inventory.Product')
 def create_product_stock(sender, instance, created, **kwargs):
     """
     Automatically create a ProductStock record when a new Product is created.
-    
+
     This ensures that all products always have a corresponding ProductStock
     record for storing per-section inventory counts (assembly, paneling, etc).
     """

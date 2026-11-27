@@ -1,10 +1,12 @@
 # PATH: /Archen/Archen/urls.py
-from django.contrib import admin
-from django.urls import path, include
-from django.views.generic import RedirectView
 from django.conf import settings
-from .views import dashboard_view
+from django.contrib import admin
+from django.urls import include, path
+from django.views.generic import RedirectView
+
 from users.views import RememberLoginView
+
+from .views import dashboard_view
 
 urlpatterns = [
     path('admin/', admin.site.urls),

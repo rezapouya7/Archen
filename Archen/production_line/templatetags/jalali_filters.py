@@ -20,6 +20,7 @@ directives.
 from __future__ import annotations
 
 import datetime
+
 from django import template
 
 try:
@@ -56,12 +57,12 @@ def to_jalali(value: object, fmt: str = "%Y/%m/%d") -> str:
 
 
         # method for this purpose.
-        if hasattr(jdatetime, 'date') and isinstance(value, getattr(jdatetime, 'date')):
+        if hasattr(jdatetime, 'date') and isinstance(value, jdatetime.date):
             try:
                 g_date = value.togregorian()
             except Exception:
                 g_date = None
-        elif hasattr(jdatetime, 'datetime') and isinstance(value, getattr(jdatetime, 'datetime')):
+        elif hasattr(jdatetime, 'datetime') and isinstance(value, jdatetime.datetime):
             try:
                 g_date = value.togregorian().date()
             except Exception:

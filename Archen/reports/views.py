@@ -1,25 +1,25 @@
 # PATH: /Archen/reports/views.py
 
-from django.shortcuts import render
-from django.db.models import Count, Sum, Max, Q
-from django.http import JsonResponse, HttpResponse
-from django.contrib.auth.decorators import login_required
-from django.views.decorators.cache import never_cache
-from django.utils import timezone
-from django.contrib.sessions.models import Session
-from django.db.utils import OperationalError, ProgrammingError
-from django.template.loader import render_to_string
 import os
-from collections import Counter
 import re
 
-from inventory.models import Product, Part, ProductModel, Material
+from django.contrib.auth.decorators import login_required
+from django.contrib.sessions.models import Session
+from django.db.models import Count, Max, Q
+from django.db.utils import OperationalError, ProgrammingError
+from django.http import HttpResponse, JsonResponse
+from django.shortcuts import render
+from django.template.loader import render_to_string
+from django.utils import timezone
+from django.views.decorators.cache import never_cache
+
+from inventory.models import Material, Part, Product, ProductModel
+from jobs.models import ProductionJob
 from orders.models import Order
 from orders.status_styles import get_status_badge_classes
 from orders.status_utils import effective_status
 from production_line.models import ProductionLog, SectionChoices, today_jdate
-from users.models import CustomUser, UserSessionLog, UserActivityLog
-from jobs.models import ProductionJob
+from users.models import CustomUser, UserActivityLog, UserSessionLog
 from utils.xlsx import base_styles, build_table_response, sanitize_value, write_table
 
 
@@ -79,13 +79,14 @@ def _pdf_response_from_html(html: str, filename: str, request=None) -> HttpRespo
       breaks and adding simple separators for table cells/rows.
     """
     from io import BytesIO
+
     from django.conf import settings
-    from reportlab.lib.pagesizes import A4  # type: ignore
-    from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer  # type: ignore
-    from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle  # type: ignore
     from reportlab.lib.enums import TA_RIGHT  # type: ignore
+    from reportlab.lib.pagesizes import A4  # type: ignore
+    from reportlab.lib.styles import ParagraphStyle, getSampleStyleSheet  # type: ignore
     from reportlab.pdfbase import pdfmetrics  # type: ignore
     from reportlab.pdfbase.ttfonts import TTFont  # type: ignore
+    from reportlab.platypus import Paragraph, SimpleDocTemplate, Spacer  # type: ignore
 
     # Register Persian font (Vazirmatn) if available under static
     def _find_font(relpath: str) -> str | None:
@@ -129,9 +130,10 @@ def _pdf_response_from_html(html: str, filename: str, request=None) -> HttpRespo
 
     # Persian shaping (visual order for ReportLab)
     try:
+        import re as _re
+
         from arabic_reshaper import reshape  # type: ignore
         from bidi.algorithm import get_display  # type: ignore
-        import re as _re
 
         def fa(s: str) -> str:
             """Apply Arabic reshaper + bidi with explicit RTL base direction.
@@ -153,7 +155,8 @@ def _pdf_response_from_html(html: str, filename: str, request=None) -> HttpRespo
             return s
 
     # Minimal HTML renderer: remove style/script, render paragraphs and tables
-    import re, html as ihtml
+    import html as ihtml
+    import re
 
     # Drop entire <head> (contains style/script) and any stray style/script/comments anywhere
     safe_html = re.sub(r'<\s*head[^>]*>.*?<\s*/\s*head\s*>', '', html, flags=re.I | re.S)
@@ -170,8 +173,8 @@ def _pdf_response_from_html(html: str, filename: str, request=None) -> HttpRespo
         'fa', parent=styles['Normal'], fontName=font_name, fontSize=11, leading=16, alignment=TA_RIGHT
     )
 
-    from reportlab.platypus import Table, LongTable, TableStyle  # type: ignore
     from reportlab.lib import colors  # type: ignore
+    from reportlab.platypus import LongTable, Table, TableStyle  # type: ignore
 
     def strip_tags(s: str) -> str:
         s = re.sub(r'<[^>]+>', '', s)
@@ -600,7 +603,7 @@ def _gather_reports_metrics():
             'open': open_map.get(code, 0),
         }
         for code in product_sections_order
-	    ]
+        ]
 
     # Models card should show distribution of PARTS per model (not products)
     models_chart_labels = list(parts_chart_labels)
@@ -614,7 +617,6 @@ def _gather_reports_metrics():
     for m in Material.objects.all():
         qty = m.quantity or 0
         thr = m.threshold or 0
-        diff = qty - thr
         # English: Treat materials with quantity less than OR equal to threshold as shortage
         if qty <= thr:
             below += 1
@@ -1229,6 +1231,7 @@ def scrap_report(request):
     Aggregate scrap ProductionLog entries with filters by date range and section/model.
     """
     from django.db.models import Count
+
     from production_line.models import SectionChoices
     qs = ProductionLog.objects.filter(is_scrap=True)
 
@@ -1270,10 +1273,9 @@ def scrap_report(request):
 
 
 from django.core.paginator import Paginator
+
 # Import the relocated ProductionJob model from the jobs app.  SectionChoices
 # and ProductionLog remain in the production_line app.
-from jobs.models import ProductionJob
-from production_line.models import ProductionLog, SectionChoices
 
 @login_required(login_url="/users/login/")
 def jobs(request):
@@ -1336,8 +1338,8 @@ def jobs(request):
     # Attach computed colors to each job in the current page for easy templating
     for j in page_obj.object_list:
         jl = getattr(j, 'job_label', '') or 'in_progress'
-        setattr(j, '_label_color', label_colors.get(jl, '#6b7280'))
-        setattr(j, '_label_text_color', label_text_colors.get(jl, '#ffffff'))
+        j._label_color = label_colors.get(jl, '#6b7280')
+        j._label_text_color = label_text_colors.get(jl, '#ffffff')
 
     context = {
         'page_obj': page_obj,
@@ -1407,12 +1409,11 @@ def job_detail(request, job_number: str):
 # -------------------------------------------------------------
 # Job Details panel (dashboard) + Export endpoints
 # -------------------------------------------------------------
-from django.http import JsonResponse, HttpResponse, HttpResponseBadRequest
-from django.template.loader import render_to_string
-from django.utils.encoding import smart_str
-from inventory.models import ProductMaterial, ProductComponent
-from django.utils import timezone
 import jdatetime
+from django.http import HttpResponse, HttpResponseBadRequest
+
+from inventory.models import ProductComponent, ProductMaterial
+
 
 def _compute_job_consumption(job: ProductionJob) -> dict:
     """Compute actual internal consumption for a job based on assembly logs.

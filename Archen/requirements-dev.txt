@@ -1,0 +1,17 @@
+###############################################
+# Archen — development & CI requirements
+#
+# Install on top of the runtime requirements:
+#   pip install -r requirements.txt -r requirements-dev.txt
+###############################################
+
+# Linting / formatting
+ruff==0.8.6
+
+# Static type checking.
+# `mypy.ini` enables mypy_django_plugin, which ships in django-stubs.
+mypy==1.13.0
+django-stubs==5.1.1
+django-stubs-ext==5.1.1
+
+# Test runner used by CI has no extra deps: `manage.py test` is enough.

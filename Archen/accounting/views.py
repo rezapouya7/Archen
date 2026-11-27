@@ -1,19 +1,22 @@
 # PATH: /Archen/accounting/views.py
-from django.shortcuts import render, redirect
+import json
+from datetime import date, timedelta
+
+import jdatetime
+from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.http import HttpResponseForbidden, JsonResponse
-from django.contrib import messages
+from django.shortcuts import redirect, render
 from django.utils import timezone
 from django.views.decorators.http import require_POST
-from datetime import date, timedelta
-import jdatetime
+
+from production_line.utils import get_user_role
 
 # Import the FinanceRecordForm from the local forms module rather than
 # from production_line.  The form was moved into the accounting app as
 # part of decoupling accounting logic from the production line.
 from .forms import FinanceRecordForm
 from .models import FinanceRecord
-from production_line.utils import get_user_role
 
 
 def _floor_to_period(target: date, period: str) -> date:
@@ -108,7 +111,7 @@ def _build_finance_series(records, period: str):
                 month_totals[jdt.month]['payable'] += amount
         receivable_series = [int(month_totals[m]['receivable']) for m in range(1, 13)]
         payable_series = [int(month_totals[m]['payable']) for m in range(1, 13)]
-        net_series = [rec - pay for rec, pay in zip(receivable_series, payable_series)]
+        net_series = [rec - pay for rec, pay in zip(receivable_series, payable_series, strict=False)]
     else:
         aggregates = {key: {'receivable': 0, 'payable': 0} for key in bucket_keys}
         for record in records:
@@ -146,7 +149,7 @@ def _build_finance_series(records, period: str):
                 aggregates[bucket]['payable'] += amount
         receivable_series = [int(aggregates[key]['receivable']) for key in bucket_keys]
         payable_series = [int(aggregates[key]['payable']) for key in bucket_keys]
-        net_series = [rec - pay for rec, pay in zip(receivable_series, payable_series)]
+        net_series = [rec - pay for rec, pay in zip(receivable_series, payable_series, strict=False)]
 
     return {
         'labels': labels,

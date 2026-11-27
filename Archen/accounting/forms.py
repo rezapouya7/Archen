@@ -11,7 +11,6 @@ correct domain.
 
 from django import forms
 
-
 # Tailwind-like CSS classes reused from the production_line forms.  These
 # constants mirror the definitions in production_line/forms.py to maintain
 # visual consistency across forms in the project.  Should the styling

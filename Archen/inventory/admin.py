@@ -1,7 +1,7 @@
 # PATH: /Archen/inventory/admin.py
-# -*- coding: utf-8 -*-
 """Django admin registrations for Inventory app."""
 from django.contrib import admin
+
 from . import models
 
 

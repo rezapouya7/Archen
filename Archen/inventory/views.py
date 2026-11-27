@@ -11,34 +11,37 @@ inventory/views.py
  - Product models
 """
 
-from typing import List, Dict
-from django.contrib import messages
-from django.db.models.deletion import ProtectedError
-from django.db import IntegrityError, transaction
-from django.contrib.auth.decorators import login_required, user_passes_test
-from django.shortcuts import render, redirect, get_object_or_404
-from django.http import JsonResponse, HttpResponseBadRequest, HttpResponse, HttpResponseServerError
-from django.views.decorators.http import require_POST
-from django.db.models import F, Q, Value, Count, FloatField, IntegerField, ExpressionWrapper
-from django.db.models.functions import Coalesce
+import json
+from decimal import Decimal, InvalidOperation
 
-# Local models/forms
-from .models import Part, Material
-from .forms import PartForm, MaterialForm
-from .forms import ProductStockEditForm  # if used elsewhere
+from django.contrib import messages
+from django.contrib.auth.decorators import login_required, user_passes_test
+from django.db import IntegrityError, transaction
+from django.db.models import ExpressionWrapper, F, FloatField, IntegerField, Q, Value
+from django.db.models.deletion import ProtectedError
+from django.db.models.functions import Coalesce
+from django.http import HttpResponseBadRequest, HttpResponseServerError, JsonResponse
+from django.shortcuts import get_object_or_404, redirect, render
+from django.views.decorators.http import require_POST
+
+from inventory.forms import ProductForm
 
 # External domain models/forms
 # Import product-related models and forms from the inventory namespace.
 # Product and ProductModel are now defined directly in inventory.models, so
 # there is no longer a dependency on the removed products app.  Likewise,
 # ProductForm is defined in inventory.forms.
-from inventory.models import Product, ProductModel, ProductComponent, ProductMaterial
-from inventory.forms import ProductForm
-
-import json
-from decimal import Decimal, InvalidOperation
+from inventory.models import Product, ProductComponent, ProductMaterial, ProductModel
 from production_line.models import ProductStock
 from production_line.utils import get_user_role
+
+from .forms import (
+    MaterialForm,
+    PartForm,  # if used elsewhere
+)
+
+# Local models/forms
+from .models import Material, Part
 
 # ----------------------------------
 # Access control (manager-only)
@@ -66,8 +69,8 @@ def is_manager(user):
     return get_user_role(user) == "manager"
 
 
-def _build_xlsx_response(sheet_title: str, report_title: str, headers: List[str], rows: List[List[object]],
-                         filename: str, column_widths: List[int] | None = None):
+def _build_xlsx_response(sheet_title: str, report_title: str, headers: list[str], rows: list[list[object]],
+                         filename: str, column_widths: list[int] | None = None):
     """Build a styled XLSX response with RTL layout, shared across inventory exports."""
     try:
         from utils.xlsx import build_table_response
@@ -222,7 +225,7 @@ def parts_edit_view(request, pk: int):
 @require_POST
 def parts_bulk_delete_view(request):
     raw_ids = request.POST.getlist('selected_parts') or request.POST.getlist('selected_items')
-    ids: List[int] = []
+    ids: list[int] = []
     for rid in raw_ids:
         try:
             ids.append(int(rid))
@@ -491,7 +494,7 @@ def materials_edit(request, pk: int):
 @require_POST
 def materials_bulk_delete(request):
     raw_ids = request.POST.getlist('selected_materials') or request.POST.getlist('selected_items')
-    ids: List[int] = []
+    ids: list[int] = []
     for rid in raw_ids:
         try:
             ids.append(int(rid))
@@ -874,7 +877,7 @@ def products_add(request):
 
     # Build parts_by_model mapping to drive the client‑side component picker.
     try:
-        parts_by_model: Dict[str, List[Dict[str, str]]] = {}
+        parts_by_model: dict[str, list[dict[str, str]]] = {}
         for m in ProductModel.objects.all().order_by('name'):
             parts_by_model[m.name] = [
                 {"id": p.id, "name": p.name}
@@ -1027,7 +1030,7 @@ def products_edit(request, pk: int):
 
     # Build parts_by_model mapping
     try:
-        parts_by_model: Dict[str, List[Dict[str, str]]] = {}
+        parts_by_model: dict[str, list[dict[str, str]]] = {}
         for m in ProductModel.objects.all().order_by('name'):
             parts_by_model[m.name] = [
                 {"id": p.id, "name": p.name}
@@ -1087,7 +1090,7 @@ def products_delete(request, pk: int):
 @user_passes_test(is_manager)
 def products_bulk_delete(request):
     raw_ids = request.POST.getlist('selected_products') or request.POST.getlist('selected_items')
-    ids: List[int] = []
+    ids: list[int] = []
     for rid in raw_ids:
         try:
             ids.append(int(rid))
@@ -1122,6 +1125,7 @@ def products_bulk_delete(request):
 # 🧩 Product Models (moved under inventory)
 # ==================================================
 from .forms import ProductModelForm  # keep local form for styling parity
+
 
 @login_required
 @user_passes_test(is_manager)
@@ -1219,7 +1223,7 @@ def model_delete_view(request, pk: int):
 @user_passes_test(is_manager)
 def model_bulk_delete_view(request):
     raw_ids = request.POST.getlist('selected_models') or request.POST.getlist('selected_items')
-    ids: List[int] = []
+    ids: list[int] = []
     for rid in raw_ids:
         try:
             ids.append(int(rid))

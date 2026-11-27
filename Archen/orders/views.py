@@ -1,37 +1,65 @@
 # PATH: /Archen/orders/views.py
-# -*- coding: utf-8 -*-
 # Archen/orders/views.py
 
 import json
+
 import jdatetime
-from django.views.generic import ListView, CreateView, UpdateView  # type: ignore # noqa: E501
-from django.urls import reverse_lazy, reverse  # type: ignore
-from django.http import JsonResponse  # type: ignore
-from django.http import HttpResponse
-from django.views import View
-from django.shortcuts import redirect, render, get_object_or_404
 from django.contrib import messages
-from django.db import IntegrityError, transaction
-from django.db.models import F
-from django.contrib.auth.decorators import login_required
+from django.contrib.auth.decorators import login_required, user_passes_test
 from django.contrib.auth.mixins import LoginRequiredMixin
+from django.core.exceptions import PermissionDenied
+from django.db import (
+    IntegrityError,
+    models,  # for Q in job selection logic
+    transaction,
+)
+from django.http import (
+    HttpResponse,
+    JsonResponse,  # type: ignore
+)
+from django.shortcuts import get_object_or_404, redirect, render
+from django.urls import reverse, reverse_lazy  # type: ignore
+from django.views import View
+from django.views.generic import CreateView, ListView, UpdateView  # type: ignore # noqa: E501
 
-from .models import Order, OrderItem
-from .forms import OrderForm, _extract_product_ids
-from inventory.models import Product
-from inventory.models import Part  # update part inventory on order create/update/delete # noqa: E501
-
-from production_line.models import ProductStock  # <-- added
-from production_line.models import ProductionLog
-from django.db import models  # for Q in job selection logic
-
+from inventory.models import (
+    Product,
+)
 from jobs.models import ProductionJob
 from jobs.views import _build_progress_state
-from .status_utils import effective_status, sync_orders_status
+from production_line.models import (
+    ProductionLog,
+    ProductStock,  # <-- added
+)
+from users.permissions import is_manager_or_accountant
 
+from .forms import OrderForm, _extract_product_ids
+from .models import Order, OrderItem
+from .status_utils import effective_status
 
 # Maximum rows to show on the orders list when no filters/search are active.
 MAX_ORDERS_LIST = 200
+
+
+class OrdersStaffRequiredMixin(LoginRequiredMixin):
+    """
+    Require an authenticated manager or accountant for order management.
+
+    Order data contains customer PII (name, phone, city, region) and the
+    bulk-delete endpoint is destructive, so authentication alone is not
+    enough. Previously every view in this module used bare
+    ``LoginRequiredMixin``, which let workshop roles (painter, cutter,
+    packaging, ...) list every order and delete them.
+    """
+
+    login_url = '/users/login/'
+
+    def dispatch(self, request, *args, **kwargs):
+        if not request.user.is_authenticated:
+            return super().dispatch(request, *args, **kwargs)
+        if not is_manager_or_accountant(request.user):
+            raise PermissionDenied('شما اجازه دسترسی به بخش سفارش‌ها را ندارید.')
+        return super().dispatch(request, *args, **kwargs)
 
 
 def _generate_unique_qr_code(*, exclude_pk=None, max_attempts=6):
@@ -61,7 +89,7 @@ def _ensure_unique_qr_code(preferred=None, *, exclude_pk=None):
             return candidate
     return _generate_unique_qr_code(exclude_pk=exclude_pk)
 
-class OrderListView(LoginRequiredMixin, ListView):
+class OrderListView(OrdersStaffRequiredMixin, ListView):
     login_url = "/users/login/"
     model = Order
     template_name = 'orders/orders_list.html'
@@ -80,11 +108,11 @@ class OrderListView(LoginRequiredMixin, ListView):
         """
         # Base queryset with related joins for efficient access in templates.
         qs = super().get_queryset().prefetch_related('items__product__product_model', 'jobs')
-        # Keep statuses in sync with job states before filtering
-        try:
-            sync_orders_status(qs)
-        except Exception:
-            pass
+        # NOTE: this used to call sync_orders_status(qs) here, which persisted a
+        # status UPDATE for every order on every GET (41 writes for 40 orders).
+        # Status derivation for display happens per row via effective_status()
+        # below; persisting is the job of the `sync_order_status` management
+        # command. Keep this path read-only.
         status_filter = (self.request.GET.get('status') or '').strip()
         if status_filter:
             qs = qs.filter(status=status_filter)
@@ -226,6 +254,7 @@ class OrderListView(LoginRequiredMixin, ListView):
             # If parse succeeds, filter equality on date fields.
             try:
                 import re
+
                 import jdatetime
                 ascii_for_date = ascii_variant if 'ascii_variant' in locals() else (variants[0] if variants else '')
                 m = re.match(r"^(\d{4})[\-/](\d{1,2})[\-/](\d{1,2})$", ascii_for_date)  # ASCII-digits variant
@@ -286,6 +315,7 @@ class OrderListView(LoginRequiredMixin, ListView):
 
 
 @login_required(login_url="/users/login/")
+@user_passes_test(is_manager_or_accountant, login_url="/users/login/")
 def orders_list_export_xlsx(request):
     """
     Export filtered orders to XLSX. The export mirrors the list filters and
@@ -299,10 +329,8 @@ def orders_list_export_xlsx(request):
     # For exports we always want the complete filtered queryset.
     list_view._exporting = True
     orders_qs = list_view.get_queryset()
-    try:
-        sync_orders_status(orders_qs)
-    except Exception:
-        pass
+    # NOTE: an export must not mutate data. This previously ran
+    # sync_orders_status() (one UPDATE per order) before dumping the sheet.
     orders = list(orders_qs)
     order_ids = [o.id for o in orders if getattr(o, 'id', None)]
 
@@ -448,7 +476,7 @@ def warranty_card(request):
     if qr_img:
         # Force use this image URL in template
         if 'order' in ctx and ctx['order'] is not None:
-            setattr(ctx['order'], 'qr_image_url', qr_img)
+            ctx['order'].qr_image_url = qr_img
         else:
             ctx['order'] = type('OrderCtx', (), {'qr_image_url': qr_img})()
     # Optional field overrides from query params to reflect unsaved edits in the form.
@@ -461,17 +489,17 @@ def warranty_card(request):
         ov_delivery_date = (request.GET.get('delivery_date') or '').strip()
         if 'order' in ctx and ctx['order'] is not None:
             if ov_exhibition:
-                setattr(ctx['order'], 'exhibition_name', ov_exhibition)
+                ctx['order'].exhibition_name = ov_exhibition
                 # Backwards alias if any old template references remain
-                setattr(ctx['order'], 'store_name', ov_exhibition)
+                ctx['order'].store_name = ov_exhibition
             if ov_customer:
-                setattr(ctx['order'], 'customer_name', ov_customer)
+                ctx['order'].customer_name = ov_customer
             if ov_badge:
-                setattr(ctx['order'], 'badge_number', ov_badge)
+                ctx['order'].badge_number = ov_badge
             if ov_order_date:
-                setattr(ctx['order'], 'order_date', ov_order_date)
+                ctx['order'].order_date = ov_order_date
             if ov_delivery_date:
-                setattr(ctx['order'], 'delivery_date', ov_delivery_date)
+                ctx['order'].delivery_date = ov_delivery_date
     except Exception:
         pass
 
@@ -571,32 +599,32 @@ def warranty_card_serial(request, serial: str):
         ov_delivery_date = (request.GET.get('delivery_date') or '').strip()
         if 'order' in ctx and ctx['order'] is not None:
             if ov_exhibition:
-                setattr(ctx['order'], 'exhibition_name', ov_exhibition)
-                setattr(ctx['order'], 'store_name', ov_exhibition)  # legacy alias
+                ctx['order'].exhibition_name = ov_exhibition
+                ctx['order'].store_name = ov_exhibition  # legacy alias
             if ov_customer:
-                setattr(ctx['order'], 'customer_name', ov_customer)
+                ctx['order'].customer_name = ov_customer
             if ov_badge:
-                setattr(ctx['order'], 'badge_number', ov_badge)
+                ctx['order'].badge_number = ov_badge
             if ov_order_date:
-                setattr(ctx['order'], 'order_date', ov_order_date)
+                ctx['order'].order_date = ov_order_date
             if ov_delivery_date:
-                setattr(ctx['order'], 'delivery_date', ov_delivery_date)
+                ctx['order'].delivery_date = ov_delivery_date
         else:
             # Build a lightweight context object so template fields resolve
             any_override = any([ov_exhibition, ov_customer, ov_badge, ov_order_date, ov_delivery_date])
             if any_override:
                 ctx['order'] = type('OrderCtx', (), {})()
                 if ov_exhibition:
-                    setattr(ctx['order'], 'exhibition_name', ov_exhibition)
-                    setattr(ctx['order'], 'store_name', ov_exhibition)
+                    ctx['order'].exhibition_name = ov_exhibition
+                    ctx['order'].store_name = ov_exhibition
                 if ov_customer:
-                    setattr(ctx['order'], 'customer_name', ov_customer)
+                    ctx['order'].customer_name = ov_customer
                 if ov_badge:
-                    setattr(ctx['order'], 'badge_number', ov_badge)
+                    ctx['order'].badge_number = ov_badge
                 if ov_order_date:
-                    setattr(ctx['order'], 'order_date', ov_order_date)
+                    ctx['order'].order_date = ov_order_date
                 if ov_delivery_date:
-                    setattr(ctx['order'], 'delivery_date', ov_delivery_date)
+                    ctx['order'].delivery_date = ov_delivery_date
     except Exception:
         pass
 
@@ -758,12 +786,20 @@ def qr_image_svg(request, code: str):
         svg_bytes = img.to_string()
         return HttpResponse(svg_bytes, content_type="image/svg+xml; charset=utf-8")
     except Exception:
-        # Fallback placeholder to ensure something is visible and printable
+        # Fallback placeholder to ensure something is visible and printable.
+        #
+        # SECURITY: ``code`` arrives straight from the URL and this endpoint is
+        # unauthenticated, so it must be escaped before being embedded in SVG
+        # markup. Unescaped input was reflected verbatim into the response
+        # (e.g. "<img src=x onerror=...>"), which is a reflected XSS vector for
+        # any non-SVG context that later re-serves the document.
+        from django.utils.html import escape
+        safe_code = escape(code or '')[:120]
         svg = f'''<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="280" height="280" viewBox="0 0 280 280">
   <rect x="0" y="0" width="280" height="280" fill="#fff" stroke="#000"/>
   <rect x="10" y="10" width="260" height="260" fill="#fff" stroke="#000" stroke-width="2"/>
-  <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" font-family="monospace" font-size="12">{code}</text>
+  <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" font-family="monospace" font-size="12">{safe_code}</text>
   <text x="50%" y="88%" dominant-baseline="middle" text-anchor="middle" font-family="sans-serif" font-size="10">QR placeholder</text>
 </svg>'''
         return HttpResponse(svg, content_type='image/svg+xml; charset=utf-8')
@@ -1039,7 +1075,7 @@ class _ItemsSaverMixin:
             apply_delta(+1)
 
 
-class OrderCreateView(LoginRequiredMixin, _ItemsSaverMixin, CreateView):
+class OrderCreateView(OrdersStaffRequiredMixin, _ItemsSaverMixin, CreateView):
     login_url = "/users/login/"
     model = Order
     form_class = OrderForm
@@ -1327,7 +1363,7 @@ class OrderCreateView(LoginRequiredMixin, _ItemsSaverMixin, CreateView):
         messages.success(self.request, "سفارش ثبت شد.")
         return redirect(self.success_url)
 
-class OrderUpdateView(LoginRequiredMixin, _ItemsSaverMixin, UpdateView):
+class OrderUpdateView(OrdersStaffRequiredMixin, _ItemsSaverMixin, UpdateView):
     login_url = "/users/login/"
     model = Order
     form_class = OrderForm
@@ -1636,7 +1672,7 @@ class OrderUpdateView(LoginRequiredMixin, _ItemsSaverMixin, UpdateView):
         messages.success(self.request, "سفارش به‌روزرسانی شد.")
         return redirect(self.success_url)
 
-class OrderBulkDeleteView(LoginRequiredMixin, View):
+class OrderBulkDeleteView(OrdersStaffRequiredMixin, View):
     login_url = "/users/login/"
     def post(self, request, *args, **kwargs):
         ids = request.POST.getlist('selected_orders')
@@ -1653,7 +1689,7 @@ class OrderBulkDeleteView(LoginRequiredMixin, View):
             messages.warning(request, "هیچ سفارشی انتخاب نشده است.")
         return redirect('orders:list')
 
-class ProductsByModelsView(LoginRequiredMixin, View):
+class ProductsByModelsView(OrdersStaffRequiredMixin, View):
     login_url = "/users/login/"
     """
     Return products filtered by one or more product model names.
@@ -1682,7 +1718,7 @@ class ProductsByModelsView(LoginRequiredMixin, View):
         return JsonResponse({'products': data})
 
 
-class JobsBySelectionView(LoginRequiredMixin, View):
+class JobsBySelectionView(OrdersStaffRequiredMixin, View):
     login_url = "/users/login/"
     """
     Return available production jobs filtered by selected models and products.
@@ -1804,7 +1840,7 @@ class JobsBySelectionView(LoginRequiredMixin, View):
         return JsonResponse({"jobs": jobs_data})
 
 
-class OrderStageUpdateView(LoginRequiredMixin, View):
+class OrderStageUpdateView(OrdersStaffRequiredMixin, View):
     login_url = "/users/login/"
     """Allow inline toggling of the production stage from the list view."""
 
@@ -1825,7 +1861,7 @@ class OrderStageUpdateView(LoginRequiredMixin, View):
         return JsonResponse({'success': True, 'stage': stage_value})
 
 
-class LiveOrdersFeedView(LoginRequiredMixin, View):
+class LiveOrdersFeedView(OrdersStaffRequiredMixin, View):
     login_url = "/users/login/"
     """Return a lightweight JSON feed of the latest orders for dashboard sync."""
 

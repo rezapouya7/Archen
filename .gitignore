@@ -1,31 +1,90 @@
+# ---------------------------------------------------------------------------
+# Python
+# ---------------------------------------------------------------------------
 __pycache__/
 *.py[cod]
 *$py.class
+*.so
+
+# Virtual environments
 venv/
 env/
 virtualenv/
+.venv/
+
+# ---------------------------------------------------------------------------
+# Django build output (generated, never commit)
+# ---------------------------------------------------------------------------
 staticfiles/
 media/
-*.sqlite3
-*.log
 
-# Python tooling
+# Databases and dumps
+*.sqlite3
+*.sqlite3-journal
+*.db
+db.sqlite3
+
+# ---------------------------------------------------------------------------
+# Secrets and credentials — MUST never be committed
+# ---------------------------------------------------------------------------
+.env
+*.pem
+*.key
+*.crt
+*.csr
+*.p12
+*.pfx
+id_rsa*
+!public_key.pem
+
+# ---------------------------------------------------------------------------
+# cPanel / shared-hosting home directory
+#
+# This repository is checked out inside a hosting account home directory.
+# Everything below is owned by the host (Passenger, Dovecot, cPanel, web
+# analytics), contains private keys, mailbox metadata and PII, and has no
+# business being in version control. See DEPLOYMENT.md.
+# ---------------------------------------------------------------------------
+ssl/
+mail/
+tmp/
+logs/
+access-logs/
+etc/
+public_html/
+www/
+passenger.log
+.htpasswd
+.ftpquota
+.cpanel/
+.htaccess
+
+# ---------------------------------------------------------------------------
+# Logs and analysis
+# ---------------------------------------------------------------------------
+*.log
+*.gz
+
+# ---------------------------------------------------------------------------
+# Node / frontend
+# ---------------------------------------------------------------------------
+node_modules/
+npm-debug.log*
+yarn-error.log*
+
+# ---------------------------------------------------------------------------
+# Testing / linting caches
+# ---------------------------------------------------------------------------
 .mypy_cache/
 mypy_cache/
-mypy_chache/
 .pytest_cache/
+.ruff_cache/
+.tox/
+.nox/
+htmlcov/
 .coverage
+.coverage.*
+coverage.xml
 *.egg-info/
 dist/
 build/
-
-# Node / frontend
-node_modules/
-
-# IDE / OS
-.idea/
-.vscode/
-.DS_Store
-
-# Local env files
-.env

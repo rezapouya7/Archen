@@ -1,14 +1,15 @@
 # PATH: /Archen/users/urls.py
 from django.urls import path
+
 from .views import (
     logout_view,
-    user_list_view,
-    users_export_xlsx,
+    user_bulk_delete_view,
     user_create_view,
     user_edit_view,
-    user_toggle_active_view,
-    user_bulk_delete_view,
+    user_list_view,
     user_stats_view,
+    user_toggle_active_view,
+    users_export_xlsx,
 )
 
 app_name = 'users'

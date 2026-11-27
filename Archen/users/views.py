@@ -1,22 +1,19 @@
 # PATH: /Archen/users/views.py
-from django.contrib.auth.decorators import login_required, user_passes_test
-from django.shortcuts import render, get_object_or_404, redirect
-from django.contrib import messages
-from django.views.decorators.http import require_POST
-from .models import CustomUser
-from .forms import CustomUserCreationForm, CustomUserChangeForm, LoginAuthenticationForm
-
-# --- added imports for logout view ---
-from django.contrib.auth import logout, update_session_auth_hash
-from django.views.decorators.http import require_http_methods
-from django.shortcuts import redirect
-# --- end added imports ---
-
-from django.contrib.auth.views import LoginView
 from django.conf import settings
-from django.http import JsonResponse, HttpResponse, HttpResponseServerError
+from django.contrib import messages
+from django.contrib.auth import logout, update_session_auth_hash
+from django.contrib.auth.decorators import login_required, user_passes_test
+from django.contrib.auth.views import LoginView
 from django.db.models import Q
+from django.http import HttpResponseServerError, JsonResponse
+from django.shortcuts import get_object_or_404, redirect, render
+from django.urls import reverse
+from django.views.decorators.http import require_http_methods, require_POST
+
 from production_line.utils import get_user_role
+
+from .forms import CustomUserChangeForm, CustomUserCreationForm, LoginAuthenticationForm
+from .models import CustomUser
 
 
 class RememberLoginView(LoginView):
@@ -24,27 +21,19 @@ class RememberLoginView(LoginView):
     # Use a custom authentication form with Persian messages
     # Comment: Provides localized error messages for invalid credentials
     authentication_form = LoginAuthenticationForm
-    # Inject user options for username dropdown on login page
-    # Comment: Provide (username, "Full Name - Role") pairs to template
+
     def get_context_data(self, **kwargs):
+        """
+        Render a plain username field.
+
+        English: this view used to publish every active user's username, full
+        name and role — plus the hidden "Administrator" account name — into the
+        login page HTML for anonymous visitors. That is a ready-made target
+        list for credential stuffing, so the dropdown was removed. The
+        ``login_user_options`` context key is intentionally no longer
+        populated; the template renders a text input instead.
+        """
         ctx = super().get_context_data(**kwargs)
-        # Only include active users in the username dropdown
-        # Comment: Exclude inactive users and the dedicated Administrator account from the public list
-        users = (
-            CustomUser.objects.filter(is_active=True)
-            .exclude(username="Administrator")
-            .order_by('full_name', 'username')
-        )
-        options = []
-        for u in users:
-            # Compose label with full name and localized role display
-            role_display = getattr(u, 'get_role_display', lambda: u.role)()
-            label = f"{u.full_name or u.username} - {role_display}"
-            options.append((u.username, label))
-        ctx['login_user_options'] = options
-        # Expose dedicated admin account meta so the template script can reveal it on demand.
-        ctx['admin_username'] = "Administrator"
-        ctx['admin_label'] = "ادمین - Administrator"
         # Flag used in layout.html to customize logout button behaviour on login page.
         ctx['is_login_page'] = True
         return ctx
@@ -56,26 +45,20 @@ class RememberLoginView(LoginView):
         """
         # Normalize any anonymous GET login request that lacks a ``next`` param
         # so that the rendered login page is always served from a canonical
-        # URL with an explicit ``?next=/`` suffix. We build the query string
-        # manually to avoid percent‑encoding the slash so that the resulting
-        # URL matches the working behaviour observed on /users/login/?next=/.
-        try:
-            user = getattr(request, 'user', None)
-            if (not user or not user.is_authenticated) and request.method == "GET" and 'next' not in request.GET:
-                base_path = request.path
-                return redirect(f"{base_path}?next=/")
-        except Exception:
-            # Never break login flow due to normalization issues
-            pass
+        # URL with an explicit ``?next=/`` suffix. The query string is built
+        # manually to keep the slash unencoded.
+        #
+        # NOTE: these branches no longer use a blanket ``except Exception``.
+        # That pattern silently swallowed real errors (a redirect raised inside
+        # the try was also caught) and made access-control bugs invisible.
+        user = getattr(request, 'user', None)
+        if (not user or not user.is_authenticated) and request.method == 'GET' and 'next' not in request.GET:
+            return redirect(f"{request.path}?next=/")
 
-        # If already authenticated and is accountant, always go to dashboard
-        try:
-            user = getattr(request, 'user', None)
-            if user and user.is_authenticated and getattr(user, 'role', None) == 'accountant':
-                from django.urls import reverse
-                return redirect(reverse('dashboard'))
-        except Exception:
-            pass
+        # If already authenticated and is an accountant, always go to dashboard.
+        if user and user.is_authenticated and getattr(user, 'role', None) == 'accountant':
+            return redirect(reverse('dashboard'))
+
         return super().dispatch(request, *args, **kwargs)
 
     def form_valid(self, form):
@@ -90,7 +73,6 @@ class RememberLoginView(LoginView):
         try:
             user = self.request.user
             if getattr(user, 'role', None) == 'accountant':
-                from django.urls import reverse
                 return redirect(reverse('dashboard'))
         except Exception:
             pass

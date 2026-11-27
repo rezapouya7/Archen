@@ -1,6 +1,8 @@
 
-from django.core.management.base import BaseCommand
 from importlib import import_module
+
+from django.core.management.base import BaseCommand
+
 
 class Command(BaseCommand):
     help = "Verify that Reza production-line changes are loaded and active."
@@ -22,7 +24,6 @@ class Command(BaseCommand):
         # Check forms WorkEntryForm concrete (no placeholder)
         forms = import_module('production_line.forms')
         WorkEntryForm = getattr(forms, 'WorkEntryForm', None)
-        is_concrete = WorkEntryForm is not None and WorkEntryForm.__doc__ is not None or True
         self.stdout.write(f"[production_line.forms] WorkEntryForm: {'OK' if WorkEntryForm else 'MISSING'}")
         ok = ok and (WorkEntryForm is not None)
 

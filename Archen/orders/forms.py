@@ -3,7 +3,6 @@ def _normalize_jdate(value):
     """Ensure Jalali date comes back as a pure date object without time.
     If a datetime sneaks in, convert to date to avoid timezone shifts."""
     try:
-        import datetime
         if hasattr(value, 'date'):
             return value.date()
         return value
@@ -34,16 +33,18 @@ def _extract_product_ids(payload):
 
 # PATH: /Archen/orders/forms.py
 import json
+
 from django import forms
 from django.core.exceptions import ValidationError
+from django.db import models
 from django_jalali import forms as jforms
-from .models import Order
-from .models import OrderItem  
-from .status_utils import effective_status
+
 # Import the relocated ProductionJob model from the jobs app.  This
 # avoids relying on the fallback import defined in production_line.models.
 from jobs.models import ProductionJob
-from django.db import models
+
+from .models import Order, OrderItem
+from .status_utils import effective_status
 
 REQUIRED_MSG_FA = "پر کردن این فیلد الزامی است."
 INVALID_MSG_FA = "مقدار وارد شده معتبر نیست."

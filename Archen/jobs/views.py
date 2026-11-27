@@ -10,26 +10,27 @@ routes in the jobs app.
 
 from __future__ import annotations
 
+import json
+from collections.abc import Iterable
+from decimal import Decimal
+
+import jdatetime
+from django.contrib import messages
 from django.contrib.auth.decorators import login_required, user_passes_test
 from django.db import transaction
 from django.db.models import Q
-from django.http import HttpResponseForbidden, Http404, JsonResponse
-from django.shortcuts import render, redirect
-from django.contrib import messages
+from django.http import Http404, HttpResponseForbidden, JsonResponse
+from django.shortcuts import redirect, render
 from django.utils import timezone
-import re
-from typing import Iterable
-import json
-from decimal import Decimal
-import jdatetime
 
-from production_line.views import is_manager_or_accountant
-from .models import ProductionJob
+from inventory.models import Material, Part, Product
 from jobs.forms import CreateJobForm
 from jobs.services import delete_job_completely, rewind_job_progress
 from production_line.models import SectionChoices, get_components_for_product, get_materials_for_product
 from production_line.utils import product_contains_mdf_page
-from inventory.models import Product, Part, Material
+from production_line.views import is_manager_or_accountant
+
+from .models import ProductionJob
 
 
 def _infer_default_allowed_sections(product: Product | None) -> list[str]:

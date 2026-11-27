@@ -1,6 +1,7 @@
 # PATH: /Archen/orders/management/commands/backfill_order_qr.py
-from django.db import models
 from django.core.management.base import BaseCommand
+from django.db import models
+
 from orders.models import Order
 
 

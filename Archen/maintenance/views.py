@@ -11,26 +11,28 @@ runtime checks using the shared ``get_user_role`` helper from the
 production_line app.
 """
 
-from django.apps import apps
-from django.db import connection
-from django.db.models import AutoField, BigAutoField, SmallAutoField
-from django.shortcuts import render, redirect
-from django.contrib.auth.decorators import login_required
-from django.contrib import messages
-from django.http import HttpResponse, HttpResponseForbidden
-from django.views.decorators.http import require_POST
-from django.db import transaction
-from django.core import management
-import tempfile
+import logging
 import os
-import json
 import subprocess
+import tempfile
 from pathlib import Path
 
-from production_line.utils import get_user_role
-from production_line.models import ProductionLog, ProductStock
-from inventory.models import Part, Material, Product
+from django.apps import apps
+from django.contrib import messages
+from django.contrib.auth.decorators import login_required
+from django.core import management
+from django.core.management.color import no_style
+from django.db import connection, transaction
+from django.db.models import AutoField, BigAutoField, SmallAutoField
+from django.http import HttpResponse, HttpResponseForbidden
+from django.shortcuts import redirect, render
+from django.views.decorators.http import require_POST
 
+logger = logging.getLogger(__name__)
+
+from inventory.models import Material, Part, Product
+from production_line.models import ProductionLog, ProductStock
+from production_line.utils import get_user_role
 
 # Shared model sets for per-app backup/restore
 INVENTORY_MODELS = [
@@ -87,7 +89,7 @@ def maintenance_action(request):
         for product in Product.objects.all():
             ProductStock.objects.get_or_create(product=product)
         ProductStock.objects.update(
-            stock_workpage=0, stock_undercoating=0, stock_painting=0, 
+            stock_workpage=0, stock_undercoating=0, stock_painting=0,
             stock_sewing=0, stock_upholstery=0, stock_assembly=0, stock_packaging=0
         )
         # Also zero warehouse raw materials quantities so the inventory list shows zeros
@@ -192,8 +194,7 @@ def maintenance_backup(request):
         ]
         result = subprocess.run(
             cmd,
-            stdout=subprocess.PIPE,
-            stderr=subprocess.PIPE,
+            capture_output=True,
             env=env,
         )
         if result.returncode != 0:
@@ -310,8 +311,7 @@ def maintenance_restore(request):
             ]
             result = subprocess.run(
                 cmd,
-                stdout=subprocess.PIPE,
-                stderr=subprocess.PIPE,
+                capture_output=True,
                 env=env,
             )
             # IMPORTANT:
@@ -417,28 +417,34 @@ def _clear_models_for_restore(model_labels: list[str]) -> None:
 
 
 def _reset_sequences_for_models(model_labels: list[str]) -> None:
-    """Align database sequences with the current max PK to avoid collisions."""
+    """
+    Align database sequences with the current max PK to avoid collisions.
+
+    English: this used to call PostgreSQL-only functions (pg_get_serial_sequence
+    / setval) unconditionally, which raised OperationalError on SQLite and
+    MySQL. Django's ``sequence_reset_sql`` does the right thing per backend and
+    is a no-op on databases that do not use sequences (SQLite), so delegate to
+    it and skip work we cannot perform.
+    """
     if not model_labels:
         return
-    qn = connection.ops.quote_name
+    models = []
     for label in model_labels:
         model = apps.get_model(label)
-        pk_field = model._meta.pk
-        if not isinstance(pk_field, (AutoField, BigAutoField, SmallAutoField)):
-            continue
-        table = model._meta.db_table
-        column = pk_field.column
-        with connection.cursor() as cursor:
-            cursor.execute("select pg_get_serial_sequence(%s, %s)", [table, column])
-            seq_name = cursor.fetchone()[0]
-            if not seq_name:
-                continue
-            table_q = qn(table)
-            column_q = qn(column)
-            cursor.execute(
-                f"select setval(%s, (select coalesce(max({column_q}), 1) from {table_q}), true)",
-                [seq_name],
-            )
+        if isinstance(model._meta.pk, AutoField | BigAutoField | SmallAutoField):
+            models.append(model)
+
+    if not models:
+        return
+
+    statements = connection.ops.sequence_reset_sql(no_style(), models)
+    if not statements:
+        # Backend does not use sequences (e.g. SQLite AUTOINCREMENT via rowid).
+        return
+
+    with connection.cursor() as cursor:
+        for sql in statements:
+            cursor.execute(sql)
 
 
 def _restore_from_upload(
@@ -468,6 +474,14 @@ def _restore_from_upload(
             messages.success(request, success_message)
             return True, None
         except Exception as e:
+            # IMPORTANT: mark the surrounding @transaction.atomic block for
+            # rollback before returning. Swallowing the exception here without
+            # this used to let the caller COMMIT, so a malformed upload deleted
+            # every row that _clear_models_for_restore had just removed.
+            transaction.set_rollback(True)
+            logging.getLogger(__name__).exception(
+                "Per-app restore failed; rolled back: %s", e
+            )
             return False, f"خطا در بارگذاری پشتیبان: {e}"
         finally:
             try:
@@ -475,6 +489,8 @@ def _restore_from_upload(
             except Exception:
                 pass
     except Exception as exc:
+        transaction.set_rollback(True)
+        logging.getLogger(__name__).exception("Restore upload failed: %s", exc)
         return False, f"خطا در ذخیره فایل پشتیبان: {exc}"
 
 

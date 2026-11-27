@@ -4,10 +4,9 @@ from django.db.models import Q
 from django.utils.translation import gettext_lazy as _
 
 from inventory.models import Part, Product
-from .models import ProductionLog, SectionChoices
-from .utils import (
-    get_user_role, role_to_section, is_parts_based, is_products_based
-)
+
+from .models import ProductionLog
+from .utils import get_user_role, is_parts_based, is_products_based, role_to_section
 
 INPUT_CLS = "block w-full rounded-md border border-gray-300 p-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
 SELECT_CLS = "block w-full rounded-md border border-gray-300 p-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-blue-500"

@@ -1,17 +1,20 @@
 ###############################################
-# Archen — minimal runtime requirements (Django)
+# Archen — runtime requirements
 #
-# English: This list contains only the top‑level, runtime
-# dependencies actually used by the project. Transitive
-# packages (asgiref, sqlparse, tinycss2, etc.) are resolved
-# by pip automatically. Extraneous system/desktop/dev tools
-# removed to keep installs fast and reliable.
+# Persian (fa) locale, Asia/Tehran timezone.
+# Only top-level runtime dependencies are listed; transitive
+# packages are resolved by pip.
 #
-# زبان: فارسی (fa), منطقه: Asia/Tehran
+# Install:  pip install -r requirements.txt
 ###############################################
 
-# Django core (LTS)
-Django==4.2.23
+# Django LTS. Must stay on a release that still receives security
+# fixes: the 4.2 line reached end-of-life on 2026-04-07 and must not
+# be used. Only the patch level below is pinned; bump it as part of
+# routine dependency maintenance.
+#   4.2.x  -> EOL 2026-04-07, do not use
+#   5.2.x  -> LTS, supported until April 2028
+Django==5.2.19
 
 # Installed apps used in settings.py
 django-csp==4.0            # Content Security Policy middleware
@@ -25,27 +28,27 @@ jdatetime==5.2.0
 # PDF generation used in reports (ReportLab only)
 reportlab==4.0.9
 arabic-reshaper==3.0.0
-python-bidi==0.4.2
+# 0.4.2 is affected by CVE-2025-54075 (BiDi control-character
+# injection); 0.6.x validates input before applying the algorithm.
+python-bidi==0.6.12
 
 # Server-side QR code generation (SVG, no Pillow required)
 qrcode==7.4.2
 
 # Production serving utilities
 whitenoise==6.6.0          # Static files in production
-gunicorn==21.2.0           # WSGI server (scripts/serve_gunicorn*.sh)
+gunicorn==23.0.0           # WSGI server (scripts/serve_gunicorn*.sh)
 
+# PostgreSQL driver. Not needed when DB_ENGINE is SQLite.
+# Install with: pip install -r requirements.txt
 psycopg2-binary==2.9.11
 
-# Excel export helper (used for jobs list XLSX)
+# Excel export helper
 openpyxl==3.1.5
-
 
 # Notes:
 # - PDF generation is ReportLab-only and supports Persian via
-#   arabic-reshaper + python-bidi. Ensure TTF fonts are available in
+#   arabic-reshaper + python-bidi. Ensure the TTF fonts exist in
 #   static/fonts/Vazirmatn/ and run collectstatic on deploy.
-# - Dev tools like mypy/django-stubs can live in a separate
-#   requirements-dev.txt if needed.
-
-
-
+# - Development tooling (ruff, mypy, django-stubs) lives in
+#   requirements-dev.txt so production images stay small.

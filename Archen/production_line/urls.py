@@ -1,5 +1,6 @@
 # PATH: /Archen/production_line/urls.py
 from django.urls import path
+
 from . import views
 
 app_name = 'production_line'
@@ -34,7 +35,7 @@ urlpatterns = [
     # Nested unit pages (e.g., carpentry or upholstery units)
     path('unit/<str:unit>/', views.unit_view, name='unit'),
 
-    path("api/job-details", views.api_job_details, name="api_job_details"),  
+    path("api/job-details", views.api_job_details, name="api_job_details"),
 
 ]
 

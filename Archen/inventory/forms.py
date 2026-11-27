@@ -1,15 +1,13 @@
 # PATH: /Archen/inventory/forms.py
-# -*- coding: utf-8 -*-
 from django import forms
 from django.core.exceptions import ValidationError
-from .models import Part, Material
+
 # Import Product and ProductModel from the local inventory models instead of the removed
 # products app.  ProductModel is defined in inventory.models and exposes the
 # same fields as the former products.models.ProductModel.  Importing it here
 # ensures that forms continue to work without any dependency on the removed
 # products application.
-from .models import Product, ProductModel
-
+from .models import Material, Part, Product, ProductModel
 
 # -----------------------------
 # Base CSS classes reused across forms (similar to user forms)
@@ -55,7 +53,7 @@ class BaseFormStyleMixin:
             if isinstance(w, forms.NumberInput):
                 self._set_widget_classes(w, BASE_NUMBER_CLASSES)
                 w.attrs.setdefault("dir", "ltr")
-            elif isinstance(w, (forms.Select, forms.SelectMultiple)):
+            elif isinstance(w, forms.Select | forms.SelectMultiple):
                 self._set_widget_classes(w, BASE_SELECT_CLASSES)
                 w.attrs.setdefault("dir", "rtl")
             elif isinstance(w, forms.Textarea):

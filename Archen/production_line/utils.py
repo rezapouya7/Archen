@@ -1,7 +1,9 @@
 # PATH: /Archen/production_line/utils.py
-from typing import Optional
+
 from django.contrib.auth.models import Group
+
 from .models import ROLE_TO_SECTION, SectionChoices
+
 PERSIAN_ROLE_TO_SLUG = {
     # Managers and accounting
     "ادمین": "manager",
@@ -37,7 +39,7 @@ KNOWN_SLUGS = {
 }
 
 
-def canonical_role(value: Optional[str]) -> Optional[str]:
+def canonical_role(value: str | None) -> str | None:
     """Normalize a Persian or slug role string to canonical slug."""
     if not value:
         return None
@@ -47,7 +49,7 @@ def canonical_role(value: Optional[str]) -> Optional[str]:
     return PERSIAN_ROLE_TO_SLUG.get(s, None)
 
 
-def get_user_role(user) -> Optional[str]:
+def get_user_role(user) -> str | None:
     """
     Resolve user's role robustly:
     1) Use user.role (may be Persian or slug).
@@ -70,18 +72,18 @@ def get_user_role(user) -> Optional[str]:
     return None
 
 
-def role_to_section(role: Optional[str]):
+def role_to_section(role: str | None):
     """Map canonical role to SectionChoices (None for manager/invalid)."""
     if role == "manager":
         return None
     return ROLE_TO_SECTION.get(role, None)
 
 
-def is_parts_based(section: Optional[str]) -> bool:
+def is_parts_based(section: str | None) -> bool:
     return section in (SectionChoices.CUTTING, SectionChoices.CNC_TOOLS)
 
 
-def is_products_based(section: Optional[str]) -> bool:
+def is_products_based(section: str | None) -> bool:
     return section in (
         SectionChoices.ASSEMBLY,
         SectionChoices.UNDERCOATING,

@@ -2,20 +2,18 @@
 
 from __future__ import annotations
 
-from typing import List, Tuple
-
 from django.db import transaction
 
 from production_line.models import ProductionLog
 
 
-def _collect_log_history(job) -> List[Tuple[ProductionLog, str | None]]:
+def _collect_log_history(job) -> list[tuple[ProductionLog, str | None]]:
     """Return ordered log rows with their previous section slug."""
     logs = list(
         job.productionlog_set.select_related('job', 'product', 'part')
         .order_by('logged_at', 'id')
     )
-    contexts: List[Tuple[ProductionLog, str | None]] = []
+    contexts: list[tuple[ProductionLog, str | None]] = []
     prev_section: str | None = None
     for log in logs:
         contexts.append((log, prev_section))

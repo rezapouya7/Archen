@@ -3,8 +3,8 @@
 from django.contrib import admin
 from django.contrib.auth.admin import UserAdmin as BaseUserAdmin
 
+from .forms import CustomUserChangeForm, CustomUserCreationForm
 from .models import CustomUser
-from .forms import CustomUserCreationForm, CustomUserChangeForm
 
 
 @admin.register(CustomUser)
@@ -25,11 +25,11 @@ class CustomUserAdmin(BaseUserAdmin):
         for name, opts in fieldsets:
             fields = opts.get("fields", ())
             # Normalize to tuple (can be a tuple of tuples sometimes)
-            if isinstance(fields, (list, tuple)):
+            if isinstance(fields, list | tuple):
                 # Flatten if fields is a tuple of tuples (rare but safe to guard)
                 flat = []
                 for item in fields:
-                    if isinstance(item, (list, tuple)):
+                    if isinstance(item, list | tuple):
                         flat.extend(item)
                     else:
                         flat.append(item)

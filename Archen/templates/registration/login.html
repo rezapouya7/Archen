@@ -1,4 +1,4 @@
-﻿{% extends 'layout.html' %}
+{% extends 'layout.html' %}
 {% load static %}
 {% load widget_tweaks %}
 <!-- PATH: /Archen/templates/registration/login.html -->
@@ -25,12 +25,20 @@
         <div class="flex flex-col">
           <!-- Bolden login form labels for consistency -->
           <label for="id_username" class="text-sm text-gray-700 mb-1 font-bold">نام کاربری</label>
-          <select name="username" id="id_username" class="w-full border border-gray-300 p-2 rounded text-sm" dir="rtl" aria-label="انتخاب کاربر">
-            <option value="" disabled selected>انتخاب کاربر...</option>
-            {% for val,label in login_user_options %}
-              <option value="{{ val }}">{{ label }}</option>
-            {% endfor %}
-          </select>
+          <!-- English: free-text username field. It previously rendered a
+               dropdown listing every active user's username, full name and
+               role, which exposed the directory to anonymous visitors. -->
+          <input type="text"
+                 name="username"
+                 id="id_username"
+                 value="{{ form.data.username|default_if_none:'' }}"
+                 class="w-full border border-gray-300 p-2 rounded text-sm"
+                 dir="ltr"
+                 autocomplete="username"
+                 autocapitalize="none"
+                 spellcheck="false"
+                 required
+                 aria-label="نام کاربری">
           {% if form.username.errors %}
             <div class="text-xs text-red-600 mt-1">{% for e in form.username.errors %}<p>{{ e }}</p>{% endfor %}</div>
           {% endif %}
@@ -63,65 +71,10 @@
 
 {% block extra_scripts %}
 <script>
-  // Hidden Administrator unlock via 7 clicks on the clock (no extra UI fields)
+  // On the login page the header logout control acts purely as an exit button.
+  // The old username dropdown (and its hidden-account unlock) were removed
+  // because they published the user directory to anonymous visitors.
   document.addEventListener('DOMContentLoaded', function() {
-    var sel = document.getElementById('id_username');
-
-    if (sel) {
-      // Preserve selection after form re-render
-      var currentVal = '{{ form.data.username|default_if_none:"" }}';
-      if (currentVal) {
-        for (var i = 0; i < sel.options.length; i++) {
-          if (sel.options[i].value === currentVal) {
-            sel.selectedIndex = i;
-            break;
-          }
-        }
-      }
-
-      // Hidden Administrator account: reveal after 7 clicks on the clock in the secondary header.
-      try {
-        var clock = document.getElementById('archen-clock');
-        var adminValue = '{{ admin_username|default_if_none:""|escapejs }}';
-        var adminLabel = '{{ admin_label|default_if_none:""|escapejs }}';
-        if (clock && adminValue) {
-          var clickCount = 0;
-          clock.addEventListener('click', function() {
-            clickCount += 1;
-            if (clickCount >= 7) {
-              clickCount = 0;
-              var existing = null;
-              for (var i = 0; i < sel.options.length; i++) {
-                if (sel.options[i].value === adminValue) {
-                  existing = sel.options[i];
-                  break;
-                }
-              }
-              if (!existing) {
-                existing = document.createElement('option');
-                existing.value = adminValue;
-                existing.text = adminLabel || adminValue;
-                sel.appendChild(existing);
-              }
-              sel.value = adminValue;
-              // Trigger change so any listeners update.
-              try {
-                var ev = new Event('change', { bubbles: true });
-                sel.dispatchEvent(ev);
-              } catch (e) {
-                var evt = document.createEvent('Event');
-                evt.initEvent('change', true, true);
-                sel.dispatchEvent(evt);
-              }
-            }
-          });
-        }
-      } catch (e) {
-        // No-op: never block login due to unlock logic issues.
-      }
-    }
-
-    // Force the header logout button to act purely as an exit control on the login page.
     (function() {
       try {
         var logoutForm = document.querySelector('.header-actions form[action*="logout"]');

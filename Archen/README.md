@@ -5,10 +5,11 @@ The codebase follows **PEP 8**, the standard Django project layout, and modern f
 > **Architecture note:** The **`jobs`** app is now a fully **standalone** application exposed on the dashboard.  
 ---
 ## 1) Tech Stack & Requirements
-- Python 3.10+
-- Django (see requirements.txt)
-- Database: PostgreSQL by default (switchable to SQLite/MySQL via environment settings)
-- Node.js (optional, if you manage frontend assets)
+- Python 3.10–3.12
+- Django 5.2 LTS (pinned in `requirements.txt`; see the migration note below)
+- Database: PostgreSQL by default, SQLite for tests and local work
+  (`DB_ENGINE=sqlite`). MySQL is not tested.
+- Node.js 18+ (only if you rebuild the Tailwind bundle)
 ---
 ## 2) Configuration
 ```bash
@@ -22,8 +23,8 @@ source .venv/bin/activate
 # 2) Install dependencies
 pip install -r requirements.txt
 
-# 3) Configure environment variables (optional)
-cp .env.example .env  # if available; otherwise create your own
+# 3) Configure environment variables
+cp .env.example .env      # then edit it; .env is git-ignored
 
 # 4) Apply database migrations
 python manage.py migrate
@@ -67,11 +68,23 @@ Discovered Django apps:
 # Collect static files (if configured)
 python manage.py collectstatic --noinput
 
-# Run tests
+# Run the test suite (hermetic: uses SQLite automatically)
 python manage.py test
 
-# Run linting/formatting (configure to your liking)
-# e.g., ruff / flake8 / black
+# Run with SQLite locally instead of PostgreSQL
+DB_ENGINE=sqlite python manage.py migrate
+DB_ENGINE=sqlite python manage.py runserver
+
+# Lint (config lives in ruff.toml)
+pip install -r requirements-dev.txt
+ruff check .
+
+# Type-check (config lives in mypy.ini; run from this directory)
+mypy --config-file mypy.ini .
+
+# Production configuration gate — must be warning-free
+DEBUG=0 SECRET_KEY="$(python -c 'import secrets;print(secrets.token_urlsafe(64))')" \
+  python manage.py check --deploy --fail-level WARNING
 ```
 
 **Coding conventions**
@@ -134,11 +147,74 @@ python manage.py test
 - Local static files are cache‑first; chart assets use network‑first with cached fallback.
 - A minimal CSS fallback exists at `static/css/fallback.css` if Tailwind CDN is unavailable.
 ---
-## 8) License
+## 8) Testing
 
-If a `LICENSE` file is present at the repository root, follow its terms.
+```bash
+python manage.py test
+```
+
+The suite runs hermetically on SQLite — no PostgreSQL server required.
+
+| Test module | Guards against |
+| --- | --- |
+| `Archen/tests/test_authorization.py` | A view shipping without a role check (privilege escalation) |
+| `Archen/tests/test_read_only_requests.py` | GET requests writing to business data |
+| `Archen/tests/test_maintenance_restore.py` | A failed backup restore deleting rows |
+| `Archen/tests/test_security_settings.py` | CSP / HTTPS / password-validator regressions |
+| `Archen/tests/test_login_privacy.py` | The login page enumerating user accounts |
+| `Archen/tests/test_qr_endpoint.py` | Markup injection through the public QR endpoint |
+| `Archen/tests/test_production_stock.py` | Atomic stock increments and rollbacks |
+| `Archen/tests/test_inventory_bom.py` | BOM creation/update semantics |
+| `Archen/tests/test_smoke.py` | Main pages rendering for a manager |
+
+Run the production configuration gate separately, because it needs
+`DEBUG=0`:
+
+```bash
+DEBUG=0 SECRET_KEY="$(python -c 'import secrets;print(secrets.token_urlsafe(64))')" \
+  python manage.py test Archen.tests.test_security_settings
+```
+
+## 9) Continuous integration
+
+`.github/workflows/ci.yml` runs on every push and pull request:
+
+- `ruff check .`
+- `manage.py check`
+- `makemigrations --check --dry-run` (schema drift)
+- the full test suite on Python 3.10, 3.11 and 3.12
+- a `DEBUG=0` job running `manage.py check --deploy --fail-level WARNING`
+  plus the security tests
+- a guard that fails if private keys or hosting directories become tracked
+
+## 10) Known gaps / follow-ups
+
+Known and deliberate, so they are not rediscovered as surprises:
+
+- **CSP still allows `'unsafe-inline'`.** Templates contain inline `<script>`
+  and `<style>` blocks. Removing the allowance requires moving those into
+  static files and switching to a `nonce`-based policy from django-csp.
+  `'unsafe-eval'` has already been removed — nothing in the codebase used it.
+- **The order status is derived on read, persisted by a command.** Statuses are
+  computed with `effective_status(..., persist=False)`; run
+  `python manage.py sync_order_status` on a schedule so the stored column does
+  not drift. Read paths deliberately never write (see
+  `test_read_only_requests`).
+- **Session length is 14 days.** `SESSION_COOKIE_AGE` is unchanged; consider
+  shortening it for accounts that only operate the workshop line.
+- **`except Exception` is still used heavily** (orders 67×, production_line
+  41×). Most wrap a single risky call, but they hide real bugs. Narrow them as
+  the surrounding code is touched.
+- **`inventory` list views build `parts_by_model` by looping models.** It is
+  one query per model; use `prefetch_related` plus a single aggregate if
+  catalogues grow.
+
+## 11) License
+
+MIT — see `LICENSE` at the repository root.
 
 ---
 
-**Maintainers’ note:**  
-This README intentionally omits historical change logs; keep future comments succinct and purpose‑driven.
+**Maintainers’ note:**
+This README intentionally omits historical change logs; keep future comments
+succinct and purpose-driven.

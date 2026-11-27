@@ -13,7 +13,8 @@ from django.db import models
 from django.db.models.signals import post_save
 from django.dispatch import receiver
 from django.utils import timezone
-from inventory.models import Product, Part
+
+from inventory.models import Part, Product
 from orders.models import Order, OrderItem
 from production_line.models import SectionChoices
 
@@ -162,7 +163,7 @@ def apply_label_side_effects(sender, instance, created, **kwargs):
         # Only act if a product job and allowed sections is a non-empty list
         if not job.product_id:
             return
-        from production_line.models import ProductStock, SectionChoices
+        from production_line.models import ProductStock
         stock, _ = ProductStock.objects.get_or_create(product=job.product)
 
         def _field_for(section_slug: str) -> str | None:

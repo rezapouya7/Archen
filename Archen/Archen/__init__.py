@@ -8,10 +8,10 @@ phrasing.  The adjustment is applied once on import and affects all
 forms across the project.
 """
 
-from django import forms
-from django.core import validators
 from functools import wraps
 
+from django import forms
+from django.core import validators
 
 _ERROR_TRANSLATIONS = {
     'required': 'پر کردن این فیلد الزامی است.',

@@ -3,6 +3,7 @@ from django import forms
 from django.contrib.auth import authenticate
 from django.contrib.auth.forms import AuthenticationForm
 from django.core.exceptions import MultipleObjectsReturned
+
 from .models import CustomUser
 
 # ===== Tailwind styling =====
@@ -30,9 +31,9 @@ DEFAULT_ERRORS_FA = {
 
 
 class TailwindFormMixin:
-    """ 
-     اعمال   کلاس‌های   Tailwind   +   فارسی‌سازی   پیام‌های   error    ( اجباری )  
-     و   delete   خصوصیت   HTML    ' required '    برای   جلوگیری   از   پیام‌های   انگلیسی   مرورگر .  
+    """
+     اعمال   کلاس‌های   Tailwind   +   فارسی‌سازی   پیام‌های   error    ( اجباری )
+     و   delete   خصوصیت   HTML    ' required '    برای   جلوگیری   از   پیام‌های   انگلیسی   مرورگر .
      """
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
@@ -41,8 +42,7 @@ class TailwindFormMixin:
             w = field.widget
 
             # ===== CSS class assignment =====
-            if isinstance(w, (forms.TextInput, forms.EmailInput, forms.NumberInput,
-                              forms.PasswordInput, forms.URLInput)):
+            if isinstance(w, forms.TextInput | forms.EmailInput | forms.NumberInput | forms.PasswordInput | forms.URLInput):
                 base = INPUT_CLS
             elif isinstance(w, forms.Textarea):
                 base = TEXTAREA_CLS

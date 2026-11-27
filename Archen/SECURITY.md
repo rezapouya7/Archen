@@ -1,76 +1,88 @@
 # سیاست دسترسی و امنیت در Archen
 
-این سند خلاصه‌ای از سیاست فعلی دسترسی (Access Control) و نقاط عمومی/حساس پروژه را توضیح می‌دهد تا در توسعه‌های بعدی به‌صورت ناخواسته حفره‌ای مشابه ایجاد نشود.
+این سند خلاصه‌ای از سیاست دسترسی (Access Control)، مسیرهای عمومی و
+قواعد امنیتی پروژه است تا در توسعه‌های بعدی ناخواسته حفره‌ای ایجاد نشود.
+
+> **هشدار:** کلیدهای خصوصی SSL که قبلاً در همین مخزن (که عمومی است) commit شده
+> بودند باید **باطل و جایگزین** شوند. مراحل دقیق در `DEPLOYMENT.md` بخش ۱ آمده
+> است. حذف فایل از working tree کافی نیست.
 
 ## ۱. احراز هویت و نقش‌ها
 
-- سیستم بر پایه‌ی احراز هویت Django و مدل کاربر `users.CustomUser` کار می‌کند.
-- ورود از طریق مسیر `GET /users/login/` انجام می‌شود.
-- خروج از طریق `POST/GET /users/logout/` انجام می‌شود.
-- نقش‌ها (`role`) در مدل کاربر نگهداری می‌شود و در بعضی ویوها (مثل `jobs` و `production_line`) برای محدود کردن دسترسی استفاده می‌شوند.
+- احراز هویت بر پایه‌ی Django و مدل `users.CustomUser` است.
+- ورود: `GET/POST /users/login/`
+- خروج: `POST /users/logout/`
+- نقش کاربر در فیلد `role` نگهداری می‌شود و با تابع
+  `production_line.utils.get_user_role` به slug استاندارد تبدیل می‌شود
+  (مقادیر فارسی و slug هر دو پشتیبانی می‌شوند).
 
-## ۲. صفحه‌ها و APIهای عمومی
+### قواعد نقش‌ها
 
-فقط مسیرهای زیر بدون لاگین در دسترس هستند (عمداً عمومی):
+| بخش | نقش‌های مجاز |
+| --- | --- |
+| `orders` (سفارش‌ها، شامل جستجو و خروجی اکسل) | `manager`، `accountant` |
+| `accounting` | `manager`، `accountant` |
+| `inventory` | `manager` |
+| `jobs` | `manager`، `accountant` |
+| `reports` | هر کاربر وارد‌شده |
+| `production_line` (صفحات کار) | هر کاربر وارد‌شده؛ عملیات مدیریتی: `manager`/`accountant` |
+| `users` (مدیریت کاربران) | `manager` |
+| `maintenance` | `manager` یا `superuser`؛ عملیات مخرب فقط `superuser` |
 
-- صفحه ورود: `GET /users/login/`
-- صفحه عمومی وضعیت سفارش برای دارنده‌ی QR:
-  - `GET /orders/public/<serial>/`
-- تصویر QR:
-  - `GET /orders/qr/<code>.svg`
-  - اگر `code` یک URL نباشد، به‌صورت خودکار به لینک عمومی سفارش تبدیل می‌شود:
-    - `reverse('orders:public_order_summary', args=[code])`
-    - و سپس با `request.build_absolute_uri` به آدرس کامل (مثلاً `https://archenmobl.com/orders/public/<serial>/`) تبدیل می‌شود.
-- مسیرهای PWA (مانند manifest، service worker و offline) که فقط محتوای استاتیک/عمومی دارند.
+> توجه: نقش `admin` در مدل فقط برای حساب Administrator است، اما
+> `get_user_role()` آن را به `manager` نگاشت می‌کند. بنابراین بررسی
+> `role == "manager"` دسترسی ادمین را هم پوشش می‌دهد. برای عملیات
+> بسیار حساس (restore) از `is_superuser` استفاده می‌شود.
 
-هر مسیر جدیدی که **عمداً** باید بدون لاگین در دسترس باشد باید در این بخش ثبت شود.
+### دکوراتور مشترک
 
-## ۳. مسیرهای محافظت‌شده (نیازمند لاگین)
+برای جلوگیری از تکرار و فراموش‌شدن بررسی نقش، از `users/permissions.py`
+استفاده کنید:
 
-تمام صفحات مدیریتی، فرم‌ها و گزارش‌ها نیاز به لاگین دارند:
+```python
+from django.contrib.auth.decorators import login_required
+from users.permissions import role_required, MANAGER_ONLY
 
-- **داشبورد اصلی**  
-  - `GET /` و `GET /dashboard/` → ویوی `dashboard_view` با `@login_required`.
+@login_required
+@role_required(MANAGER_ONLY)
+def my_view(request): ...
+```
 
-- **سفارش‌ها (`orders`)** — همگی با `LoginRequiredMixin` یا `@login_required` محافظت شده‌اند:
-  - لیست، ایجاد، ویرایش، حذف دسته‌ای، تغییر مرحله، فید زنده:
-    - `/orders/`, `/orders/create/`, `/orders/edit/<pk>/`, `/orders/bulk-delete/`,
-      `/orders/products-by-models/`, `/orders/jobs-by-selection/`,
-      `/orders/stage/<pk>/`, `/orders/api/live-orders/`
-  - چاپ کارت گارانتی و لیبل:
-    - `/orders/warranty/`, `/orders/warranty/s/<serial>/`, `/orders/label/<pk>/`
+برای CBVها از `LoginRequiredMixin` به‌همراه یک mixin نقش‌محور استفاده کنید؛
+نمونه‌ی مرجع: `orders.views.OrdersStaffRequiredMixin`.
 
-- **گزارش‌ها (`reports`)** — همگی با `@login_required(login_url="/users/login/")`:
-  - داشبورد و متریک‌ها:
-    - `/reports/`, `/reports/api/metrics/`, `/reports/scrap/`
-  - گزارش‌های کارها:
-    - `/reports/jobs/`, `/reports/jobs/<job_number>/`, `/reports/jobs_list/`
-  - پنل‌ها و خروجی‌ها:
-    - `/reports/job-details/`, `/reports/job-details/<job_number>/export/<fmt>/`
-    - `/reports/order-details/`, `/reports/order-details/<order_id>/export/<fmt>/`
-    - `/reports/log-details/`, `/reports/log-details/<log_id>/export/<fmt>/`
-    - `/reports/logs/export/<fmt>/`
+## ۲. مسیرهای عمومی (بدون لاگین)
 
-- **موجودی (`inventory`)**، **خط تولید (`production_line`)**، **کارها (`jobs`)**،  
-  **نگه‌داری (`maintenance`)**، **حسابداری (`accounting`)** و **مدیریت کاربران (`users`)**  
-  همگی برای تمام ویوهای خود از `@login_required` (و در برخی موارد `user_passes_test`) استفاده می‌کنند.
+فقط این مسیرها عمداً عمومی هستند:
 
-هر ویوی جدید در این اپ‌ها باید **به‌صورت پیش‌فرض** لاگین‌دار تعریف شود، مگر آن‌که عمداً عمومی طراحی شده باشد.
+- `GET /users/login/` — صفحه ورود
+- `GET /orders/public/<serial>/` — خلاصه وضعیت سفارش برای دارنده QR
+- `GET /orders/qr/<code>.svg` — تصویر QR (فقط خواندنی، ورودی escape می‌شود)
+- `/manifest.json`، `/serviceworker.js`، `/offline/` — PWA
 
-## ۴. اصول توسعه‌ی امن
+هر مسیر عمومی جدیدی باید در همین بخش ثبت شود و در
+`Archen/tests/test_authorization.py` پوشش داده شود.
 
-هنگام اضافه‌کردن ویو/صفحه‌ی جدید:
+## ۳. قواعد امنیتی اجباری
 
-1. اگر ویو مدیریتی است (سفارش، تولید، گزارش، موجودی، حسابداری و…):
-   - حتماً یکی از این دو الگو را استفاده کنید:
-     - `@login_required(login_url="/users/login/")` برای ویوهای تابعی.
-     - `LoginRequiredMixin` برای کلاس‌های مبتنی بر CBV.
-2. اگر ویو عمومی است (بدون لاگین):
-   - آن را در بخش «مسیرهای عمومی» در همین فایل مستند کنید.
-   - مطمئن شوید داده‌هایی که نشان می‌دهد از نظر حریم خصوصی و کسب‌وکار قابل‌قبول است
-     (مثل صفحه‌ی عمومی وضعیت سفارش که مخصوص دارنده‌ی کارت گارانتی است).
-3. از استفاده‌ی مستقیم از مسیرهایی مثل `/orders/`، `/reports/`، `/inventory/` بدون لاگین خودداری کنید؛
-   همیشه روی محیط تست/سرور با یک مرورگر بدون لاگین، مسیرهای جدید را امتحان کنید تا مطمئن شوید به صفحه‌ی لاگین هدایت می‌شوند.
+1. **هر ویو به‌صورت پیش‌فرض نیازمند لاگین است.** اگر عمداً عمومی است، در
+   بخش ۲ ثبت شود.
+2. **بررسی نقش جدا از احراز هویت است.** «فقط لاگین» برای داده‌های مشتری
+   (نام، تلفن، شهر) یا عملیات مخرب کافی نیست.
+3. **درخواست GET نباید داده بنویسد.** نوشتن در GET باعث قفل‌شدن ردیف‌ها و
+   تغییر داده با خزشگرها می‌شود. `Archen/tests/test_read_only_requests.py`
+   این قاعده را تضمین می‌کند.
+4. **ورودی کاربر هرگز بدون escape در HTML/SVG قرار نگیرد.**
+   `mark_safe` و f-string در پاسخ HTML ممنوع است؛ از `escape`/`format_html`
+   استفاده کنید.
+5. **رمز عبور:** `AUTH_PASSWORD_VALIDATORS` فعال است؛ رمز کوتاه یا رایج رد
+   می‌شود.
+6. **صفحه ورود نباید فهرست کاربران را نمایش دهد.** نام کاربری یک input
+   متنی ساده است.
+7. **عملیات مخرب (حذف گروهی، restore، purge) فقط با POST و فقط برای نقش
+   مجاز.**
 
-این فایل باید همراه با هر تغییر بزرگ در سیستم احراز هویت/دسترسی یا اضافه‌شدن مسیر عمومی جدید به‌روزرسانی شود.
+## ۴. گزارش آسیب‌پذیری
 
+مسائل امنیتی را به‌صورت خصوصی به مالک مخزن گزارش دهید؛ issue عمومی باز
+نکنید.

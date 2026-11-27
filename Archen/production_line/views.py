@@ -1,32 +1,32 @@
 # PATH: /Archen/production_line/views.py
-from django.db.models import Sum, Count, Q
-import logging
 import datetime
 import logging
-from django.http import JsonResponse, HttpResponseForbidden, Http404
-from django.shortcuts import render, redirect
-from django.contrib.auth.decorators import login_required, user_passes_test
-from django.views.decorators.http import require_GET
-from django.contrib import messages
+from zoneinfo import ZoneInfo
+
+import jdatetime
 from django import forms
+from django.contrib import messages
+from django.contrib.auth.decorators import login_required, user_passes_test
+from django.db import IntegrityError, transaction
+from django.db.models import Count, Q, Sum
+from django.http import Http404, HttpResponseForbidden, JsonResponse
+from django.shortcuts import redirect, render
 from django.urls import reverse
 from django.utils import timezone
-from zoneinfo import ZoneInfo
-from django.db import transaction, IntegrityError
+from django.views.decorators.http import require_GET
 
-from inventory.models import Product, Part
-from .models import ProductionLog, SectionChoices, today_jdate
+from inventory.models import Part, Product
 from jobs.models import ProductionJob
+
 from .forms import WorkEntryForm
+from .models import ProductionLog, SectionChoices, today_jdate
 from .utils import (
     get_user_role,
-    role_to_section,
     is_parts_based,
     is_products_based,
     product_contains_mdf_page,
+    role_to_section,
 )
-
-import jdatetime
 
 # ------------------------------
 # Helpers
@@ -239,7 +239,7 @@ def work_entry_view(request):
                                 scrap_qty=form.cleaned_data.get('scrap_qty') or 0,
                                 note=form.cleaned_data.get('note'),
                             )
-                    except Exception as e:
+                    except Exception:
                         # Surface inventory/constraint errors as a non-field form error (inline),
                         # matching the Users form UX. Avoid redirects and browser popups.
                         form.add_error(None, "موجودی قطعه کافی نیست")
@@ -1093,8 +1093,6 @@ def work_entry_manager_view(request, section: str):
     if is_products_based(canonical_section) and job_search_query:
         logs_qs = logs_qs.filter(job__job_number__icontains=job_search_query)
 
-    is_privileged = True  # manager view
-    user_id = getattr(request.user, 'id', None)
     tehran_tz = None
     try:
         tehran_tz = ZoneInfo("Asia/Tehran")
@@ -1469,7 +1467,6 @@ def section_dashboard_view(request, section: str):
     else:  # yearly
         # Last 5 years aggregated
         years = []
-        y0 = jdatetime.date(today.year - 4, 1, 1)
         for y in range(today.year - 4, today.year + 1):
             years.append(y)
         totals = { str(y): {'produced': 0, 'scrap': 0} for y in years }
@@ -1678,6 +1675,7 @@ def api_job_details(request):
 # ------------------------------
 
 @require_GET
+@login_required
 def api_job_search(request):
     """Search open jobs by job_number prefix with optional section constraint.
 

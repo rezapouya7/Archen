@@ -6,8 +6,11 @@ from django.utils.translation import gettext_lazy as _
 from inventory.models import Part, Product
 from production_line.models import ProductionLog, SectionChoices
 from production_line.utils import (
-    get_user_role, role_to_section, is_parts_based, is_products_based,
+    get_user_role,
+    is_parts_based,
+    is_products_based,
     product_contains_mdf_page,
+    role_to_section,
 )
 
 INPUT_CLS = "block w-full rounded-md border border-gray-300 p-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"

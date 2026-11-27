@@ -1,6 +1,6 @@
 # PATH: /Archen/orders/models.py
-from django.db import models
 import django_jalali.db.models as jmodels
+from django.db import models
 
 
 class Order(models.Model):
@@ -83,9 +83,29 @@ class Order(models.Model):
         help_text="شناسه یکتا برای تولید کد QR سفارش."
     )
 
+    class Meta:
+        ordering = ['-id']
+        constraints = [
+            # ``badge_number`` is nullable + unique. NULLs do not collide, but
+            # an empty string does: two rows with badge_number='' raise an
+            # IntegrityError. The form normalises blank to None, yet
+            # bulk_update, admin imports and shell scripts bypass that, so the
+            # invariant is enforced in the database as well.
+            models.CheckConstraint(
+                check=~models.Q(badge_number=''),
+                name='orders_order_badge_number_not_blank',
+            ),
+        ]
+
     def save(self, *args, **kwargs):
         """Assign a QR code once on initial save.  Uses uuid4 for randomness."""
         import uuid
+        # Normalise a blank badge number to NULL so the unique constraint and
+        # the CheckConstraint above behave consistently regardless of caller.
+        if self.badge_number is not None and not str(self.badge_number).strip():
+            self.badge_number = None
+        elif self.badge_number is not None:
+            self.badge_number = str(self.badge_number).strip()
         if not getattr(self, "qr_code", None):
             # Generate a 32-character hex string
             self.qr_code = uuid.uuid4().hex

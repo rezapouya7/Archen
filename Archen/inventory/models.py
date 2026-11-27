@@ -1,5 +1,4 @@
 # PATH: /Archen/inventory/models.py
-# -*- coding: utf-8 -*-
 """
 Inventory domain models for a manufacturing/assembly system.
 
@@ -18,7 +17,7 @@ and check constraints.
 - Timestamps on key models.
 """
 from django.db import models
-from django.db.models import Q, CheckConstraint
+from django.db.models import CheckConstraint, Q
 from django.utils.translation import gettext_lazy as _
 
 

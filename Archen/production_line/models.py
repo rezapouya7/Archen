@@ -1,15 +1,17 @@
 # PATH: /Archen/production_line/models.py
-# -*- coding: utf-8 -*-
+from decimal import Decimal
+
+import jdatetime
+from django.conf import settings
+from django.core.exceptions import ValidationError
 from django.db import models, transaction
 from django.db.models import F
-from django.conf import settings
 from django.utils import timezone
-from django_jalali.db import models as jmodels
-import jdatetime
-from inventory.models import Part
-from decimal import Decimal
-from django.core.exceptions import ValidationError
 from django.utils.translation import gettext_lazy as _
+from django_jalali.db import models as jmodels
+
+from inventory.models import Part
+
 
 # ---------------------------------------------------------------------------
 # Helpers
@@ -25,7 +27,7 @@ def get_components_for_product(product) -> list[dict]:
         return []
     # Dynamic attribute provided by forms/serializer?
     dyn = getattr(product, 'components', None)
-    if isinstance(dyn, (list, tuple)) and dyn:
+    if isinstance(dyn, list | tuple) and dyn:
         out = []
         for comp in dyn:
             try:

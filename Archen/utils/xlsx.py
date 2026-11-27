@@ -1,13 +1,12 @@
 from __future__ import annotations
 
+from collections.abc import Iterable, Sequence
 from decimal import Decimal
 from io import BytesIO
-from typing import Iterable, List, Sequence
 
+import jdatetime
 from django.http import HttpResponse
 from django.utils import timezone
-import jdatetime
-
 from openpyxl import Workbook
 from openpyxl.cell.cell import ILLEGAL_CHARACTERS_RE
 from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
@@ -173,7 +172,7 @@ def build_table_response(
     *,
     sheet_title: str,
     report_title: str | None,
-    headers: List[str],
+    headers: list[str],
     rows: Iterable[Sequence[object]],
     filename: str,
     column_widths: Sequence[int] | None = None,

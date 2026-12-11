@@ -20,6 +20,7 @@ urlpatterns = [
     path('job-list-row/', views.job_list_row_api, name='job_list_row_api'),
     # Jobs list tbody (AJAX) for dashboard limit/full toggle
     path('job-list/', views.job_list_api, name='job_list_api'),
+    path('job-list/export/xlsx/', views.job_list_export_xlsx, name='job_list_export_xlsx'),
     # Order details panel (AJAX) for dashboard
     path('order-details/', views.order_details_panel, name='order_details_panel'),
     path('order-details/<int:order_id>/export/<str:fmt>/', views.order_details_export, name='order_details_export'),

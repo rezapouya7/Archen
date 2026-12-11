@@ -2,7 +2,8 @@
 {# Single job row used in reports dashboard job list and AJAX search results. #}
 <tr class="text-center border-b job-row cursor-pointer"
     data-job-number="{{ j.job_number }}"
-    data-job-label="{{ j.job_label }}">
+    data-job-label="{{ j.job_label }}"
+    data-current-section="{{ j.current_section|default:'' }}">
   <td class="p-2">
     <span class="font-bold num-ltr">{{ j.job_number }}</span>
   </td>

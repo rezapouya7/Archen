@@ -279,17 +279,34 @@
 
           <!-- Job list with inline search -->
           <div class="job-list overflow-hidden rounded-lg border border-gray-200/70 bg-white flex flex-col">
-            <div class="px-3 py-2 bg-gray-50 text-sm font-bold text-gray-700 flex items-center justify-between gap-2">
+            <div class="px-3 py-2 bg-gray-50 text-sm font-bold text-gray-700 flex flex-wrap items-center justify-between gap-2">
               <span>لیست شماره کارها</span>
-              <input id="job_search_input" type="text" placeholder="جستجوی شماره کار"
-                     class="block w-40 lg:w-56 h-8 rounded-md border border-gray-300 px-2 py-1 text-xs focus:outline-none focus:ring-2 focus:ring-blue-500">
+              <div class="flex flex-wrap items-center gap-2">
+                <label for="job_process_section_filter" class="sr-only">موقعیت در نقشه فرایندی</label>
+                <select id="job_process_section_filter" aria-label="فیلتر موقعیت در نقشه فرایندی"
+                        class="block max-w-[9rem] h-8 rounded-md border border-gray-300 px-2 text-xs bg-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+                  <option value="">همه بخش‌ها</option>
+                  <option value="__unassigned__">بدون بخش فعلی</option>
+                  {% for val,label in section_choices %}
+                    <option value="{{ val }}">{{ label }}</option>
+                  {% endfor %}
+                </select>
+                <input id="job_search_input" type="text" placeholder="جستجوی شماره کار"
+                       class="block w-32 sm:w-40 lg:w-56 h-8 rounded-md border border-gray-300 px-2 py-1 text-xs focus:outline-none focus:ring-2 focus:ring-blue-500">
+                <a id="job_list_export_xlsx_btn" href="{% url 'reports:job_list_export_xlsx' %}"
+                   class="inline-flex items-center h-8 px-3 text-xs whitespace-nowrap rounded border font-bold border-green-700 text-green-700 hover:bg-green-200"
+                   title="خروجی اکسل لیست شماره کارها">خروجی اکسل</a>
+              </div>
             </div>
             <div class="px-3 pt-1 text-[11px] text-gray-600 text-right space-y-0.5">
-              <div class="flex justify-start">
+              <div class="flex flex-wrap items-center justify-start gap-4">
                 <label class="inline-flex items-center gap-1">
                   <span>نمایش کل لیست</span>
                   <input id="jobs_show_all" type="checkbox" class="h-3 w-3 rounded border-gray-300">
                 </label>
+                <span id="job_list_count_status" data-total="{{ total_jobs }}">
+                  کارها: {{ total_jobs }}{% if total_jobs != jobs_list|length %} | در فهرست: {{ jobs_list|length }}{% endif %}
+                </span>
               </div>
             </div>
             <div id="job_list_frame" class="overflow-x-auto overflow-y-auto flex-1 max-h-[calc(20*2.8rem)] whitespace-nowrap w-full min-w-0">
@@ -1288,13 +1305,17 @@
   (function(){
     const container = document.getElementById('job_details_container');
     const input = document.getElementById('job_search_input');
+    const sectionFilter = document.getElementById('job_process_section_filter');
+    const exportButton = document.getElementById('job_list_export_xlsx_btn');
     const jobTableBody = document.querySelector('#reportsJobTable tbody');
+    const jobListCountStatus = document.getElementById('job_list_count_status');
     const jobsShowAllCheckbox = document.getElementById('jobs_show_all');
     const statusFiltersHost = document.getElementById('job_status_filters');
     const statusAllBtn = document.getElementById('job_status_filter_all');
     const statusListButtons = statusFiltersHost ? Array.from(statusFiltersHost.querySelectorAll('.job-status-filter')) : [];
     const jobStatusButtons = statusAllBtn ? [statusAllBtn, ...statusListButtons] : statusListButtons;
     let activeJobStatusFilter = '';
+    let activeJobSectionFilter = sectionFilter ? sectionFilter.value : '';
     let jobsHasLoadedAll = false;
 
     async function loadJobDetails(jobNumber){
@@ -1330,9 +1351,13 @@
       rows.forEach(row => {
         const jobNumber = toAsciiDigits(row.getAttribute('data-job-number') || '').toLowerCase();
         const jobLabel = (row.getAttribute('data-job-label') || '').trim();
+        const jobSection = (row.getAttribute('data-current-section') || '').trim().toLowerCase();
         const statusMatch = !activeJobStatusFilter || jobLabel === activeJobStatusFilter;
+        const sectionMatch = activeJobSectionFilter === '__unassigned__'
+          ? !jobSection
+          : (!activeJobSectionFilter || jobSection === activeJobSectionFilter);
         const numberMatch = !normalized || jobNumber.includes(normalized);
-        const shouldShow = statusMatch && numberMatch;
+        const shouldShow = statusMatch && sectionMatch && numberMatch;
         row.classList.toggle('hidden', !shouldShow);
         if (shouldShow) visibleCount += 1;
       });
@@ -1342,12 +1367,22 @@
         const showMessage = totalRows > 0 && visibleCount === 0;
         jobEmptyRow.classList.toggle('hidden', !showMessage);
       }
+      if (jobListCountStatus) {
+        const total = Number(jobListCountStatus.dataset.total || '0');
+        let text = 'کارها: ' + String(total);
+        if (hasJobsFilter()) {
+          text += ' | پس از فیلتر: ' + String(visibleCount);
+        } else if (visibleCount !== total) {
+          text += ' | در فهرست: ' + String(visibleCount);
+        }
+        jobListCountStatus.textContent = text;
+      }
       return visibleCount;
     }
 
     function hasJobsFilter(){
       const q = (input && input.value ? input.value : '').trim();
-      return Boolean(q || activeJobStatusFilter);
+      return Boolean(q || activeJobStatusFilter || activeJobSectionFilter);
     }
 
     async function setJobStatusFilter(code){
@@ -1359,6 +1394,12 @@
           btn.classList.toggle('is-active', isActive);
         });
       }
+      await ensureJobsListLoadedForFilters();
+      filterJobRows(input ? input.value : '');
+    }
+
+    async function setJobSectionFilter(code){
+      activeJobSectionFilter = code || '';
       await ensureJobsListLoadedForFilters();
       filterJobRows(input ? input.value : '');
     }
@@ -1385,6 +1426,9 @@
         params.set('job_number', normalized);
         if (activeJobStatusFilter) {
           params.set('status', activeJobStatusFilter);
+        }
+        if (activeJobSectionFilter) {
+          params.set('section', activeJobSectionFilter);
         }
         const resp = await fetch('/reports/job-list-row/?' + params.toString());
         if (!resp.ok) return;
@@ -1494,6 +1538,30 @@
       });
     }
 
+    if (sectionFilter) {
+      sectionFilter.addEventListener('change', () => {
+        setJobSectionFilter(sectionFilter.value);
+      });
+    }
+
+    if (exportButton) {
+      exportButton.addEventListener('click', event => {
+        event.preventDefault();
+        const params = new URLSearchParams();
+        const query = input ? input.value.trim() : '';
+        if (query) params.set('q', query);
+        if (activeJobStatusFilter) params.set('status', activeJobStatusFilter);
+        if (activeJobSectionFilter) params.set('section', activeJobSectionFilter);
+        params.set(
+          'limit',
+          hasJobsFilter() || (jobsShowAllCheckbox && jobsShowAllCheckbox.checked) ? 'all' : '200'
+        );
+        const exportUrl = new URL(exportButton.href, window.location.origin);
+        exportUrl.search = params.toString();
+        window.location.href = exportUrl.toString();
+      });
+    }
+
     if (jobsShowAllCheckbox) {
       jobsShowAllCheckbox.addEventListener('change', () => {
         // When filters are active, always keep the full list so
@@ -1512,6 +1580,7 @@
       loadJobDetails,
       bindJobRows,
       setStatusFilter: setJobStatusFilter,
+      setSectionFilter: setJobSectionFilter,
       filterRows: filterJobRows,
     };
   })();

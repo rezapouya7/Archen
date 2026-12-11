@@ -1540,12 +1540,17 @@ def job_list_row_api(request):
     """
     job_number = (request.GET.get('job_number') or '').strip()
     status_code = (request.GET.get('status') or '').strip()
+    section_code = (request.GET.get('section') or '').strip()
     if not job_number:
         return HttpResponseBadRequest('missing job_number')
 
     qs = ProductionJob.objects.select_related('product__product_model', 'part').filter(job_number=job_number)
     if status_code:
         qs = qs.filter(job_label=status_code)
+    if section_code == '__unassigned__':
+        qs = qs.filter(Q(current_section__isnull=True) | Q(current_section=''))
+    elif section_code:
+        qs = qs.filter(current_section=section_code)
     job = qs.first()
     if job is None:
         return JsonResponse({"ok": False})
@@ -1581,6 +1586,122 @@ def job_list_api(request):
 
     html = render_to_string('reports/partials/job_list_tbody.html', {'jobs': qs})
     return JsonResponse({"ok": True, "html": html})
+
+
+@roles_required(*REPORT_ACCESS_ROLES)
+def job_list_export_xlsx(request):
+    """Export the dashboard job list with the active filters and status summary."""
+    raw_search_text = (request.GET.get('q') or '').strip()
+    search_text = _normalize_search_text(raw_search_text)
+    status_code = (request.GET.get('status') or '').strip()
+    section_code = (request.GET.get('section') or '').strip()
+    show_all = (request.GET.get('limit') or '').strip().lower() == 'all'
+
+    jobs_qs = (
+        ProductionJob.objects
+        .select_related('product__product_model', 'part')
+        .order_by('-created_at')
+    )
+    if status_code:
+        jobs_qs = jobs_qs.filter(job_label=status_code)
+    if section_code == '__unassigned__':
+        jobs_qs = jobs_qs.filter(Q(current_section__isnull=True) | Q(current_section=''))
+    elif section_code:
+        jobs_qs = jobs_qs.filter(current_section=section_code)
+
+    if search_text:
+        jobs = [
+            job for job in jobs_qs
+            if search_text in _normalize_search_text(job.job_number)
+        ]
+    else:
+        jobs = list(jobs_qs)
+
+    if not show_all:
+        jobs = jobs[:200]
+
+    job_rows = [
+        [
+            job.job_number,
+            job.get_job_label_display(),
+            job.product.product_model.name if job.product_id else '-',
+            job.product.name if job.product_id else '-',
+        ]
+        for job in jobs
+    ]
+
+    status_counts = Counter(job.job_label or '' for job in jobs)
+    known_statuses = dict(ProductionJob.LABEL_CHOICES)
+    status_rows = [
+        [label, status_counts.get(code, 0)]
+        for code, label in ProductionJob.LABEL_CHOICES
+    ]
+    status_rows.extend(
+        [code, count]
+        for code, count in status_counts.items()
+        if code not in known_statuses
+    )
+
+    filter_descriptions = []
+    if raw_search_text:
+        filter_descriptions.append(f'جستجو: {raw_search_text}')
+    if status_code:
+        status_label = dict(ProductionJob.LABEL_CHOICES).get(status_code, status_code)
+        filter_descriptions.append(f'وضعیت: {status_label}')
+    if section_code == '__unassigned__':
+        section_label = 'بدون بخش فعلی'
+    else:
+        section_label = dict(SectionChoices.choices).get(section_code, section_code)
+    if section_code:
+        filter_descriptions.append(f'بخش: {section_label}')
+
+    report_title = 'لیست شماره کارها'
+    if filter_descriptions:
+        report_title += ' | ' + ' | '.join(filter_descriptions)
+
+    wb, ws, styles, set_cell, add_title = _prepare_detail_sheet('لیست شماره کارها', max_cols=4)
+    add_title(1, report_title)
+    ws.merge_cells(start_row=2, start_column=1, end_row=2, end_column=4)
+    set_cell(2, 1, f'تعداد کارها: {len(jobs)}', alignment=styles['right_cell'])
+    ws.row_dimensions[1].height = 26
+
+    list_header_row = 4
+    _, list_end_row = write_table(
+        ws,
+        headers=['شماره کار', 'وضعیت', 'مدل', 'محصول'],
+        rows=job_rows,
+        start_row=list_header_row,
+        column_widths=[20, 20, 28, 32],
+        table_name='ReportsJobList',
+        add_table=bool(job_rows),
+    )
+    ws.freeze_panes = f'A{list_header_row + 1}'
+    ws.sheet_view.showGridLines = False
+
+    summary_title_row = list_end_row + 2
+    ws.merge_cells(
+        start_row=summary_title_row,
+        start_column=1,
+        end_row=summary_title_row,
+        end_column=2,
+    )
+    set_cell(
+        summary_title_row,
+        1,
+        'خلاصه وضعیت کارها',
+        is_label=True,
+        alignment=styles['center_header'],
+    )
+    write_table(
+        ws,
+        headers=['وضعیت', 'تعداد'],
+        rows=status_rows,
+        start_row=summary_title_row + 1,
+        column_widths=[24, 14],
+        table_name='ReportsJobStatusSummary',
+    )
+
+    return _xlsx_response_from_workbook(wb, 'job_list.xlsx')
 
 
 @roles_required(*REPORT_ACCESS_ROLES)

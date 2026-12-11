@@ -790,6 +790,30 @@
 <!-- User insights (sessions + tasks per user) – loaded on demand when "users" card is active -->
 <div id="userInsightsSection" class="hidden"></div>
 
+{{ chart_labels|json_script:"chart-labels" }}
+{{ chart_data|json_script:"chart-data" }}
+{{ chart_colors|json_script:"chart-colors" }}
+{{ products_chart_labels|json_script:"products-chart-labels" }}
+{{ products_chart_data|json_script:"products-chart-data" }}
+{{ parts_inventory_chart_labels|json_script:"parts-inventory-chart-labels" }}
+{{ parts_inventory_chart_data|json_script:"parts-inventory-chart-data" }}
+{{ logs_chart_labels|json_script:"logs-chart-labels" }}
+{{ logs_chart_registered_data|json_script:"logs-chart-registered-data" }}
+{{ logs_chart_open_data|json_script:"logs-chart-open-data" }}
+{{ models_chart_labels|json_script:"models-chart-labels" }}
+{{ models_chart_data|json_script:"models-chart-data" }}
+{{ materials_chart_labels|json_script:"materials-chart-labels" }}
+{{ materials_chart_data|json_script:"materials-chart-data" }}
+{{ materials_summary|json_script:"materials-summary" }}
+{{ users_chart_labels|json_script:"users-chart-labels" }}
+{{ users_chart_data|json_script:"users-chart-data" }}
+{{ users_chart_colors|json_script:"users-chart-colors" }}
+{{ users_summary|json_script:"users-summary" }}
+{{ jobs_chart_labels|json_script:"jobs-chart-labels" }}
+{{ jobs_chart_data|json_script:"jobs-chart-data" }}
+{{ jobs_chart_colors|json_script:"jobs-chart-colors" }}
+{{ jobs_summary|json_script:"jobs-summary" }}
+
 <script>
   const ORDER_STATUS_CLASS_MAP = (() => {
     try {
@@ -803,10 +827,11 @@
 <script src="{% static 'js/chart.lite.v2.js' %}?v=20251016"></script>
 <script>
   (function() {
+    const readJson = (id) => JSON.parse(document.getElementById(id).textContent);
     // Base datasets used by some dynamic cards
-    const statusLabels = {{ chart_labels|safe }};
-    const statusData = {{ chart_data|safe }};
-    const statusColors = {{ chart_colors|safe }};
+    const statusLabels = readJson('chart-labels');
+    const statusData = readJson('chart-data');
+    const statusColors = readJson('chart-colors');
     // English: Total registered logs across all sections for card + legend + status bar
     const TOTAL_REGISTERED_LOGS = {{ total_production_logs|default:0 }};
     window.ArchenTotalRegisteredLogs = TOTAL_REGISTERED_LOGS;
@@ -820,14 +845,14 @@
       products: {
         title: 'توزیع محصولات بر اساس مدل',
         type: 'doughnut',
-        labels: {{ products_chart_labels|safe }},
-        data: {{ products_chart_data|safe }},
+        labels: readJson('products-chart-labels'),
+        data: readJson('products-chart-data'),
       },
       parts: {
         title: 'وضعیت موجودی قطعات',
         type: 'doughnut',
-        labels: {{ parts_inventory_chart_labels|safe }},
-        data: {{ parts_inventory_chart_data|safe }},
+        labels: readJson('parts-inventory-chart-labels'),
+        data: readJson('parts-inventory-chart-data'),
         backgroundColor: ['rgba(239,68,68,.85)','rgba(34,197,94,.85)'],
       },
       orders: {
@@ -836,24 +861,24 @@
         labels: statusLabels,
         data: statusData,
         backgroundColor: statusColors,
-        list: {{ chart_labels|safe }}.map((l,i)=>({label:l, count: {{ chart_data|safe }}[i]})),
+        list: statusLabels.map((l,i)=>({label:l, count: statusData[i]})),
       },
 	      logs: {
 	        title: 'توزیع کارها براساس بخش‌های تولید',
 	        type: 'bar',
-	        labels: {{ logs_chart_labels|safe }},
+	        labels: readJson('logs-chart-labels'),
 	        // English: Two series – registered work (light green) and open work (orange)
 	        series: [
 	          {
 	            key: 'registered',
 	            label: 'ثبت شده',
-	            data: {{ logs_chart_registered_data|safe }},
+	            data: readJson('logs-chart-registered-data'),
 	            backgroundColor: '#4ade80',
 	          },
 	          {
 	            key: 'open',
 	            label: 'باز',
-	            data: {{ logs_chart_open_data|safe }},
+	            data: readJson('logs-chart-open-data'),
 	            backgroundColor: '#f97316',
 	          },
 	        ],
@@ -861,34 +886,34 @@
       models: {
         title: 'توزیع قطعات بر اساس مدل',
         type: 'doughnut',
-        labels: {{ models_chart_labels|safe }},
-        data: {{ models_chart_data|safe }},
+        labels: readJson('models-chart-labels'),
+        data: readJson('models-chart-data'),
       },
       materials: {
         title: 'وضعیت موجودی مواد اولیه',
         type: 'doughnut',
-        labels: {{ materials_chart_labels|safe }},
-        data: {{ materials_chart_data|safe }},
+        labels: readJson('materials-chart-labels'),
+        data: readJson('materials-chart-data'),
         backgroundColor: ['rgba(239,68,68,.85)','rgba(34,197,94,.85)'],
-        list: {{ materials_summary|safe }},
+        list: readJson('materials-summary'),
       },
       users: {
         title: 'کاربران بر اساس نقش',
         type: 'doughnut',
-        labels: {{ users_chart_labels|safe }},
-        data: {{ users_chart_data|safe }},
+        labels: readJson('users-chart-labels'),
+        data: readJson('users-chart-data'),
         // Colors come from Users app role badges
-        backgroundColor: {{ users_chart_colors|safe }},
-        list: {{ users_summary|safe }},
+        backgroundColor: readJson('users-chart-colors'),
+        list: readJson('users-summary'),
       },
       jobs: {
         title: 'کارها بر اساس برچسب',
         type: 'doughnut',
-        labels: {{ jobs_chart_labels|safe }},
-        data: {{ jobs_chart_data|safe }},
+        labels: readJson('jobs-chart-labels'),
+        data: readJson('jobs-chart-data'),
         // Use server-provided colors aligned to label order
-        backgroundColor: {{ jobs_chart_colors|safe }},
-        list: {{ jobs_summary|safe }},
+        backgroundColor: readJson('jobs-chart-colors'),
+        list: readJson('jobs-summary'),
       },
     };
 

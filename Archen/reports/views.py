@@ -3,7 +3,6 @@
 from django.shortcuts import render
 from django.db.models import Count, Sum, Max, Q
 from django.http import JsonResponse, HttpResponse
-from django.contrib.auth.decorators import login_required
 from django.views.decorators.cache import never_cache
 from django.utils import timezone
 from django.contrib.sessions.models import Session
@@ -21,6 +20,9 @@ from production_line.models import ProductionLog, SectionChoices, today_jdate
 from users.models import CustomUser, UserSessionLog, UserActivityLog
 from jobs.models import ProductionJob
 from utils.xlsx import base_styles, build_table_response, sanitize_value, write_table
+from utils.permissions import roles_required
+
+REPORT_ACCESS_ROLES = frozenset({'manager', 'accountant'})
 
 
 def _xlsx_response_from_workbook(wb, filename: str) -> HttpResponse:
@@ -1131,7 +1133,7 @@ def _collect_user_insights(request=None) -> dict:
     }
 
 
-@login_required(login_url="/users/login/")
+@roles_required(*REPORT_ACCESS_ROLES)
 def index(request):
     """Render the reports dashboard page using the computed metrics."""
     context = _gather_reports_metrics()
@@ -1139,7 +1141,7 @@ def index(request):
     return render(request, 'reports/index.html', context)
 
 
-@login_required(login_url="/users/login/")
+@roles_required(*REPORT_ACCESS_ROLES)
 @never_cache
 def user_insights_api(request):
     """Return HTML snippet for the user insights section (auto-refresh)."""
@@ -1148,7 +1150,7 @@ def user_insights_api(request):
     return JsonResponse({'html': html, 'stats': ctx.get('stats', {})})
 
 
-@login_required(login_url="/users/login/")
+@roles_required(*REPORT_ACCESS_ROLES)
 @never_cache
 def metrics_api(request):
     """
@@ -1223,7 +1225,7 @@ def metrics_api(request):
     }
     return JsonResponse(data)
 
-@login_required(login_url="/users/login/")
+@roles_required(*REPORT_ACCESS_ROLES)
 def scrap_report(request):
     """
     Aggregate scrap ProductionLog entries with filters by date range and section/model.
@@ -1275,7 +1277,7 @@ from django.core.paginator import Paginator
 from jobs.models import ProductionJob
 from production_line.models import ProductionLog, SectionChoices
 
-@login_required(login_url="/users/login/")
+@roles_required(*REPORT_ACCESS_ROLES)
 def jobs(request):
     """List Production Jobs with colored badges and basic filters.
 
@@ -1350,7 +1352,7 @@ def jobs(request):
     return render(request, 'reports/jobs.html', context)
 
 
-@login_required(login_url="/users/login/")
+@roles_required(*REPORT_ACCESS_ROLES)
 def job_detail(request, job_number: str):
     """
     Display detailed information about a single production_line job.
@@ -1358,8 +1360,7 @@ def job_detail(request, job_number: str):
     Shows the product name and model, a chronological list of production_line
     log entries (with user, date and time, and flags), and the total
     duration of the job from the first to the last log.  If the job is
-    not found a 404 is raised.  The view does not require manager role
-    and can be accessed by any authenticated user.
+    not found a 404 is raised.      Access is limited to manager and accountant roles.
     """
     from django.shortcuts import get_object_or_404
     job = get_object_or_404(ProductionJob, job_number=job_number)
@@ -1451,7 +1452,7 @@ def _compute_job_consumption(job: ProductionJob) -> dict:
     return {"parts": parts, "materials": materials, "units": units}
 
 
-@login_required(login_url="/users/login/")
+@roles_required(*REPORT_ACCESS_ROLES)
 def job_details_panel(request):
     """Return HTML panel for a job number to be injected into dashboard via AJAX."""
     job_number = (request.GET.get('job_number') or '').strip()
@@ -1530,7 +1531,7 @@ def job_details_panel(request):
     return JsonResponse({"ok": True, "html": html})
 
 
-@login_required(login_url="/users/login/")
+@roles_required(*REPORT_ACCESS_ROLES)
 def job_list_row_api(request):
     """Return a single job row HTML snippet for the dashboard job list.
 
@@ -1553,7 +1554,7 @@ def job_list_row_api(request):
     return JsonResponse({"ok": True, "html": html})
 
 
-@login_required(login_url="/users/login/")
+@roles_required(*REPORT_ACCESS_ROLES)
 def job_list_api(request):
     """Return jobs list rows (limited or full) for the dashboard job table.
 
@@ -1582,7 +1583,7 @@ def job_list_api(request):
     return JsonResponse({"ok": True, "html": html})
 
 
-@login_required(login_url="/users/login/")
+@roles_required(*REPORT_ACCESS_ROLES)
 def job_details_export(request, job_number: str, fmt: str):
     """Export job details to CSV (Excel-friendly) or print-friendly HTML for PDF.
 
@@ -1718,7 +1719,7 @@ def job_details_export(request, job_number: str, fmt: str):
     return _pdf_response_from_html(html, f"job_{job.job_number}", request)
 
 
-@login_required(login_url="/users/login/")
+@roles_required(*REPORT_ACCESS_ROLES)
 def order_details_panel(request):
     """Return HTML panel for an order to be injected into dashboard via AJAX.
 
@@ -1851,7 +1852,7 @@ def order_details_panel(request):
     return JsonResponse({"ok": True, "html": html, "key": response_key})
 
 
-@login_required(login_url="/users/login/")
+@roles_required(*REPORT_ACCESS_ROLES)
 def order_details_export(request, order_id: int, fmt: str):
     """Export order details to Excel-friendly HTML or print-friendly HTML.
 
@@ -1932,7 +1933,7 @@ def order_details_export(request, order_id: int, fmt: str):
     return _pdf_response_from_html(html, f"order_{code}", request)
 
 
-@login_required(login_url="/users/login/")
+@roles_required(*REPORT_ACCESS_ROLES)
 def log_details_panel(request):
     """Return HTML panel for a single production log entry (for dashboard)."""
     lid = (request.GET.get('id') or '').strip()
@@ -2000,7 +2001,7 @@ def log_details_panel(request):
     return JsonResponse({"ok": True, "html": html})
 
 
-@login_required(login_url="/users/login/")
+@roles_required(*REPORT_ACCESS_ROLES)
 def log_details_export(request, log_id: int, fmt: str):
     """Export a single production log entry to XLSX or print HTML."""
     from django.shortcuts import get_object_or_404
@@ -2068,7 +2069,7 @@ def log_details_export(request, log_id: int, fmt: str):
     return _pdf_response_from_html(html, f"log_{log.id}", request)
 
 
-@login_required(login_url="/users/login/")
+@roles_required(*REPORT_ACCESS_ROLES)
 def open_jobs_list_api(request):
     """Return open jobs table rows (limited or full) for dashboard AJAX."""
     section = (request.GET.get('section') or '').strip()
@@ -2110,7 +2111,7 @@ def open_jobs_list_api(request):
     })
 
 
-@login_required(login_url="/users/login/")
+@roles_required(*REPORT_ACCESS_ROLES)
 def logs_list_api(request):
     """Return registered logs table rows (limited or full) for dashboard AJAX.
 
@@ -2139,7 +2140,7 @@ def logs_list_api(request):
     return JsonResponse({"ok": True, "html": html})
 
 
-@login_required(login_url="/users/login/")
+@roles_required(*REPORT_ACCESS_ROLES)
 def logs_list_export(request, fmt: str):
     """Export the visible logs list (after client filters) to XLSX or PDF.
 

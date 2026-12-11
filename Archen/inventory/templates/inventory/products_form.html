@@ -162,6 +162,10 @@
       </div>
     </div>
 
+    {{ parts_by_model|json_script:"parts-by-model-data" }}
+    {{ materials_list|json_script:"materials-list-data" }}
+    {{ initial_components|json_script:"initial-components-data" }}
+    {{ initial_materials|json_script:"initial-materials-data" }}
     <script>
       // Disable duplicate submissions and trim the description field on submit.
       (function () {
@@ -194,10 +198,10 @@
         // of materials.  When editing an existing product, the
         // ``initialComponents`` and ``initialMaterials`` arrays contain
         // the currently defined BOM rows.
-        const partsByModel = {{ parts_json|safe }};
-        const materialsList = {{ materials_json|safe }};
-        const initialComponents = {{ initial_components_json|safe }};
-        const initialMaterials = {{ initial_materials_json|safe }};
+        const partsByModel = JSON.parse(document.getElementById('parts-by-model-data').textContent);
+        const materialsList = JSON.parse(document.getElementById('materials-list-data').textContent);
+        const initialComponents = JSON.parse(document.getElementById('initial-components-data').textContent);
+        const initialMaterials = JSON.parse(document.getElementById('initial-materials-data').textContent);
 
         const modelSelect = document.getElementById('id_product_model');
         const componentsTableBody = document.querySelector('#componentsTable tbody');

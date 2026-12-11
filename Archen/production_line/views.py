@@ -1718,6 +1718,7 @@ def api_job_details(request):
 # APIs: job search and details
 # ------------------------------
 
+@login_required(login_url="/users/login/")
 @require_GET
 def api_job_search(request):
     """Search open jobs by job_number prefix with optional section constraint.

@@ -892,20 +892,13 @@ def products_add(request):
     except Exception:
         materials_list = []
 
-    # Prepare JSON strings for embedding in the template.  Use ensure_ascii=False
-    # to preserve Persian labels correctly.
-    parts_json = json.dumps(parts_by_model, ensure_ascii=False)
-    materials_json = json.dumps(materials_list, ensure_ascii=False)
-    initial_components_json = json.dumps([], ensure_ascii=False)
-    initial_materials_json = json.dumps([], ensure_ascii=False)
-
     return render(request, 'inventory/products_form.html', {
         'form': form,
         'is_editing': False,
-        'parts_json': parts_json,
-        'materials_json': materials_json,
-        'initial_components_json': initial_components_json,
-        'initial_materials_json': initial_materials_json,
+        'parts_by_model': parts_by_model,
+        'materials_list': materials_list,
+        'initial_components': [],
+        'initial_materials': [],
     })
 
 
@@ -1056,19 +1049,14 @@ def products_edit(request, pk: int):
         for pm in obj.material_bom_items.all().order_by('material__name')
     ]
 
-    parts_json = json.dumps(parts_by_model, ensure_ascii=False)
-    materials_json = json.dumps(materials_list, ensure_ascii=False)
-    initial_components_json = json.dumps(initial_components, ensure_ascii=False)
-    initial_materials_json = json.dumps(initial_materials, ensure_ascii=False)
-
     return render(request, 'inventory/products_form.html', {
         'form': form,
         'is_editing': True,
         'object': obj,
-        'parts_json': parts_json,
-        'materials_json': materials_json,
-        'initial_components_json': initial_components_json,
-        'initial_materials_json': initial_materials_json,
+        'parts_by_model': parts_by_model,
+        'materials_list': materials_list,
+        'initial_components': initial_components,
+        'initial_materials': initial_materials,
     })
 
 

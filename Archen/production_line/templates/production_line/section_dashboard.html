@@ -95,10 +95,11 @@
 </div>
 
 <script src="{% static 'js/chart.lite.v2.js' %}?v=20251016"></script>
+{{ points|json_script:"section-chart-points" }}
 <script>
 
 (function() {
-  const points = {{ points|safe }};
+  const points = JSON.parse(document.getElementById('section-chart-points').textContent);
   const labels = points.map(p => (p.label || p.jdate));
   const produced = points.map(p => p.produced || 0);
   const scrap = points.map(p => -(p.scrap || 0));

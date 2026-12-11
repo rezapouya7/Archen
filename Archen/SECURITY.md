@@ -74,3 +74,16 @@
 
 این فایل باید همراه با هر تغییر بزرگ در سیستم احراز هویت/دسترسی یا اضافه‌شدن مسیر عمومی جدید به‌روزرسانی شود.
 
+## Orders and Reports Role Policy
+
+- Order listing, exports, warranty cards, order lookups, and the live feed are
+  available to `manager`, `seller`, and `accountant` roles.
+- Creating and editing orders are limited to `manager` and `seller`.
+- Deleting orders and changing order stages are limited to `manager`.
+- Reports, report APIs, detail views, and exports are limited to `manager` and
+  `accountant`.
+- The public QR image and public order-summary routes remain unauthenticated by
+  design. Keep the public summary limited to information intended for customers.
+- Authenticated users without an allowed role receive HTTP 403. Anonymous users
+  are redirected to the login page for protected pages.
+

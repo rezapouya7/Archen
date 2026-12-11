@@ -27,3 +27,17 @@ node_modules/
 # Local env files
 .env
 .env.local
+*.dump
+*.pem
+*.key
+wp-config.php
+
+# cPanel account data, logs, and SSL material are not application source
+/access-logs/
+/etc/
+/logs/
+/mail/
+/public_html/
+/ssl/
+/www/
+/passenger.log

@@ -36,12 +36,12 @@ if not SECRET_KEY:
         raise ImproperlyConfigured('SECRET_KEY must be configured when DEBUG is disabled.')
 
 _env_allowed = os.environ.get('ALLOWED_HOSTS', '')
-ALLOWED_HOSTS: list[str] = [host.strip() for host in _env_allowed.split() if host.strip()]
-if not ALLOWED_HOSTS:
-    if DEBUG:
-        ALLOWED_HOSTS = ['localhost', '127.0.0.1', '[::1]']
-    else:
-        raise ImproperlyConfigured('ALLOWED_HOSTS must be configured when DEBUG is disabled.')
+if _env_allowed.strip():
+    ALLOWED_HOSTS: list[str] = [host.strip() for host in _env_allowed.split() if host.strip()]
+elif DEBUG:
+    ALLOWED_HOSTS = ['localhost', '127.0.0.1', '[::1]']
+else:
+    ALLOWED_HOSTS = ['archenmobl.com', 'www.archenmobl.com']
 # Trust HTTPS scheme from reverse proxies like Cloudflare Tunnel
 # This ensures Django sees requests as secure when X-Forwarded-Proto: https
 SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
@@ -69,11 +69,6 @@ if not DEBUG:
             "environment variable (or .env entry) in production."
         )
 
-    # English: Lock hosts to the known domains unless explicitly provided
-    # via the ALLOWED_HOSTS environment variable.
-    if not _env_allowed:
-        ALLOWED_HOSTS = ['archenmobl.com', 'www.archenmobl.com']
-
     # English: Force HTTPS in production. The site sits behind a proxy that
     # sends X-Forwarded-Proto (see SECURE_PROXY_SSL_HEADER above). If your
     # proxy does NOT send that header, set SECURE_SSL_REDIRECT=0 to avoid a
@@ -85,12 +80,12 @@ if not DEBUG:
     SECURE_HSTS_SECONDS = int(os.environ.get('SECURE_HSTS_SECONDS', '86400'))
     SECURE_HSTS_INCLUDE_SUBDOMAINS = True
     SECURE_HSTS_PRELOAD = False
-    # English: Secure cookies (env override exists only for local plain-HTTP tests).
-    SESSION_COOKIE_SECURE = str(os.environ.get('SESSION_COOKIE_SECURE', '1')).lower() in {'1', 'true', 'yes'}
+    # Keep authentication cookies HTTPS-only in production.
+    SESSION_COOKIE_SECURE = True
     SESSION_COOKIE_HTTPONLY = True
-    CSRF_COOKIE_SECURE = str(os.environ.get('CSRF_COOKIE_SECURE', '1')).lower() in {'1', 'true', 'yes'}
+    CSRF_COOKIE_SECURE = True
     SECURE_CONTENT_TYPE_NOSNIFF = True
-    SECURE_REFERRER_POLICY = 'same-origin'
+    SECURE_REFERRER_POLICY = 'strict-origin-when-cross-origin'
     X_FRAME_OPTIONS = 'DENY'
 
 INSTALLED_APPS = [
@@ -283,13 +278,6 @@ else:
 # --- Static files: enable WhiteNoise in production for robust static serving ---
 # We add the middleware dynamically in production to keep dev friction low.
 if not DEBUG:
-    SECURE_SSL_REDIRECT = str(os.environ.get('SECURE_SSL_REDIRECT', '1')).lower() in {'1', 'true', 'yes'}
-    SESSION_COOKIE_SECURE = True
-    CSRF_COOKIE_SECURE = True
-    SECURE_HSTS_SECONDS = int(os.environ.get('SECURE_HSTS_SECONDS', '31536000'))
-    SECURE_HSTS_INCLUDE_SUBDOMAINS = True
-    SECURE_HSTS_PRELOAD = True
-    SECURE_REFERRER_POLICY = 'strict-origin-when-cross-origin'
     # Insert WhiteNoise right after SecurityMiddleware
     try:
         idx = MIDDLEWARE.index('django.middleware.security.SecurityMiddleware')

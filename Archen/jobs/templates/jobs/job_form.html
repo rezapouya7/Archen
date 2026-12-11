@@ -266,13 +266,17 @@
 })();
 </script>
 
+{% if is_editing and job %}
+{{ job.allowed_sections|json_script:"saved-allowed-sections" }}
+{% endif %}
 <script>
 // Ensure saved allowed_sections are shown when editing, regardless of label
 (function() {
   try {
     const isEditing = {{ is_editing|yesno:"true,false" }};
     if (!isEditing) return;
-    const saved = {% if is_editing and job %}{{ job.allowed_sections|safe }}{% else %}[] {% endif %};
+    const savedElement = document.getElementById('saved-allowed-sections');
+    const saved = savedElement ? JSON.parse(savedElement.textContent) : [];
     if (!Array.isArray(saved)) return;
     const cbs = document.querySelectorAll('input[name="allowed_sections"]');
     const savedSet = new Set(saved.map(String));

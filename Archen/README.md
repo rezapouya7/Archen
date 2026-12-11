@@ -121,6 +121,58 @@ Additional production-hardening switches (all applied only when `DEBUG=0`):
 | `SESSION_COOKIE_SECURE` | `1` | Secure-only session cookie |
 | `CSRF_COOKIE_SECURE` | `1` | Secure-only CSRF cookie |
 
+### cPanel / Passenger (Python App)
+
+cPanel creates a server-side virtual environment for the Python application. Use
+that environment rather than uploading or reusing the local `.venv`; activate
+the path shown by **Setup Python App** in cPanel and install dependencies there.
+The host Python version should match the application's configured version.
+
+Set these variables in the cPanel Python application's environment before
+restarting it:
+
+```text
+DEBUG=0
+SECRET_KEY=<fresh strong Django secret>
+ALLOWED_HOSTS=archenmobl.com www.archenmobl.com
+CSRF_TRUSTED_ORIGINS=https://archenmobl.com https://www.archenmobl.com
+DB_ENGINE=django.db.backends.postgresql
+DB_NAME=<production database name>
+DB_USER=<production database user>
+DB_PASSWORD=<production database password>
+DB_HOST=<database host>
+DB_PORT=5432
+SECURE_SSL_REDIRECT=0
+SECURE_HSTS_SECONDS=86400
+SESSION_COOKIE_SECURE=1
+CSRF_COOKIE_SECURE=1
+```
+
+Use the actual database values from the host, not local `.env.local` values.
+Back up the production database before applying migrations. From the
+application root in cPanel Terminal, activate the virtual environment path
+shown by cPanel, then run:
+
+```bash
+python -m pip install -r requirements.txt
+python manage.py check --deploy
+python manage.py migrate --noinput
+python manage.py collectstatic --noinput
+mkdir -p tmp && touch tmp/restart.txt
+```
+
+With TLS terminated by a hosting proxy, `check --deploy` may report W008 while
+`SECURE_SSL_REDIRECT=0`; confirm the proxy itself enforces HTTPS. HSTS preload is
+intentionally disabled until the domain and all subdomains are verified.
+
+Verify the environment variables point to the existing production database
+before running `migrate`; do not run production migrations against the local
+SQLite file. In `public_html/.htaccess`, remove any stale
+`PassengerAppEnv development` and `PassengerFriendlyErrorPages on` directives.
+Finally, restart the application from cPanel and verify login, static assets,
+and database-backed pages. These are deployment steps, not proof that the
+current cPanel configuration is already correct.
+
 ### Tests
 
 ```bash

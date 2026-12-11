@@ -13,8 +13,8 @@ from django.shortcuts import redirect, render, get_object_or_404
 from django.contrib import messages
 from django.db import IntegrityError, transaction
 from django.db.models import F
-from django.contrib.auth.decorators import login_required
 from django.contrib.auth.mixins import LoginRequiredMixin
+from django.utils.html import escape
 
 from .models import Order, OrderItem
 from .forms import OrderForm, _extract_product_ids
@@ -28,10 +28,14 @@ from django.db import models  # for Q in job selection logic
 from jobs.models import ProductionJob
 from jobs.views import _build_progress_state
 from .status_utils import effective_status, sync_orders_status
+from utils.permissions import RoleRequiredMixin, roles_required
 
 
 # Maximum rows to show on the orders list when no filters/search are active.
 MAX_ORDERS_LIST = 200
+ORDER_READ_ROLES = frozenset({'manager', 'seller', 'accountant'})
+ORDER_WRITE_ROLES = frozenset({'manager', 'seller'})
+ORDER_ADMIN_ROLES = frozenset({'manager'})
 
 
 def _generate_unique_qr_code(*, exclude_pk=None, max_attempts=6):
@@ -61,8 +65,9 @@ def _ensure_unique_qr_code(preferred=None, *, exclude_pk=None):
             return candidate
     return _generate_unique_qr_code(exclude_pk=exclude_pk)
 
-class OrderListView(LoginRequiredMixin, ListView):
+class OrderListView(LoginRequiredMixin, RoleRequiredMixin, ListView):
     login_url = "/users/login/"
+    allowed_roles = ORDER_READ_ROLES
     model = Order
     template_name = 'orders/orders_list.html'
     context_object_name = 'orders'
@@ -285,7 +290,7 @@ class OrderListView(LoginRequiredMixin, ListView):
         return super().render_to_response(context, **response_kwargs)
 
 
-@login_required(login_url="/users/login/")
+@roles_required(*ORDER_READ_ROLES)
 def orders_list_export_xlsx(request):
     """
     Export filtered orders to XLSX. The export mirrors the list filters and
@@ -428,7 +433,7 @@ def orders_list_export_xlsx(request):
     )
 
 
-@login_required(login_url="/users/login/")
+@roles_required(*ORDER_READ_ROLES)
 def warranty_card(request):
     """Render the print-ready warranty card template.
 
@@ -540,7 +545,7 @@ def warranty_card(request):
     return render(request, 'orders/warranty.html', ctx)
 
 
-@login_required(login_url="/users/login/")
+@roles_required(*ORDER_READ_ROLES)
 def warranty_card_serial(request, serial: str):
     """Render warranty card using a short serial in the path.
 
@@ -640,7 +645,7 @@ def warranty_card_serial(request, serial: str):
     return render(request, 'orders/warranty.html', ctx)
 
 
-@login_required(login_url="/users/login/")
+@roles_required(*ORDER_READ_ROLES)
 def order_label(request, pk: int):
     """Render the print-ready label page for a single order.
 
@@ -763,7 +768,7 @@ def qr_image_svg(request, code: str):
 <svg xmlns="http://www.w3.org/2000/svg" width="280" height="280" viewBox="0 0 280 280">
   <rect x="0" y="0" width="280" height="280" fill="#fff" stroke="#000"/>
   <rect x="10" y="10" width="260" height="260" fill="#fff" stroke="#000" stroke-width="2"/>
-  <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" font-family="monospace" font-size="12">{code}</text>
+  <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" font-family="monospace" font-size="12">{escape(code)}</text>
   <text x="50%" y="88%" dominant-baseline="middle" text-anchor="middle" font-family="sans-serif" font-size="10">QR placeholder</text>
 </svg>'''
         return HttpResponse(svg, content_type='image/svg+xml; charset=utf-8')
@@ -1039,8 +1044,9 @@ class _ItemsSaverMixin:
             apply_delta(+1)
 
 
-class OrderCreateView(LoginRequiredMixin, _ItemsSaverMixin, CreateView):
+class OrderCreateView(LoginRequiredMixin, RoleRequiredMixin, _ItemsSaverMixin, CreateView):
     login_url = "/users/login/"
+    allowed_roles = ORDER_WRITE_ROLES
     model = Order
     form_class = OrderForm
     template_name = 'orders/orders_form.html'
@@ -1327,8 +1333,9 @@ class OrderCreateView(LoginRequiredMixin, _ItemsSaverMixin, CreateView):
         messages.success(self.request, "سفارش ثبت شد.")
         return redirect(self.success_url)
 
-class OrderUpdateView(LoginRequiredMixin, _ItemsSaverMixin, UpdateView):
+class OrderUpdateView(LoginRequiredMixin, RoleRequiredMixin, _ItemsSaverMixin, UpdateView):
     login_url = "/users/login/"
+    allowed_roles = ORDER_WRITE_ROLES
     model = Order
     form_class = OrderForm
     template_name = 'orders/orders_form.html'
@@ -1636,8 +1643,9 @@ class OrderUpdateView(LoginRequiredMixin, _ItemsSaverMixin, UpdateView):
         messages.success(self.request, "سفارش به‌روزرسانی شد.")
         return redirect(self.success_url)
 
-class OrderBulkDeleteView(LoginRequiredMixin, View):
+class OrderBulkDeleteView(LoginRequiredMixin, RoleRequiredMixin, View):
     login_url = "/users/login/"
+    allowed_roles = ORDER_ADMIN_ROLES
     def post(self, request, *args, **kwargs):
         ids = request.POST.getlist('selected_orders')
         if ids:
@@ -1653,8 +1661,9 @@ class OrderBulkDeleteView(LoginRequiredMixin, View):
             messages.warning(request, "هیچ سفارشی انتخاب نشده است.")
         return redirect('orders:list')
 
-class ProductsByModelsView(LoginRequiredMixin, View):
+class ProductsByModelsView(LoginRequiredMixin, RoleRequiredMixin, View):
     login_url = "/users/login/"
+    allowed_roles = ORDER_READ_ROLES
     """
     Return products filtered by one or more product model names.
 
@@ -1682,8 +1691,9 @@ class ProductsByModelsView(LoginRequiredMixin, View):
         return JsonResponse({'products': data})
 
 
-class JobsBySelectionView(LoginRequiredMixin, View):
+class JobsBySelectionView(LoginRequiredMixin, RoleRequiredMixin, View):
     login_url = "/users/login/"
+    allowed_roles = ORDER_READ_ROLES
     """
     Return available production jobs filtered by selected models and products.
 
@@ -1804,8 +1814,9 @@ class JobsBySelectionView(LoginRequiredMixin, View):
         return JsonResponse({"jobs": jobs_data})
 
 
-class OrderStageUpdateView(LoginRequiredMixin, View):
+class OrderStageUpdateView(LoginRequiredMixin, RoleRequiredMixin, View):
     login_url = "/users/login/"
+    allowed_roles = ORDER_ADMIN_ROLES
     """Allow inline toggling of the production stage from the list view."""
 
     def post(self, request, pk, *args, **kwargs):
@@ -1825,8 +1836,9 @@ class OrderStageUpdateView(LoginRequiredMixin, View):
         return JsonResponse({'success': True, 'stage': stage_value})
 
 
-class LiveOrdersFeedView(LoginRequiredMixin, View):
+class LiveOrdersFeedView(LoginRequiredMixin, RoleRequiredMixin, View):
     login_url = "/users/login/"
+    allowed_roles = ORDER_READ_ROLES
     """Return a lightweight JSON feed of the latest orders for dashboard sync."""
 
     def get(self, request, *args, **kwargs):

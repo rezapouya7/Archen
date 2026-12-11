@@ -6,7 +6,24 @@ from typing import List, Tuple
 
 from django.db import transaction
 
+from .models import ProductionJob
 from production_line.models import ProductionLog
+
+
+def next_available_job_number() -> str:
+    """Return the lowest positive integer not already used as a job number."""
+    used_numbers: set[int] = set()
+    for value in ProductionJob.objects.values_list('job_number', flat=True).iterator():
+        number_text = str(value or '').strip()
+        if number_text.isdecimal():
+            number = int(number_text)
+            if number > 0:
+                used_numbers.add(number)
+
+    candidate = 1
+    while candidate in used_numbers:
+        candidate += 1
+    return str(candidate)
 
 
 def _collect_log_history(job) -> List[Tuple[ProductionLog, str | None]]:

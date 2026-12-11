@@ -270,6 +270,13 @@
 {{ job.allowed_sections|json_script:"saved-allowed-sections" }}
 {% endif %}
 <script>
+const jobNumberInput = document.getElementById('create_job_number');
+if (jobNumberInput) {
+  jobNumberInput.addEventListener('click', function() {
+    this.select();
+  });
+}
+
 // Ensure saved allowed_sections are shown when editing, regardless of label
 (function() {
   try {

@@ -11,7 +11,7 @@ routes in the jobs app.
 from __future__ import annotations
 
 from django.contrib.auth.decorators import login_required, user_passes_test
-from django.db import transaction
+from django.db import IntegrityError, transaction
 from django.db.models import Q
 from django.http import HttpResponseForbidden, Http404, JsonResponse
 from django.shortcuts import render, redirect
@@ -26,7 +26,7 @@ import jdatetime
 from production_line.views import is_manager_or_accountant
 from .models import ProductionJob
 from jobs.forms import CreateJobForm
-from jobs.services import delete_job_completely, rewind_job_progress
+from jobs.services import delete_job_completely, next_available_job_number, rewind_job_progress
 from production_line.models import SectionChoices, get_components_for_product, get_materials_for_product
 from production_line.utils import product_contains_mdf_page
 from inventory.models import Product, Part, Material
@@ -586,8 +586,6 @@ def job_add_view(request):
             # Persist allowed sections on the job (do not clear if user chose explicitly)
             if hasattr(job_obj, 'allowed_sections'):
                 job_obj.allowed_sections = allowed_sections_slugs
-            # Ensure only one job is flagged as default at a time, then mark this one
-            ProductionJob.objects.filter(is_default=True).exclude(job_number=job_number_val).update(is_default=False)
             if hasattr(job_obj, 'is_default'):
                 job_obj.is_default = True
             # If created as scrapped/completed, set finished_at immediately
@@ -595,13 +593,36 @@ def job_add_view(request):
                 job_obj.finished_at = timezone.now()
             if job_obj.status == 'completed' and not job_obj.finished_at:
                 job_obj.finished_at = timezone.now()
-            # Save once (insert)
-            job_obj.save()
+            # Keep the default-job update and insert atomic. The unique database
+            # constraint is the final guard against concurrent duplicate numbers.
+            try:
+                with transaction.atomic():
+                    ProductionJob.objects.filter(is_default=True).exclude(
+                        job_number=job_number_val
+                    ).update(is_default=False)
+                    job_obj.save()
+            except IntegrityError:
+                if not ProductionJob.objects.filter(job_number=job_number_val).exists():
+                    raise
+                form.add_error(
+                    'job_number',
+                    "این شماره کار قبلاً ثبت شده است و تا زمان حذف، امکان ثبت مجدد ندارد.",
+                )
+                progress_payload = _build_progress_state(None, form['allowed_sections'].value())
+                return render(request, 'jobs/job_form.html', {
+                    'form': form,
+                    'is_editing': False,
+                    'section_progress_items': progress_payload['items'],
+                    'section_progress_cursor': progress_payload['cursor'],
+                    'section_progress_length': progress_payload['flow_length'],
+                    'section_progress_highlight': progress_payload['highlight_slug'],
+                    'inventory_shortages': inventory_shortages,
+                })
             messages.success(request, "کار جدید با موفقیت ایجاد شد.")
             return redirect('jobs:job_list')
     else:
         # Provide intelligent defaults when product is preselected via querystring
-        initial = {}
+        initial = {'job_number': next_available_job_number()}
         prod_id = request.GET.get('product')
         if prod_id:
             try:

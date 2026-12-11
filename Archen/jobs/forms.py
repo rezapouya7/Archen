@@ -148,8 +148,13 @@ class WorkEntryForm(forms.ModelForm):
 
 class CreateJobForm(forms.Form):
     job_number = forms.CharField(
+        max_length=50,
         label=_("شماره کار"),
-        widget=forms.TextInput(attrs={"class": INPUT_CLS, "id": "create_job_number"}),
+        widget=forms.TextInput(attrs={
+            "class": INPUT_CLS,
+            "id": "create_job_number",
+            "autocomplete": "off",
+        }),
     )
     model = forms.ChoiceField(
         choices=[('', 'انتخاب مدل')], label=_("مدل"),

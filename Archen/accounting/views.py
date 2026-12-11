@@ -7,6 +7,10 @@ from django.utils import timezone
 from django.views.decorators.http import require_POST
 from datetime import date, timedelta
 import jdatetime
+import logging
+
+
+logger = logging.getLogger(__name__)
 
 # Import the FinanceRecordForm from the local forms module rather than
 # from production_line.  The form was moved into the accounting app as
@@ -326,8 +330,9 @@ def update_finance_record(request):
     target.description = description
     try:
         target.save(update_fields=['entity_name', 'amount', 'record_type', 'description', 'updated_at'])
-    except Exception as exc:
-        return JsonResponse({'ok': False, 'error': f'خطا در ذخیره: {exc}'}, status=500)
+    except Exception:
+        logger.exception('Failed to update finance record %s', record_id)
+        return JsonResponse({'ok': False, 'error': 'خطا در ذخیره اطلاعات.'}, status=500)
 
     records = list(FinanceRecord.objects.all().order_by('-created_at'))
 

@@ -1,0 +1,25 @@
+@font-face{font-family:"Vazirmatn";src:url("fonts/Vazirmatn-FD-Light.woff2") format("woff2");font-weight:300;font-display:swap}
+@font-face{font-family:"Vazirmatn";src:url("fonts/Vazirmatn-FD-Regular.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Vazirmatn";src:url("fonts/Vazirmatn-FD-Medium.woff2") format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Vazirmatn";src:url("fonts/Vazirmatn-FD-Bold.woff2") format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Vazirmatn";src:url("fonts/Vazirmatn-FD-ExtraBold.woff2") format("woff2");font-weight:800;font-display:swap}
+/* Brand tokens (mirror Elementor Global Colors) */
+:root{--ar-bg:#ffffff;--ar-soft:#f3faf7;--ar-sun-soft:#fff7e0;--ar-ink:#0f1c2e;--ar-muted:#5b6778;--ar-line:#e5ebf0;
+--ar-em:#00a67e;--ar-em-d:#008566;--ar-em-soft:#e3f6ef;--ar-sun:#ffb400;--ar-coral:#ff6b4a;--ar-sky:#3d8bfd;
+--ar-font:"Vazirmatn",Tahoma,"Segoe UI",sans-serif}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ar-bg);color:var(--ar-ink);font-family:var(--ar-font);line-height:1.9;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;height:auto}
+a{color:inherit}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--ar-sun);outline-offset:3px}
+.screen-reader-text{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(1px,1px,1px,1px)}
+.archen-fallback{max-width:1240px;margin:0 auto;padding:40px max(20px,env(safe-area-inset-left,0px))}
+/* Scroll-reveal helper classes (Advanced → CSS Classes in Elementor) */
+.rv{transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.ar-js .rv:not(.on){opacity:0;transform:translateY(34px)}
+.ar-js .rv.l:not(.on){transform:translateX(-40px)}
+.ar-js .rv.r:not(.on){transform:translateX(40px)}
+.ar-js .rv.z:not(.on){transform:scale(.94)}
+.elementor-editor-active .rv{opacity:1!important;transform:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.ar-js .rv:not(.on){opacity:1;transform:none}html{scroll-behavior:auto}}

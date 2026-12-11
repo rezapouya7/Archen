@@ -70,6 +70,17 @@ def get_user_role(user) -> Optional[str]:
     return None
 
 
+def is_daily_work_administrator(user) -> bool:
+    """Identify the dedicated Administrator account for delegated work entry."""
+    return bool(
+        getattr(user, 'is_authenticated', False)
+        and getattr(user, 'is_active', False)
+        and getattr(user, 'is_superuser', False)
+        and str(getattr(user, 'username', '')).casefold() == 'administrator'
+        and str(getattr(user, 'role', '')).strip().casefold() in {'admin', 'ادمین'}
+    )
+
+
 def role_to_section(role: Optional[str]):
     """Map canonical role to SectionChoices (None for manager/invalid)."""
     if role == "manager":

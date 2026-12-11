@@ -1,0 +1,2555 @@
+# Webalizer V2.23-08 Incremental Data - 12/10/2026 15:41:52
+2026 12 10 15 41 52
+8659 6204 31 1116 29 20 173076894 921 47 0
+6 125 1524 1 10
+18 12 35284 6 7 4
+2589 1531 49692392 8 233 7
+3369 2717 80705073 6 503 8
+9 5 0 4 3 3
+1182 977 18233682 3 61 3
+10 6 0 4 3 3
+10 5 0 3 4 3
+10 6 744 5 5 5
+1332 823 20439714 5 93 6
+130 122 3970005 6 9 5
+0 0 0 0 0 0
+0 0 0 0 0 0
+0 0 0 0 0 0
+0 0 0 0 0 0
+0 0 0 0 0 0
+0 0 0 0 0 0
+0 0 0 0 0 0
+0 0 0 0 0 0
+0 0 0 0 0 0
+0 0 0 0 0 0
+0 0 0 0 0 0
+0 0 0 0 0 0
+0 0 0 0 0 0
+0 0 0 0 0 0
+0 0 0 0 0 0
+0 0 0 0 0 0
+0 0 0 0 0 0
+0 0 0 0 0 0
+0 0 0 0 0 0
+0 0 0 0 0 0
+0 0 0 0 0 0
+2 2 0 1
+0 0 0 0
+0 0 0 0
+6 4 0 2
+4 2 248 3
+43 25 117015 11
+8 5 0 3
+2 0 496 2
+0 0 0 0
+3 2 248 2
+4 4 0 2
+2 2 0 1
+556 399 9100479 41
+174 159 4726226 11
+728 436 10554889 56
+434 374 8043605 13
+298 191 2861576 17
+2546 1864 70025652 202
+2255 1240 38395114 489
+1463 1402 28958429 60
+128 92 292917 5
+3 1 0 0
+0 0 0 0
+0 0 0 0
+334
+0
+0
+6204
+7
+0
+0
+19
+0
+4
+0
+10
+50
+0
+1999
+0
+0
+10
+0
+0
+1
+6
+0
+0
+0
+13
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+2
+0
+0
+# -urls- 
+/wp-content/plugins/woocommerce/assets/client/blocks/wc-settings.js
+0 5 3329057536568459264 2633 0 0
+/wp-content/uploads/2026/11/archen-5-1024x683.jpg
+0 1 0 95910 0 0
+/wp-content/plugins/elementor-pro/assets/css/widget-animated-headline-rtl.min.css
+0 1 0 1720 0 0
+/wp-content/plugins/elementor-pro/assets/css/modules/notes.min.css
+0 20 0 11362 0 0
+/wp-content/uploads/2026/11/archen-25-straight-200x300.jpg
+0 2 0 17728 0 0
+/wp-content/plugins/elementor/assets/js/packages/frontend-handlers/frontend-handlers.min.js
+0 4 0 1884 0 0
+/wp-content/plugins/elementor/assets/css/widget-contact-buttons-var-6-rtl.min.css
+0 4 0 509 0 0
+/choose-sofa-fabric/
+0 1 0 22533 0 0
+/wp-content/uploads/2026/12/classic-wood-mask3.png
+0 2 94387042316624 85238 0 0
+/wp-content/plugins/woocommerce/assets/client/admin/components/style-rtl.css
+0 3 0 0 0 0
+/wp-content/uploads/2026/12/iran2-wood-mask.png
+0 2 0 225110 0 0
+/wp-content/uploads/2026/10/dining.jpg
+0 2 0 105082 0 0
+/wp-content/plugins/woocommerce/assets/client/admin/sanitize/
+0 3 0 0 0 0
+/wp-content/uploads/2026/11/archen-7-300x200.jpg
+0 2 0 21744 0 0
+/wp-content/uploads/2026/11/archen-33-300x200.jpg
+0 2 0 22600 0 0
+/wp-content/uploads/2026/12/archen-logo-white.png
+0 33 0 410640 0 0
+/wp-content/uploads/2026/11/archen-sw-lina-14-150x150.webp
+0 7 0 58188 0 0
+/wp-content/plugins/elementor-pro/assets/css/widget-search-form-rtl.min.css
+0 1 0 1063 0 0
+/wp-json/wp/v2/pages
+0 2 0 44 0 0
+/wp-content/plugins/elementor/assets/lib/animations/styles/rotateInDownLeft.min.css
+0 4 0 213 0 0
+/wp-json/wp/v2/users/me
+0 58 94387042330752 81246 4 4
+/wp-includes/js/dist/vendor/wp-polyfill.min.js
+0 1 0 10771 0 0
+/wp-content/uploads/2026/11/archen-40-300x300.jpg
+0 3 0 55950 0 0
+/wp-content/uploads/2026/11/archen-108-straight.jpg
+0 2 0 294824 0 0
+/wp-json/wp/v2/
+0 4 0 132296 1 0
+/wp-content/uploads/2026/11/archen-21-300x200.jpg
+0 2 0 30298 0 0
+/wp-content/themes/archen/assets/fonts/Vazirmatn-FD-Regular.woff2
+0 21 0 980880 0 0
+/wp-content/uploads/2026/11/rojan-wood-mask.png
+0 2 0 134794 0 0
+/wp-content/plugins/elementor/assets/js/editor-one-sidebar-navigation.min.js
+0 2 0 10807 0 0
+/wp-content/plugins/elementor/assets/lib/animations/styles/shake.min.css
+0 4 0 184 0 0
+/wp-json/wc-admin/onboarding/tasks
+0 21 0 42378 0 0
+/wp-includes/js/tinymce/plugins/wptextpattern/plugin.min.js
+0 4 0 5540 0 0
+/wp-includes/js/dist/style-engine.min.js
+0 1 0 2490 0 0
+/wp-content/uploads/2026/12/archen-classic-main.jpg
+0 11 0 727915 0 0
+/wp-content/uploads/2026/11/archen-78-300x200.jpg
+0 2 0 26690 0 0
+/wp-content/uploads/2026/11/archen-95-300x200.jpg
+0 2 0 26672 0 0
+/wp-content/uploads/2026/11/archen-41-768x512.jpg
+0 2 94387042316336 95300 0 0
+/wp-content/plugins/elementor/assets/css/widget-link-in-bio-base-rtl.min.css
+0 4 0 2142 0 0
+/wp-content/plugins/elementor/assets/js/ai-media-library.min.js
+0 11 0 559920 0 0
+/wp-content/plugins/elementor/assets/css/widget-floating-bars-var-3-rtl.min.css
+0 4 0 882 0 0
+/wp-content/uploads/2026/12/mahtab-base-mask.png
+0 2 0 51080 0 0
+/wp-content/plugins/elementor/assets/lib/animations/styles/bounceInUp.min.css
+0 4 0 197 0 0
+/wp-content/uploads/2026/12/iran-wood-mask6.png
+0 1 0 41082 0 0
+/wp-content/plugins/woocommerce/assets/client/admin/data/
+0 3 0 0 0 0
+/wp-content/plugins/woocommerce/assets/js/frontend/country-select.min.js
+0 1 0 1133 0 0
+/wp-content/uploads/2026/12/dining2-fabric-mask.png
+0 1 0 31434 0 0
+/wp-content/uploads/2026/11/archen-9-300x200.jpg
+0 2 0 26726 0 0
+/wp-content/uploads/2026/11/archen-28-300x200.jpg
+0 2 0 18438 0 0
+/wp-includes/js/wp-tooltip.js
+0 1 0 0 0 0
+/wp-content/plugins/elementor/assets/lib/color-thief/color-thief.min.js
+0 4 0 2726 0 0
+/wp-content/uploads/2026/12/iran5-wood-mask.png
+0 1 0 100802 0 0
+/wp-includes/js/clipboard.min.js
+0 1 0 3148 0 0
+/wp-content/uploads/2026/11/archen-1-150x150.jpg
+0 3 0 16920 0 0
+/wp-includes/js/dist/date.min.js
+0 1 0 25318 0 0
+/wp-content/plugins/elementor-pro/assets/css/widget-table-of-contents-rtl.min.css
+0 1 0 932 0 0
+/wp-admin/js/dashboard.min.js
+0 4 0 12292 0 0
+/wp-content/plugins/woocommerce/assets/css/photoswipe/photoswipe.min.css
+0 19 0 14820 0 0
+/wp-content/uploads/2026/11/لوکانو.png
+0 2 0 3128306 0 0
+/wp-content/plugins/elementor/assets/js/packages/twing/twing.min.js
+0 4 0 298519 0 0
+/wp-content/uploads/2026/11/archen-59-300x200.jpg
+0 2 0 21542 0 0
+/wp-content/plugins/elementor/assets/js/editor-loader.min.js
+0 4 0 250 0 0
+/wp-json/wc/v3/products/543
+0 1 94387042316064 2835 0 0
+/wp-content/plugins/elementor-pro/assets/css/widget-woocommerce-categories-rtl.min.css
+0 1 0 84 0 0
+/wp-admin/js/widgets/media-gallery-widget.min.js
+0 1 0 1229 0 0
+/wp-admin/js/common.min.js
+0 3 0 8547 0 0
+/wp-content/plugins/woocommerce/assets/js/frontend/address-i18n.min.js
+0 1 0 993 0 0
+/wp-content/uploads/2026/12/luma-fabric-mask.png
+0 2 0 77040 0 0
+/wp-content/uploads/2026/11/eae027e3-44ce-4ebf-a56c-3b3f48dc1e06.png
+0 2 0 3282638 0 0
+/wp-admin/js/editor-expand.min.js
+0 4 0 18152 0 0
+/wp-admin/update-core.php
+0 4 0 381129 0 0
+/wp-content/uploads/2026/11/archen-91-300x200.jpg
+0 2 0 24198 0 0
+/wp-content/plugins/elementor/assets/lib/flatpickr/flatpickr.min.css
+0 4 0 3016 0 0
+/wp-content/uploads/2026/11/archen-73-150x150.jpg
+0 3 7005640 21558 0 0
+/wp-content/plugins/elementor/assets/js/packages/menus/menus.min.js
+0 4 7892270 1335 0 0
+/blog/
+0 6 8429050976336424500 169933 0 0
+/wp-content/plugins/elementor/assets/lib/font-awesome/css/fontawesome.min.css
+0 4 7881631611624977525 12645 0 0
+/wp-content/uploads/2026/12/dining4-wood-mask.png
+0 2 3329067420180754734 220852 0 0
+/wp-content/uploads/2026/11/archen-23-300x200.jpg
+0 2 3543829571708533038 23216 0 0
+/wp-includes/js/tinymce/plugins/paste/plugin.min.js
+0 4 0 45600 0 0
+/wp-content/uploads/2026/11/archen-25-300x200.jpg
+0 2 85623566928851246 18008 0 0
+/wp-content/uploads/2026/11/archen-78-1024x683.jpg
+0 4 0 420116 0 0
+/wp-content/themes/archen/assets/base.css
+0 20 0 17670 0 0
+/wp-content/uploads/2026/12/dining3-wood-mask.png
+0 3 0 224782 0 0
+/wp-content/plugins/elementor/assets/js/packages/session/session.min.js
+0 4 0 1114 0 0
+/wp-content/plugins/woocommerce/assets/js/jquery-serializejson/jquery.serializejson.min.js
+0 4 0 6570 0 0
+/wp-content/plugins/woocommerce/assets/css/variation-gallery-admin.css
+0 4 0 7548 0 0
+/wp-content/plugins/woocommerce/assets/css/select2.css
+0 1 0 1966 0 0
+/wp-content/plugins/elementor/assets/js/packages/elementor-v3-mcp/elementor-v3-mcp.min.js
+0 4 0 140136 0 0
+/wp-includes/js/tinymce/skins/lightgray/fonts/tinymce.woff
+0 4 0 75296 0 0
+/wp-content/plugins/elementor/assets/css/widget-counter-rtl.min.css
+0 4 0 276 0 0
+/wp-content/plugins/elementor/assets/lib/animations/styles/headShake.min.css
+0 4 0 171 0 0
+/wp-admin/upload.php
+0 2 0 217616 0 0
+/wp-content/plugins/elementor/assets/css/widget-contact-buttons-var-10-rtl.min.css
+0 4 0 1038 0 0
+/wp-content/uploads/2026/11/archen-69-straight.jpg
+0 2 0 570300 0 0
+/wp-content/plugins/elementor-pro/assets/css/widget-form-rtl.min.css
+0 1 0 1588 0 0
+/wp-json/elementor/v1/user-data/current-user
+0 12 0 8196 0 0
+/wp-json/elementor-pro/v1/license/tier-features
+0 10 0 2830 0 0
+/wp-includes/js/tinymce/plugins/directionality/plugin.min.js
+0 4 0 1816 0 0
+/wp-content/uploads/2026/11/archen-96-768x512.jpg
+0 11 0 525349 0 0
+/wp-content/plugins/elementor/assets/css/widget-contact-buttons-base-rtl.min.css
+0 4 0 2845 0 0
+/wp-content/plugins/elementor/assets/lib/font-awesome/css/solid.min.css
+0 4 0 309 0 0
+/wp-content/uploads/2026/11/archen-84-300x300.jpg
+0 2 0 24714 0 0
+/wp-content/plugins/elementor/assets/js/nested-elements.min.js
+0 4 0 10458 0 0
+/wp-content/uploads/2026/11/archen-71-150x150.jpg
+0 2 0 11864 0 0
+/wp-content/uploads/2026/11/archen-68-300x200.jpg
+0 2 0 27846 0 0
+/wp-content/plugins/elementor-pro/assets/css/widget-loop-filter-rtl.min.css
+0 1 0 833 0 0
+/wp-content/uploads/2026/11/archen-sw-wood-2011-150x150.webp
+0 22 0 39140 0 0
+/wp-content/plugins/elementor/assets/js/packages/editor-canvas/editor-canvas.min.js
+0 4 0 80915 0 0
+/wp-content/plugins/elementor-pro/assets/js/packages/editor-site-navigation-extended/editor-site-navigation-extended.min.js
+0 1 0 395 0 0
+/wp-content/plugins/elementor/assets/lib/animations/styles/e-animation-pulse-shrink.min.css
+0 4 0 169 0 0
+/wp-content/plugins/elementor-pro/assets/css/widget-woocommerce-products-rtl.min.css
+0 1 0 573 0 0
+/wp-json/wc-admin/options
+0 42 0 3339 0 0
+/wp-content/uploads/2026/11/archen-47-768x512.jpg
+0 8 0 419692 0 0
+/wp-content/uploads/2026/11/archen-92-300x300.jpg
+0 1 0 13268 0 0
+/wp-content/plugins/woocommerce/assets/js/admin/meta-boxes-product.min.js
+0 4 0 18345 0 0
+/wp-content/plugins/elementor/assets/js/packages/editor-mcp/editor-mcp.min.js
+0 20 0 913205 0 0
+/wp-content/plugins/elementor/assets/lib/inline-editor/js/inline-editor.min.js
+0 4 0 6252 0 0
+/wp-content/uploads/2026/10/sofa-l.jpg
+0 1 0 89914 0 0
+/wp-content/uploads/2026/11/archen-57-300x200.jpg
+0 2 0 22048 0 0
+/wp-content/uploads/2026/11/archen-86-300x200.jpg
+0 2 0 21876 0 0
+/wp-content/uploads/2026/11/archen-44-1024x683.jpg
+0 5 0 491105 0 0
+/wp-includes/js/thickbox/thickbox.js
+0 1 0 4048 0 0
+/wp-content/uploads/2026/11/archen-11-150x150.jpg
+0 3 0 15024 0 0
+/wp-includes/js/dist/private-apis.min.js
+0 1 0 1171 0 0
+/wp-content/plugins/woocommerce/assets/js/zoom/jquery.zoom.min.js
+0 19 0 19088 0 0
+/wp-content/uploads/2026/11/archen-2-1024x683.jpg
+0 1 0 97133 0 0
+/wp-content/plugins/elementor-pro/assets/css/widget-woocommerce-product-images-rtl.min.css
+0 1 0 245 0 0
+/wp-content/uploads/2026/12/iran-fabric-mask3.png
+0 5 0 130254 0 0
+/wp-content/uploads/2026/11/archen-44-150x150.jpg
+0 1 0 6287 0 0
+/wp-content/plugins/elementor/assets/css/editor-one-tables.min.css
+0 2 0 1522 0 0
+/wp-content/uploads/2026/11/archen-40-scaled.jpg
+0 7 0 2701742 0 0
+/wp-content/uploads/2026/11/archen-4-1024x683.jpg
+0 1 0 94740 0 0
+/wp-content/plugins/elementor/assets/js/locales/elementor-one-assets/en/send-feedback.json
+0 4 0 1288 0 0
+/wp-content/plugins/elementor/assets/lib/e-select2/js/e-select2.full.min.js
+0 4 0 21618 0 0
+/wp-content/plugins/elementor/assets/js/packages/editor-site-settings/editor-site-settings.min.js
+0 4 0 1071 0 0
+/wp-json/wc/v3/products/579/variations
+0 2 0 2156 0 0
+/wp-json/wp/v2/media/643
+0 1 0 124 0 0
+/wp-content/plugins/woocommerce/assets/js/frontend/single-product.min.js
+0 19 0 57555 0 0
+/wp-content/uploads/2026/12/iran-fabric-mask.png
+0 5 0 130576 0 0
+/wp-content/plugins/elementor/assets/lib/nouislider/nouislider.min.js
+0 4 0 8016 0 0
+/wp-content/uploads/2026/11/archen-62-150x150.jpg
+0 1 0 5332 0 0
+/wp-content/uploads/2026/11/archen-55-300x200.jpg
+0 2 0 24510 0 0
+/wp-content/plugins/elementor-pro/assets/lib/lottie/lottie.min.js
+0 1 0 64601 0 0
+/wp-content/plugins/elementor/assets/js/kit-elements-defaults-editor.min.js
+0 4 0 7719 0 0
+/wp-json/wp/v2/settings
+0 1 0 485 0 0
+/wp-content/uploads/2026/12/archen-favicon.png
+0 45 0 1701560 0 0
+/wp-content/uploads/2026/11/archen-110-straight.jpg
+0 5 0 582812 0 0
+/wp-content/plugins/elementor/assets/lib/e-select2/css/e-select2.min.css
+0 4 0 2001 0 0
+/wp-content/plugins/elementor/assets/js/design-system-sync.min.js
+0 4 0 539 0 0
+/wp-content/plugins/woocommerce/assets/js/admin/woocommerce_admin.min.js
+0 5 0 3691 0 0
+/wp-content/plugins/elementor/assets/js/packages/editor-default-styles/editor-default-styles.min.js
+0 4 0 5344 0 0
+/wp-content/uploads/2026/11/archen-17-1024x683.jpg
+0 1 0 97996 0 0
+/wp-content/plugins/elementor/assets/css/admin.min.css
+0 19 0 85668 0 0
+/wp-admin/js/editor.min.js
+0 5 0 23680 0 0
+/wp-includes/js/jquery/ui/slider.min.js
+0 1 0 3163 0 0
+/wp-content/uploads/2026/12/photo_2026-12-02_12-30-24-copy.png
+0 3 0 138948 0 0
+/wp-content/plugins/elementor/assets/css/widget-nested-accordion-rtl.min.css
+0 4 0 809 0 0
+/wp-content/plugins/elementor-pro/assets/css/widget-flip-box-rtl.min.css
+0 1 0 1485 0 0
+/wp-content/uploads/2026/11/archen-91-300x300.jpg
+0 1 0 15662 0 0
+/wp-content/uploads/2026/12/iran3-wood-mask-1.png
+0 2 0 209718 0 0
+/wp-admin/js/tags-box.min.js
+0 4 0 5232 0 0
+/wp-content/uploads/2026/11/archen-42-300x200.jpg
+0 2 0 14458 0 0
+/wp-content/plugins/elementor/assets/css/common-rtl.min.css
+0 46 0 75789 0 0
+/wp-content/uploads/2026/11/archen-19-straight-200x300.jpg
+0 2 0 25450 0 0
+/wp-content/plugins/elementor/assets/lib/eicons/fonts/eicons.woff2
+0 37 0 2071912 0 0
+/wp-content/uploads/2026/11/archen-92-300x200.jpg
+0 2 0 19054 0 0
+/wp-includes/js/dist/media-utils.min.js
+0 1 0 0 0 0
+/wp-content/plugins/archen-widgets/assets/swatches.css
+0 24 0 21852 0 0
+/wp-content/plugins/elementor-pro/assets/css/widget-price-table-rtl.min.css
+0 1 0 774 0 0
+/wp-includes/js/dist/notices.min.js
+0 1 0 1716 0 0
+/wp-content/uploads/2026/11/archen-62-300x200.jpg
+0 2 0 23812 0 0
+/wp-json/wc/v3/products/517
+0 9 0 26500 0 1
+/wp-content/plugins/elementor/assets/css/widget-testimonial-rtl.min.css
+0 4 0 348 0 0
+/wp-includes/js/thickbox/thickbox.css
+0 1 0 943 0 0
+/wp-content/uploads/2026/11/archen-24-300x200.jpg
+0 2 0 16834 0 0
+/wp-content/uploads/2026/11/archen-63-300x200.jpg
+0 2 0 26150 0 0
+/wp-includes/js/shortcode.min.js
+0 1 0 1145 0 0
+/wp-content/uploads/2026/11/archen-1-600x400.jpg
+0 1 94387042317600 38051 0 0
+/wp-includes/js/wp-lists.min.js
+0 3 0 7611 0 0
+/wp-content/uploads/2026/11/archen-111-1-300x200.jpg
+0 2 0 21200 0 0
+/wp-content/uploads/2026/11/archen-30-150x150.jpg
+0 3 0 14571 0 0
+/wp-content/uploads/2026/11/archen-34-straight-200x300.jpg
+0 2 0 18474 0 0
+/wp-includes/css/wp-auth-check-rtl.min.css
+0 1 0 743 0 0
+/wp-content/plugins/archen-widgets/assets/aw-front.js
+0 29 0 104305 0 0
+/wp-content/plugins/elementor-pro/assets/js/frontend.min.js
+0 20 0 471295 0 0
+/wp-json/wp/v2/media/680
+0 1 0 124 0 0
+/wp-content/uploads/2026/11/archen-6-1-300x200.jpg
+0 2 0 17710 0 0
+/wp-includes/js/dist/router.min.js
+0 1 0 5983 0 0
+/wp-content/plugins/elementor-pro/assets/css/widget-login-rtl.min.css
+0 1 0 141 0 0
+/wp-content/plugins/elementor/assets/js/ai-layout.min.js
+0 4 0 52810 0 0
+/wp-includes/js/jquery/jquery.query.js
+0 4 0 6508 0 0
+/wp-content/plugins/woocommerce/assets/css/admin-rtl.css
+0 5 0 42009 0 0
+/wp-includes/js/dist/api-fetch.min.js
+0 1 0 3341 0 0
+/wp-content/plugins/elementor/assets/lib/animations/styles/slideInUp.min.css
+0 4 0 146 0 0
+/wp-content/uploads/2026/11/archen-54-300x200.jpg
+0 2 0 26448 0 0
+/wp-content/plugins/elementor/assets/js/ai-unify-product-images.min.js
+0 8 0 557996 0 0
+/wp-content/plugins/elementor/assets/lib/flatpickr/flatpickr.min.js
+0 4 0 14670 0 0
+/wp-content/plugins/woocommerce/assets/css/menu-rtl.css
+0 5 0 1210 0 0
+/wp-content/uploads/2026/11/archen-7-1024x683.jpg
+0 1 0 94578 0 0
+/wp-admin/load-scripts.php
+0 15 0 447389 0 0
+/wp-admin/plugin-install.php
+0 2 0 172825 0 0
+/wp-content/uploads/2026/11/archen-36-1024x683.jpg
+0 3 0 309420 0 0
+/wp-content/plugins/woocommerce/assets/client/admin/wp-admin-scripts/woo-renew-subscription.js
+0 2 0 978 0 0
+/wp-includes/js/jquery/ui/sortable.min.js
+0 1 0 6616 0 0
+/wp-content/plugins/elementor/assets/js/webpack.runtime.min.js
+0 39 0 2163 0 0
+/wp-content/uploads/2026/11/archen-34-300x200.jpg
+0 2 0 18364 0 0
+/wp-admin/css/colors/modern/colors-rtl.min.css
+0 1 0 3336 0 0
+/wp-content/uploads/2026/11/archen-96-150x150.jpg
+0 3 0 13830 0 0
+/wp-content/plugins/elementor-pro/assets/css/widget-media-carousel-rtl.min.css
+0 1 0 468 0 0
+/wp-content/uploads/2026/12/iran3-fabric-mask.png
+0 2 0 182988 0 0
+/wp-content/uploads/2026/11/archen-1-1024x683.jpg
+0 7 0 676249 0 0
+/wp-content/uploads/2026/11/archen-sw-ronak-8-150x150.webp
+0 9 0 92064 0 0
+/wp-content/plugins/elementor-pro/assets/js/display-conditions.min.js
+0 1 0 16455 0 0
+/wp-content/plugins/elementor/assets/js/packages/icons/icons.min.js
+0 13 0 1106735 0 0
+/wp-content/plugins/elementor/assets/js/packages/editor-props/editor-props.min.js
+0 4 0 15546 0 0
+/wp-content/uploads/2026/11/archen-39-150x150.jpg
+0 1 0 5715 0 0
+/wp-content/uploads/2026/11/archen-50-300x200.jpg
+0 2 0 18572 0 0
+/wp-content/plugins/elementor-pro/assets/js/page-transitions.min.js
+0 1 0 3548 0 0
+/wp-content/uploads/2026/11/archen-sw-lina-09-150x150.webp
+0 7 0 25332 0 0
+/wp-content/uploads/2026/11/archen-38-300x200.jpg
+0 2 0 16160 0 0
+/wp-content/plugins/elementor-pro/assets/css/widget-hotspot-rtl.min.css
+0 1 0 1314 0 0
+/wp-content/uploads/2026/11/archen-4-300x200.jpg
+0 2 0 24774 0 0
+/wp-includes/js/dist/i18n.min.js
+0 18 0 44892 0 0
+/wp-content/uploads/2026/11/archen-80-150x150.jpg
+0 3 0 15390 0 0
+/wp-content/uploads/2026/11/archen-35-straight-200x300.jpg
+0 2 0 18872 0 0
+/wp-content/uploads/2026/11/archen-3-1-300x200.jpg
+0 2 0 18278 0 0
+/wp-content/uploads/2026/11/archen-102-300x200.jpg
+0 2 0 20586 0 0
+/wp-content/plugins/elementor/assets/js/chunks/background-video.min.js
+0 38 0 167420 0 0
+/wp-content/plugins/woocommerce/assets/js/frontend/woocommerce.min.js
+0 22 0 32346 0 0
+/wp-content/plugins/elementor/assets/lib/eicons/css/elementor-icons.min.css
+0 44 0 92240 0 0
+/wp-content/uploads/2026/12/iran2-fabric-mask.png
+0 2 0 236506 0 0
+/wp-content/plugins/elementor/assets/lib/animations/styles/e-animation-wobble-to-bottom-right.min.css
+0 4 0 231 0 0
+/wp-admin/plugins.php
+0 5 0 878831 0 0
+/wp-admin/js/plugin-install.min.js
+0 4 0 4084 0 0
+/wp-content/plugins/elementor/assets/js/packages/editor-widget-creation/editor-widget-creation.min.js
+0 4 0 2361 0 0
+/wp-content/uploads/2026/11/archen-12-straight-200x300.jpg
+0 2 0 26680 0 0
+/wp-content/uploads/2026/11/archen-90-300x200.jpg
+0 2 0 26720 0 0
+/wp-content/uploads/2026/11/archen-26-300x200.jpg
+0 2 0 17324 0 0
+/wp-content/plugins/elementor/assets/lib/animations/styles/bounceInRight.min.css
+0 4 0 201 0 0
+/wp-content/uploads/2026/12/dining5-wood-mask.png
+0 3 0 332154 0 0
+/wp-content/uploads/2026/11/archen-80-300x200.jpg
+0 2 0 21218 0 0
+/wp-content/uploads/2026/11/archen-sw-padova-14-150x150.webp
+0 16 0 105872 0 0
+/wp-content/plugins/woocommerce/assets/js/admin/users.min.js
+0 2 0 831 0 0
+/shop/
+0 2 0 31078 0 0
+/wp-content/uploads/2026/11/archen-home-rojan.jpg
+0 7 0 1045302 0 0
+/wp-content/plugins/elementor/assets/css/widget-star-rating-rtl.min.css
+0 4 0 667 0 0
+/wp-content/uploads/2026/11/archen-100-300x200.jpg
+0 2 0 27914 0 0
+/wp-content/uploads/2026/11/archen-41-1024x683.jpg
+0 5 0 382900 0 0
+/wp-content/uploads/2026/11/archen-44-300x200.jpg
+0 2 0 26292 0 0
+/wp-content/uploads/2026/11/archen-112-straight.jpg
+0 5 0 470344 0 0
+/wp-content/uploads/2026/11/archen-80-1024x683.jpg
+0 3 0 281766 0 0
+/wp-content/plugins/woocommerce/assets/js/frontend/add-to-cart.min.js
+0 23 0 28880 0 0
+/wp-content/uploads/2026/11/archen-56-straight.jpg
+0 2 0 617354 0 0
+/wp-content/uploads/2026/11/archen-81-300x200.jpg
+0 2 0 24292 0 0
+/wp-content/uploads/2026/11/archen-15-1024x683.jpg
+0 1 0 99836 0 0
+/wp-content/uploads/2026/11/archen-53-300x200.jpg
+0 2 0 23256 0 0
+/wp-admin/js/post.min.js
+0 4 0 25688 0 0
+/wp-includes/css/wp-pointer-rtl.min.css
+0 1 0 944 0 0
+/wp-content/plugins/elementor/assets/lib/animations/styles/wobble.min.css
+0 4 0 156 0 0
+/wp-content/plugins/elementor/assets/js/packages/locations/locations.min.js
+0 4 0 1479 0 0
+/wp-content/plugins/elementor/assets/css/widget-video-rtl.min.css
+0 4 0 404 0 0
+/wp-admin/post.php
+0 27 0 8668224 0 0
+/product/homa/
+0 1 0 33945 0 0
+/wp-content/plugins/woocommerce/assets/js/frontend/cart.min.js
+0 1 0 2541 0 0
+/wp-content/uploads/2026/11/archen-81-1024x683.jpg
+0 3 0 305553 0 0
+/wp-admin/js/widgets/media-audio-widget.min.js
+0 1 0 685 0 0
+/wp-json/wp/v2/elementor_library
+0 1 0 169 0 0
+/wp-includes/js/underscore.min.js
+0 18 0 133164 0 0
+/wp-content/plugins/elementor/assets/lib/animations/styles/zoomInLeft.min.css
+0 4 0 193 0 0
+/wp-content/plugins/elementor/assets/js/packages/schema/schema.min.js
+0 20 0 320645 0 0
+/wp-content/plugins/elementor-pro/assets/css/widget-woocommerce-products-archive-rtl.min.css
+0 1 0 246 0 0
+/wp-content/plugins/elementor/assets/lib/animations/styles/e-animation-shrink.min.css
+0 4 0 205 0 0
+/wp-content/plugins/elementor/assets/js/packages/editor-elements-panel/editor-elements-panel.min.js
+0 4 0 1683 0 0
+/wp-content/plugins/woocommerce/assets/images/product_data/no-variation-arrow.svg
+0 4 0 1756 0 0
+/wp-json/elementor/v1/global-classes/post
+0 57 0 2679 0 0
+/wp-content/uploads/2026/11/archen-sw-lina-01-150x150.webp
+0 7 0 54456 0 0
+/wp-admin/js/widgets/media-image-widget.min.js
+0 1 0 841 0 0
+/wp-content/uploads/2026/11/archen-40-150x150.jpg
+0 3 0 19005 0 0
+/wp-content/plugins/woocommerce/assets/client/admin/wp-admin-scripts/woo-plugin-update-connect-notice.js
+0 2 0 992 0 0
+/wp-content/plugins/woocommerce/assets/js/accounting/accounting.min.js
+0 4 0 4230 0 0
+/wp-content/plugins/elementor/assets/css/widget-icon-list-rtl.min.css
+0 6 0 3225 0 0
+/wp-content/plugins/elementor/assets/css/admin-bar.min.css
+0 39 0 6594 0 0
+/wp-includes/js/dist/blocks.min.js
+0 1 0 45318 0 0
+/wp-content/uploads/2026/11/archen-sw-lina-02-150x150.webp
+0 7 0 45672 0 0
+/wp-content/plugins/elementor/assets/lib/nprogress/nprogress.min.js
+0 4 0 2074 0 0
+/wp-content/plugins/elementor/assets/js/accordion-selected-state-handler.min.js
+0 4 0 7873 0 0
+/wp-content/uploads/2026/11/rojan-fabric-mask3.png
+0 2 0 165496 0 0
+/wp-content/uploads/2026/11/archen-109-1-300x200.jpg
+0 2 0 21116 0 0
+/wp-content/plugins/woocommerce/assets/client/admin/csv-export/
+0 2 0 4438 0 0
+/wp-content/plugins/elementor/assets/js/nested-tabs.min.js
+0 4 0 4518 0 0
+/wp-content/plugins/elementor/assets/js/packages/editor-components/editor-components.min.js
+0 4 0 19516 0 0
+/wp-content/plugins/elementor/assets/lib/animations/styles/e-animation-sink.min.css
+0 4 0 239 0 0
+/wp-content/plugins/elementor/assets/lib/animations/styles/rotateIn.min.css
+0 4 0 180 0 0
+/wp-content/uploads/2026/11/archen-87-150x150.jpg
+0 3 0 17313 0 0
+/wp-content/plugins/elementor/assets/js/common-modules.min.js
+0 44 0 261891 0 0
+/wp-content/plugins/elementor/assets/css/theme-dark.min.css
+0 4 0 752 0 0
+/wp-content/uploads/2026/11/archen-49-300x200.jpg
+0 2 0 17612 0 0
+/wp-content/plugins/elementor/assets/css/widget-divider-rtl.min.css
+0 4 0 752 0 0
+/wp-content/uploads/2026/11/archen-58-300x200.jpg
+0 2 0 20872 0 0
+/wp-content/plugins/elementor/assets/css/widget-tabs-rtl.min.css
+0 4 0 773 0 0
+/wp-content/plugins/elementor-pro/assets/css/widget-mega-menu-rtl.min.css
+0 1 0 2915 0 0
+/wp-content/plugins/elementor/assets/js/interactions-shared-utils.min.js
+0 4 0 2940 0 0
+/wp-content/uploads/elementor/css/post-88.css
+0 74 0 4966 0 0
+/wp-content/uploads/2026/11/archen-9-straight-200x300.jpg
+0 2 0 26404 0 0
+/wp-content/plugins/woocommerce/assets/fonts/WooCommerce.woff2
+0 4 0 25952 0 0
+/wp-json/wc/v3/products/579
+0 14 0 28479 0 0
+/wp-content/plugins/woocommerce/assets/js/photoswipe/photoswipe.min.js
+0 19 0 192512 0 0
+/wp-content/plugins/elementor/assets/lib/animations/styles/e-animation-float.min.css
+0 4 0 244 0 0
+/wp-content/plugins/elementor/assets/css/conditionals/apple-webkit.min.css
+0 4 0 555 0 0
+/wp-content/uploads/2026/12/iran-wood-mask5.png
+0 1 0 41787 0 0
+/wp-content/plugins/elementor-pro/assets/css/widget-woocommerce-cart-rtl.min.css
+0 1 0 2800 0 0
+/wp-content/uploads/2026/11/archen-80-300x300.jpg
+0 2 0 15563 0 0
+/wp-content/plugins/woocommerce/assets/client/admin/customer-effort-score/style-rtl.css
+0 3 0 0 0 0
+/wp-content/uploads/2026/11/archen-94-300x200.jpg
+0 2 0 25370 0 0
+/wp-content/plugins/elementor/assets/css/modules/design-system-sync/design-system-sync.min.css
+0 4 0 590 0 0
+/wp-content/plugins/elementor-pro/assets/lib/smartmenus/jquery.smartmenus.min.js
+0 1 0 7184 0 0
+/wp-content/plugins/elementor-pro/assets/css/widget-woocommerce-menu-cart-rtl.min.css
+0 1 0 2568 0 0
+/wp-content/uploads/2026/11/archen-33-300x300.jpg
+0 3 0 48564 0 0
+/wp-content/uploads/2026/11/archen-94-straight.jpg
+0 5 0 1208245 0 0
+/wp-content/uploads/2026/11/archen-86-150x150.jpg
+0 3 0 15414 0 0
+/wp-content/uploads/2026/12/dining4-fabric-mask.png
+0 4 0 99846 0 0
+/wp-content/plugins/elementor/assets/js/tabs-preview-handler.min.js
+0 4 0 7537 0 0
+/wp-content/uploads/2026/12/paniz-wood-mask2.png
+0 2 0 135500 0 0
+/wp-content/uploads/2026/11/archen-sw-wood-gerdo-150x150.webp
+0 22 0 72846 0 0
+/wp-content/uploads/2026/11/archen-3-1-768x512.jpg
+0 11 0 432333 0 0
+/wp-content/plugins/elementor-pro/assets/css/widget-share-buttons-rtl.min.css
+0 1 0 2401 0 0
+/wp-content/uploads/2026/11/archen-96-300x300.jpg
+0 3 0 37662 0 0
+/wp-content/uploads/2026/11/archen-15-300x200.jpg
+0 2 0 27224 0 0
+/wp-content/plugins/woocommerce/assets/client/blocks/wc-entities.js
+0 5 0 998 0 0
+/wp-admin/
+0 7 0 736702 0 0
+/wp-content/plugins/elementor/assets/css/widget-spacer-rtl.min.css
+0 4 0 337 0 0
+/wp-content/plugins/elementor/assets/css/widget-contact-buttons-var-4-rtl.min.css
+0 4 0 1137 0 0
+/wp-content/uploads/2026/11/archen-4-1-300x200.jpg
+0 2 0 20022 0 0
+/wp-content/uploads/2026/11/archen-39-1024x683.jpg
+0 3 0 255723 0 0
+/wp-includes/js/wp-auth-check.min.js
+0 1 0 787 0 0
+/wp-content/plugins/elementor-pro/assets/js/notes/notes-app-initiator.min.js
+0 21 0 1861680 0 0
+/wp-content/plugins/elementor/assets/lib/animations/styles/e-animation-buzz-out.min.css
+0 4 0 222 0 0
+/wp-content/plugins/elementor-pro/assets/css/widget-price-list-rtl.min.css
+0 1 0 464 0 0
+/wp-content/plugins/elementor/assets/css/widget-toggle-rtl.min.css
+0 4 0 399 0 0
+/wp-includes/js/tinymce/plugins/fullscreen/plugin.min.js
+0 4 0 3560 0 0
+/wp-content/uploads/elementor/css/post-12.css
+0 45 0 9223 0 0
+/wp-content/plugins/elementor/assets/lib/animations/styles/e-animation-hang.min.css
+0 4 0 234 0 0
+/wp-content/uploads/2026/12/rosta-fabric-mask.png
+0 2 94387042316192 89104 0 0
+/wp-content/uploads/2026/11/archen-27-straight-200x300.jpg
+0 2 0 18766 0 0
+/wp-content/plugins/woocommerce/assets/css/dashboard-setup.css
+0 4 0 2184 0 0
+/wp-includes/js/dist/priority-queue.min.js
+0 1 0 1626 0 0
+/wp-content/plugins/elementor-pro/assets/js/packages/core-adapter-utils/core-adapter-utils.min.js
+0 1 0 327 0 0
+/wp-content/plugins/elementor/assets/js/atomic-widgets-action-link-handler.min.js
+0 4 0 7596 0 0
+/wp-content/uploads/2026/11/archen-sw-ronak-2-150x150.webp
+0 12 0 66528 0 0
+/wp-includes/js/plupload/plupload.min.js
+0 1 0 5598 0 0
+/wp-content/uploads/2026/12/iran-wood-mask.png
+0 4 0 51582 0 0
+/wp-json/wc/v3/products/579/variations/batch
+0 1 0 1010 0 0
+/wp-admin/load-styles.php
+0 22 0 2827444 0 0
+/wp-content/uploads/2026/11/archen-30-300x200.jpg
+0 2 0 18940 0 0
+/wp-content/plugins/elementor/assets/js/admin.min.js
+0 18 0 111140 0 0
+/wp-content/plugins/elementor/assets/lib/animations/styles/bounceInDown.min.css
+0 4 0 197 0 0
+/wp-content/plugins/elementor/assets/css/editor-one-common.min.css
+0 2 0 4006 0 0
+/wp-admin/js/word-count.min.js
+0 4 0 2736 0 0
+/wp-content/uploads/2026/11/archen-70-1024x683.jpg
+0 1 0 128175 0 0
+/wp-json/elementor/v1/default-styles
+0 20 0 760 0 0
+/wp-content/plugins/archen-widgets/assets/swatches.js
+0 42 0 101447 0 0
+/wp-content/plugins/elementor/assets/css/editor-v2-app-bar-overrides.min.css
+0 4 0 348 0 0
+/wp-content/uploads/2026/11/archen-57-150x150.jpg
+0 3 0 15291 0 0
+/wp-content/uploads/2026/11/archen-sw-wood-dark-150x150.webp
+0 22 0 59926 0 0
+/wp-includes/js/dist/vendor/moment.min.js
+0 1 0 18915 0 0
+/wp-content/uploads/2026/11/archen-84-1024x683.jpg
+0 3 0 223911 0 0
+/wp-content/plugins/elementor/assets/js/nested-accordion.min.js
+0 4 0 4358 0 0
+/wp-includes/js/heartbeat.min.js
+0 1 0 2042 0 0
+/wp-content/plugins/elementor/assets/js/tabs-handler.min.js
+0 4 0 7703 0 0
+/wp-content/plugins/woocommerce/assets/js/stupidtable/stupidtable.min.js
+0 4 0 2013 0 0
+/wp-content/uploads/2026/11/archen-85-straight.jpg
+0 5 0 1155420 0 0
+/wp-content/plugins/elementor-pro/assets/js/admin.min.js
+0 3 0 8915 0 0
+/wp-content/plugins/elementor/assets/js/editor-environment.min.js
+0 4 0 182 0 0
+/wp-content/uploads/2026/11/archen-109-straight.jpg
+0 2 0 314422 0 0
+/wp-content/uploads/2026/11/archen-30-scaled.jpg
+0 6 0 2537412 0 0
+/wp-content/plugins/woocommerce/assets/client/admin/wp-admin-scripts/woo-enable-autorenew.js
+0 2 0 974 0 0
+/wp-content/uploads/2026/12/iran-wood-mask7.png
+0 3 0 86622 0 0
+/wp-content/plugins/elementor/assets/lib/animations/styles/rotateInDownRight.min.css
+0 4 0 217 0 0
+/wp-content/uploads/2026/11/archen-sw-ronak-3-150x150.webp
+0 9 0 55824 0 0
+/wp-content/plugins/elementor-pro/assets/css/widget-author-box-rtl.min.css
+0 1 0 549 0 0
+/wp-content/uploads/2026/11/archen-1-300x300.jpg
+0 3 0 50268 0 0
+/wp-json/elementor/v1/components
+0 10 0 360 0 0
+/wp-includes/css/editor-rtl.min.css
+0 6 0 36576 0 0
+/wp-content/uploads/2026/11/archen-sw-padova-20-150x150.webp
+0 16 0 105950 0 0
+/wp-includes/js/mediaelement/mediaelement-and-player.min.js
+0 1 0 39291 0 0
+/wp-content/uploads/2026/11/archen-sw-padova-9-150x150.webp
+0 16 0 134134 0 0
+/wp-content/plugins/elementor/assets/js/packages/editor-templates/editor-templates.min.js
+0 4 0 1616 0 0
+/wp-includes/js/dist/a11y.min.js
+0 1 0 1089 0 0
+/wp-content/plugins/woocommerce/assets/client/admin/components/style.css
+0 3 0 0 0 0
+/wp-json/wc/v3/products/488/variations/batch
+0 1 0 1008 0 0
+/wp-content/uploads/2026/11/archen-sw-padova-15-150x150.webp
+0 16 0 118066 0 0
+/wp-content/plugins/elementor-pro/assets/css/widget-post-navigation-rtl.min.css
+0 1 0 579 0 0
+/wp-content/uploads/2026/12/dining-iran-wood-mask.png
+0 2 0 237886 0 0
+/wp-includes/js/zxcvbn.min.js
+0 1 0 402091 0 0
+/wp-content/plugins/elementor/assets/css/conditionals/e-swiper.min.css
+0 4 0 802 0 0
+/wp-json/elementor/v1/globals
+0 9 0 2619 0 0
+/wp-content/uploads/2026/11/archen-78-300x300.jpg
+0 1 0 19176 0 0
+/wp-content/plugins/elementor/assets/js/accordion-preview-handler.min.js
+0 4 0 8603 0 0
+/wp-content/plugins/elementor/assets/lib/animations/styles/e-animation-skew.min.css
+0 4 0 200 0 0
+/wp-content/uploads/2026/11/archen-77-straight.jpg
+0 7 0 1247985 0 0
+/wp-includes/js/dist/preferences-persistence.min.js
+0 1 0 2176 0 0
+/wp-includes/js/imagesloaded.min.js
+0 3 0 5436 0 0
+/wp-content/plugins/elementor/assets/css/widget-nested-tabs-rtl.min.css
+0 4 0 1882 0 0
+/wp-content/plugins/elementor/assets/css/modules/editor-one/admin-menu.min.css
+0 18 0 5740 0 0
+/wp-content/plugins/elementor/assets/css/modules/ai/editor.min.css
+0 4 0 294 0 0
+/wp-content/uploads/2026/11/archen-47-300x200.jpg
+0 2 0 22280 0 0
+/wp-content/uploads/2026/11/archen-48-300x200.jpg
+0 2 0 29144 0 0
+/wp-content/uploads/2026/11/archen-82-300x200.jpg
+0 2 0 23054 0 0
+/wp-content/uploads/2026/11/archen-8-300x200.jpg
+0 2 0 27636 0 0
+/wp-json/wp/v2/media
+0 7 0 1780 0 0
+/wp-content/plugins/elementor/assets/js/packages/unlock-v4-promo/unlock-v4-promo.min.js
+0 4 0 1853 0 0
+/wp-content/plugins/elementor-pro/assets/js/editor.min.js
+0 1 0 32058 0 0
+/wp-includes/js/imgareaselect/imgareaselect.css
+0 1 0 266 0 0
+/wp-content/uploads/2026/12/Elegant-Honey-Wood-Living-Room.png
+0 2 0 3106692 0 0
+/wp-content/plugins/elementor/assets/css/editor-preview-rtl.min.css
+0 4 0 17198 0 0
+/wp-content/plugins/elementor-pro/assets/css/widget-woocommerce-product-rating-rtl.min.css
+0 1 0 267 0 0
+/wp-content/plugins/elementor/assets/js/media-hints.min.js
+0 18 0 10700 0 0
+/wp-content/uploads/2026/11/archen-71-scaled.jpg
+0 1 0 415627 0 0
+/wp-includes/js/tinymce/plugins/hr/plugin.min.js
+0 4 0 984 0 0
+/wp-content/plugins/elementor-pro/assets/js/preview.min.js
+0 1 0 1382 0 0
+/wp-content/plugins/elementor/assets/images/information.svg
+0 1 0 2672 0 0
+/wp-content/uploads/2026/11/archen-75-300x200.jpg
+0 2 0 24880 0 0
+/wp-content/plugins/elementor/assets/js/packages/editor-panels/editor-panels.min.js
+0 4 0 2772 0 0
+/wp-content/uploads/2026/11/archen-64-150x150.jpg
+0 1 0 6336 0 0
+/wp-content/plugins/elementor/assets/lib/animations/styles/flash.min.css
+0 4 0 86 0 0
+/wp-content/uploads/2026/11/archen-home-visit.jpg
+0 7 0 1009680 0 0
+/wp-content/plugins/elementor/assets/lib/animations/styles/e-animation-grow-rotate.min.css
+0 4 0 239 0 0
+/wp-content/plugins/woocommerce/vendor/automattic/jetpack-assets/build/jetpack-script-data.js
+0 5 0 882 0 0
+/wp-content/uploads/2026/11/archen-41-300x200.jpg
+0 2 0 21762 0 0
+/wp-includes/js/dist/vendor/react-jsx-runtime.min.js
+0 1 0 664 0 0
+/wp-content/uploads/2026/12/dining6-wood-mask.png
+0 4 0 332988 0 0
+/wp-content/plugins/elementor/assets/lib/animations/styles/e-animation-bob.min.css
+0 4 0 236 0 0
+/wp-content/plugins/elementor/assets/js/packages/elementor-kit-mcp/elementor-kit-mcp.min.js
+0 4 0 3540 0 0
+/wp-content/plugins/woocommerce/assets/client/admin/date/
+0 3 0 0 0 0
+/wp-content/uploads/2026/11/archen-sw-padova-1-150x150.webp
+0 16 0 69992 0 0
+/wp-content/plugins/elementor-pro/assets/css/widget-video-playlist-rtl.min.css
+0 1 0 1900 0 0
+/wp-content/uploads/2026/12/dining8-fabric-mask.png
+0 2 0 76762 0 0
+/wp-content/uploads/2026/11/مبل-ال-روژان-1.png
+0 2 0 2847934 0 0
+/wp-content/uploads/2026/11/archen-79-1024x683.jpg
+0 3 0 316326 0 0
+/wp-json/wc/v3/products/373/variations
+0 1 0 1060 0 0
+/wp-content/plugins/woocommerce/assets/client/admin/tracks/
+0 5 0 3500 0 0
+/wp-includes/js/media-audiovideo.min.js
+0 1 0 3380 0 0
+/wp-content/plugins/woocommerce/assets/client/admin/embed/
+0 3 0 0 0 0
+/wp-content/uploads/2026/11/archen-59-straight.jpg
+0 2 0 390914 0 0
+/wp-content/plugins/elementor-pro/assets/js/notes/notes.min.js
+0 21 0 108780 0 0
+/wp-json/wc-analytics/admin/notes
+0 21 0 462 0 2
+/wp-content/plugins/elementor/assets/css/theme-light.min.css
+0 47 0 16170 0 0
+/wp-admin/admin.php
+0 2 0 189868 0 0
+/wp-content/uploads/2026/11/archen-92-1024x683.jpg
+0 3 0 252933 0 0
+/wp-content/plugins/elementor-pro/assets/css/widget-slides-rtl.min.css
+0 1 0 622 0 0
+/wp-content/plugins/elementor/assets/lib/animations/styles/fadeInUp.min.css
+0 4 0 130 0 0
+/wp-content/plugins/elementor/assets/js/packages/editor-design-system/editor-design-system.min.js
+0 4 0 6662 0 0
+/wp-content/uploads/2026/11/archen-sw-lina-06-150x150.webp
+0 7 0 45132 0 0
+/wp-includes/js/tinymce/skins/lightgray/skin.min.css
+0 4 0 34184 0 0
+/wp-content/uploads/elementor/css/base-desktop.css
+0 45 0 34109 0 0
+/wp-content/uploads/2026/11/archen-72-straight.jpg
+0 10 0 2117850 0 0
+/wp-includes/js/tinymce/plugins/lists/plugin.min.js
+0 4 0 36544 0 0
+/wp-content/uploads/2026/11/archen-sw-ronak-1-150x150.webp
+0 9 0 57248 0 0
+/wp-content/uploads/2026/11/archen-home-dealer.jpg
+0 7 0 1065504 0 0
+/wp-content/uploads/2026/12/dining3-fabric-mask.png
+0 3 0 65598 0 0
+/wp-content/plugins/elementor-pro/assets/css/conditionals/transitions.min.css
+0 1 0 664 0 0
+/wp-content/plugins/elementor-pro/assets/css/widget-woocommerce-my-account-rtl.min.css
+0 1 0 3376 0 0
+/wp-content/uploads/2026/12/archen-logo.png
+0 35 0 471820 0 0
+/wp-content/uploads/2026/11/archen-sw-padova-10-150x150.webp
+0 16 0 145756 0 0
+/wp-content/uploads/2026/11/archen-66-300x200.jpg
+0 2 0 26726 0 0
+/wp-content/uploads/2026/11/archen-sw-padova-8-150x150.webp
+0 16 0 133172 0 0
+/wp-content/plugins/elementor/assets/lib/animations/styles/e-animation-rotate.min.css
+0 4 0 208 0 0
+/wp-content/plugins/elementor/assets/js/import-export-customization-admin.min.js
+0 18 0 53220 0 0
+/wp-content/plugins/elementor/assets/js/packages/alpinejs/alpinejs.min.js
+0 4 0 21039 0 0
+/wp-json/wc/v3/products
+0 1 94387042315760 2944 0 0
+/wp-content/uploads/2026/11/archen-89-300x200.jpg
+0 2 0 23938 0 0
+/wp-content/plugins/elementor/assets/js/packages/events/events.min.js
+0 4 0 985 0 0
+/wp-includes/js/dist/core-commands.min.js
+0 1 0 4325 0 0
+/wp-content/plugins/elementor/assets/js/ai.min.js
+0 4 0 145774 0 0
+/wp-content/plugins/woocommerce/assets/client/admin/wp-admin-scripts/command-palette-analytics.js
+0 5 0 1173 0 0
+/wp-content/plugins/elementor/assets/css/widget-link-in-bio-var-4-rtl.min.css
+0 4 0 275 0 0
+/wp-content/plugins/elementor/assets/js/packages/utils/utils.min.js
+0 4 0 2342 0 0
+/wp-content/uploads/2026/11/archen-5-1-300x200.jpg
+0 2 0 27580 0 0
+/wp-content/plugins/elementor/assets/js/styleguide.min.js
+0 4 0 10816 0 0
+/wp-admin/plugin-editor.php
+0 41 0 4083418 0 0
+/wp-content/plugins/elementor/assets/js/packages/editor-current-user/editor-current-user.min.js
+0 4 0 1369 0 0
+/wp-content/plugins/woocommerce/assets/js/selectWoo/selectWoo.full.min.js
+0 6 0 44058 0 0
+/wp-content/plugins/elementor/assets/css/widget-link-in-bio-var-5-rtl.min.css
+0 4 0 409 0 0
+/wp-content/uploads/2026/10/living-leather.jpg
+0 2 0 278980 0 0
+/wp-includes/css/admin-bar-rtl.min.css
+0 21 0 82300 0 0
+/wp-content/uploads/2026/11/archen-sw-ronak-16-150x150.webp
+0 9 0 93776 0 0
+/wp-content/plugins/elementor/assets/lib/animations/styles/lightSpeedIn.min.css
+0 4 0 170 0 0
+/wp-content/uploads/2026/11/archen-30-768x512.jpg
+0 11 0 423459 0 0
+/wp-content/uploads/2026/11/archen-70-150x150.jpg
+0 1 0 6648 0 0
+/wp-content/plugins/elementor/assets/js/packages/editor-editing-panel/editor-editing-panel.min.js
+0 4 0 48207 0 0
+/wp-content/plugins/elementor/assets/css/widget-floating-bars-base-rtl.min.css
+0 4 0 1418 0 0
+/wp-content/uploads/2026/12/iran-wood-mask10.png
+0 2 0 29855 0 0
+/wp-json/wc/v3/products/510
+0 22 0 59234 0 0
+/wp-includes/js/hoverIntent.min.js
+0 1 0 706 0 0
+/wp-content/plugins/elementor/assets/lib/animations/styles/zoomInDown.min.css
+0 4 0 194 0 0
+/wp-content/plugins/elementor/assets/css/modules/styleguide/editor.min.css
+0 4 0 314 0 0
+/wp-content/uploads/2026/11/archen-9-straight-683x1024.jpg
+0 1 0 100042 0 0
+/wp-content/uploads/2026/11/archen-sw-wood-2020-150x150.webp
+0 22 0 39330 0 0
+/wp-content/plugins/elementor/assets/css/widget-contact-buttons-var-8-rtl.min.css
+0 4 0 952 0 0
+/wp-content/plugins/elementor/assets/js/admin-feedback.min.js
+0 3 0 1516 0 0
+/wp-content/plugins/elementor/assets/js/packages/editor-site-navigation/editor-site-navigation.min.js
+0 4 0 8306 0 0
+/wp-content/plugins/elementor/assets/lib/animations/styles/e-animation-pop.min.css
+0 4 0 154 0 0
+/wp-content/uploads/2026/11/archen-39-300x200.jpg
+0 2 0 24742 0 0
+/wp-content/uploads/2026/11/archen-20-300x200.jpg
+0 2 0 24062 0 0
+/wp-content/plugins/elementor/assets/css/editor-rtl.min.css
+0 4 0 30455 0 0
+/wp-content/uploads/2026/10/bedroom.jpg
+0 1 0 100522 0 0
+/wp-content/plugins/elementor/assets/lib/pickr/themes/monolith.min.css
+0 4 0 1995 0 0
+/wp-admin/update.php
+0 2 0 76256 0 0
+/wp-content/plugins/elementor/assets/js/packages/http-client/http-client.min.js
+0 4 0 15933 0 0
+/wp-content/uploads/2026/11/archen-3-1-150x150.jpg
+0 3 0 13005 0 0
+/wp-content/uploads/2026/11/archen-sw-ronak-15-150x150.webp
+0 12 0 120758 0 0
+/wp-content/plugins/elementor/assets/css/widget-image-carousel-rtl.min.css
+0 4 0 183 0 0
+/wp-content/uploads/2026/11/archen-sw-padova-19-150x150.webp
+0 16 0 128934 0 0
+/wp-content/uploads/2026/11/archen-43-straight.jpg
+0 5 0 765695 0 0
+/wp-content/uploads/2026/12/classic-wood-mask4.png
+0 2 94387042316896 82784 0 0
+/wp-content/uploads/2026/11/archen-sw-padova-2-150x150.webp
+0 16 0 100828 0 0
+/wp-json/wc/v3/products/461
+0 7 0 16255 0 0
+/wp-content/plugins/elementor/assets/js/packages/editor-app-bar/editor-app-bar.min.js
+0 4 0 11202 0 0
+/wp-content/uploads/2026/11/archen-32-300x200.jpg
+0 2 0 22504 0 0
+/wp-content/plugins/elementor/assets/css/widget-alert-rtl.min.css
+0 4 0 529 0 0
+/wp-includes/js/plupload/handlers.min.js
+0 1 0 3899 0 0
+/wp-content/uploads/2026/11/archen-19-300x200.jpg
+0 2 0 25086 0 0
+/wp-content/uploads/2026/11/archen-sw-padova-7-150x150.webp
+0 16 0 128548 0 0
+/wp-content/uploads/2026/11/archen-49-straight.jpg
+0 2 0 370044 0 0
+/wp-includes/css/media-views-rtl.min.css
+0 1 0 9320 0 0
+/wp-content/plugins/elementor-pro/assets/css/widget-woocommerce-product-data-tabs-rtl.min.css
+0 16 0 4425 0 0
+/wp-admin/edit.php
+0 5 0 1205410 0 0
+/wp-content/uploads/elementor/css/post-81.css
+0 19 0 1810 0 0
+/wp-includes/js/jquery/ui/draggable.min.js
+0 19 0 93100 0 0
+/wp-content/uploads/2026/11/archen-80-768x512.jpg
+0 2 0 108144 0 0
+/wp-content/uploads/2026/11/archen-73-300x200.jpg
+0 2 0 30760 0 0
+/wp-includes/js/jquery/ui/mouse.min.js
+0 19 0 20140 0 0
+/wp-includes/js/dist/components.min.js
+0 1 0 272996 0 0
+/wp-content/uploads/2026/11/archen-66-straight.jpg
+0 2 0 459148 0 0
+/wp-content/uploads/2026/12/iran4-fabric-mask.png
+0 2 0 184328 0 0
+/wp-content/plugins/elementor/assets/css/widget-contact-buttons-var-3-rtl.min.css
+0 4 0 1353 0 0
+/wp-content/plugins/elementor/assets/lib/motion/motion.min.js
+0 4 0 42873 0 0
+/wp-admin/js/widgets/custom-html-widgets.min.js
+0 1 0 1950 0 0
+/wp-content/uploads/2026/11/archen-sw-lina-07-150x150.webp
+0 7 0 60264 0 0
+/wp-content/uploads/elementor/css/post-89.css
+0 46 0 4584 0 0
+/wp-json/elementor-one/v1/plugins
+0 2 0 300 0 0
+/wp-content/plugins/elementor/assets/js/frontend-modules.min.js
+0 39 0 378294 0 0
+/wp-content/uploads/2026/11/archen-18-1024x683.jpg
+0 1 0 87413 0 0
+/wp-content/uploads/elementor/css/base-mobile.css
+0 46 0 2001 0 0
+/wp-includes/js/media-editor.min.js
+0 1 0 3661 0 0
+/wp-content/plugins/elementor/assets/lib/animations/styles/e-animation-pulse-grow.min.css
+0 4 0 169 0 0
+/wp-content/plugins/elementor/assets/js/admin-modules.min.js
+0 18 0 23790 0 0
+/wp-content/plugins/woocommerce/assets/css/brands-admin.css
+0 5 0 61 0 0
+/wp-content/plugins/elementor/assets/js/packages/editor-documents/editor-documents.min.js
+0 4 0 3018 0 0
+/wp-content/uploads/2026/11/archen-sw-lina-05-150x150.webp
+0 7 0 54960 0 0
+/wp-content/uploads/2026/11/archen-72-300x200.jpg
+0 2 0 26266 0 0
+/wp-content/uploads/2026/11/archen-37-straight.jpg
+0 3 0 613971 0 0
+/wp-content/plugins/elementor/assets/css/widget-text-path-rtl.min.css
+0 4 0 360 0 0
+/wp-content/plugins/woocommerce/assets/js/admin/wc-status-widget.min.js
+0 4 0 1576 0 0
+/wp-includes/css/dashicons.min.css
+0 19 0 679155 0 0
+/wp-content/plugins/elementor-pro/assets/css/widget-woocommerce-checkout-page-rtl.min.css
+0 1 0 3023 0 0
+/wp-content/plugins/elementor-pro/assets/js/packages/editor-templates-extended/editor-templates-extended.min.js
+0 1 0 2130 0 0
+/wp-admin/js/inline-edit-post.min.js
+0 5 0 16565 0 0
+/wp-includes/js/mediaelement/wp-mediaelement.min.css
+0 1 0 1161 0 0
+/wp-content/plugins/elementor/assets/js/atomic-widgets-editor.min.js
+0 4 0 16878 0 0
+/wp-content/uploads/2026/11/archen-87-300x300.jpg
+0 3 0 49611 0 0
+/wp-content/plugins/elementor-pro/assets/js/packages/license-api/license-api.min.js
+0 1 0 1498 0 0
+/wp-content/plugins/woocommerce/assets/js/admin/variation-gallery.min.js
+0 4 0 11884 0 0
+/wp-includes/js/tinymce/tinymce.min.js
+0 5 0 627380 0 0
+/wp-content/uploads/2026/11/archen-sw-lina-13-150x150.webp
+0 7 0 56340 0 0
+/wp-content/plugins/elementor/assets/lib/animations/styles/e-animation-pulse.min.css
+0 4 0 164 0 0
+/wp-content/plugins/elementor/assets/js/editor-one-top-bar.min.js
+0 2 0 321767 0 0
+/wp-content/plugins/woocommerce/assets/client/admin/currency/
+0 3 0 0 0 0
+/wp-content/plugins/elementor/assets/lib/animations/styles/e-animation-bounce-in.min.css
+0 4 0 250 0 0
+/wp-content/uploads/2026/11/archen-57-300x300.jpg
+0 3 0 48717 0 0
+/wp-content/plugins/elementor-pro/assets/css/admin.min.css
+0 3 0 3781 0 0
+/wp-content/plugins/woocommerce/assets/js/frontend/add-to-cart-variation.min.js
+0 22 0 83714 0 0
+/wp-content/plugins/elementor/assets/lib/animations/styles/zoomIn.min.css
+0 4 0 106 0 0
+/wp-content/plugins/woocommerce/assets/client/blocks/wc-types.js
+0 5 0 1662 0 0
+/wp-content/plugins/elementor-pro/assets/css/widget-code-highlight-rtl.min.css
+0 1 0 3223 0 0
+/wp-includes/js/mediaelement/mediaelement-migrate.min.js
+0 1 0 540 0 0
+/wp-content/plugins/elementor/assets/lib/animations/styles/bounce.min.css
+0 4 0 203 0 0
+/wp-content/uploads/2026/11/archen-rojan-main.jpg
+0 5 0 744525 0 0
+/wp-content/plugins/elementor/assets/lib/font-awesome/css/regular.min.css
+0 4 0 308 0 0
+/wp-content/uploads/2026/11/archen-63-150x150.jpg
+0 1 0 5662 0 0
+/wp-content/uploads/2026/11/archen-22-300x200.jpg
+0 2 0 25882 0 0
+/wp-content/uploads/2026/11/archen-17-300x200.jpg
+0 2 0 26136 0 0
+/wp-content/plugins/elementor-pro/assets/css/widget-loop-carousel-rtl.min.css
+0 1 0 1384 0 0
+/wp-content/plugins/elementor-pro/assets/css/widget-sitemap-rtl.min.css
+0 1 0 99 0 0
+/wp-includes/js/jquery/jquery-migrate.min.js
+0 19 0 92739 0 0
+/wp-includes/js/tinymce/plugins/compat3x/plugin.min.js
+0 5 0 8690 0 0
+/wp-includes/js/zxcvbn-async.min.js
+0 1 0 256 0 0
+/wp-content/plugins/elementor/assets/lib/swiper/v8/css/swiper.min.css
+0 4 0 4613 0 0
+/wp-content/uploads/2026/11/archen-50-straight.jpg
+0 2 0 347480 0 0
+/wp-content/plugins/elementor/assets/lib/font-awesome/webfonts/fa-solid-900.woff2
+0 1 0 78196 0 0
+/wp-includes/js/dist/vendor/react.min.js
+0 18 0 76824 0 0
+/wp-includes/js/dist/token-list.min.js
+0 1 0 763 0 0
+/wp-content/plugins/woocommerce/assets/js/photoswipe/photoswipe-ui-default.min.js
+0 19 0 55125 0 0
+/wp-content/uploads/2026/11/archen-24-straight-200x300.jpg
+0 2 0 16822 0 0
+/wp-content/plugins/woocommerce/assets/js/admin/product-editor.min.js
+0 4 0 920 0 0
+/wp-content/plugins/elementor/assets/js/editor-notifications.min.js
+0 4 0 6316 0 0
+/wp-content/plugins/woocommerce/assets/css/jquery-ui/jquery-ui.min.css
+0 5 0 7393 0 0
+/wp-content/uploads/2026/11/archen-10-300x200.jpg
+0 2 0 27908 0 0
+/wp-content/uploads/2026/11/archen-13-straight-200x300.jpg
+0 2 0 19672 0 0
+/wp-content/plugins/elementor-pro/assets/css/widget-woocommerce-notices-rtl.min.css
+0 1 0 222 0 0
+/wp-content/uploads/2026/11/archen-52-300x200.jpg
+0 2 0 26292 0 0
+/wp-content/uploads/2026/11/archen-67-300x200.jpg
+0 2 0 25502 0 0
+/wp-content/plugins/woocommerce/assets/css/woocommerce-rtl.css
+0 22 0 231553 0 0
+/wp-content/plugins/woocommerce/assets/js/admin/meta-boxes-product-variation.min.js
+0 4 0 16755 0 0
+/wp-content/uploads/2026/11/archen-sw-lina-11-150x150.webp
+0 7 0 28596 0 0
+/wp-json/elementor-pro/v1/license/get-license-status
+0 10 0 390 0 0
+/wp-content/uploads/2026/11/archen-101-straight.jpg
+0 2 0 356662 0 0
+/wp-content/plugins/elementor-pro/assets/js/elements-handlers.min.js
+0 20 0 1414569 0 0
+/wp-content/uploads/2026/11/archen-sw-padova-6-150x150.webp
+0 16 0 121316 0 0
+/wp-content/uploads/2026/12/dining7-wood-mask-1.png
+0 2 0 221630 0 0
+/wp-content/uploads/2026/11/rojan-wood-mask2.png
+0 2 0 164548 0 0
+/wp-includes/js/jquery/ui/core.min.js
+0 18 0 117720 0 0
+/wp-content/plugins/elementor-pro/assets/css/widget-woocommerce-product-price-rtl.min.css
+0 16 0 2025 0 0
+/wp-includes/js/dist/block-serialization-default-parser.min.js
+0 4 0 1198 0 0
+/wp-content/plugins/woocommerce/assets/client/admin/notices/
+0 3 0 0 0 0
+/wp-content/uploads/2026/11/archen-96-300x200.jpg
+0 2 0 20402 0 0
+/wp-includes/css/buttons-rtl.min.css
+0 1 0 1685 0 0
+/wp-includes/js/dist/redux-routine.min.js
+0 1 0 3389 0 0
+/wp-content/plugins/elementor/assets/css/widget-icon-box-rtl.min.css
+0 4 0 461 0 0
+/wp-content/plugins/elementor/assets/js/packages/editor-elements-panel-notice/editor-elements-panel-notice.min.js
+0 4 0 1012 0 0
+/wp-content/plugins/woocommerce/assets/client/admin/explat/
+0 3 0 0 0 0
+/wp-content/uploads/2026/11/archen-13-300x200.jpg
+0 2 0 19332 0 0
+/wp-content/uploads/2026/11/archen-41-150x150.jpg
+0 3 0 15900 0 0
+/wp-content/uploads/2026/11/archen-63-1024x683.jpg
+0 1 0 104721 0 0
+/wp-includes/js/jquery/ui/resizable.min.js
+0 1 0 5595 0 0
+/wp-content/uploads/2026/11/archen-3-300x200.jpg
+0 2 0 28626 0 0
+/wp-content/plugins/elementor/assets/lib/font-awesome/css/brands.min.css
+0 4 0 308 0 0
+/wp-content/uploads/2026/11/archen-sw-ronak-7-150x150.webp
+0 9 0 82848 0 0
+/wp-includes/js/wp-util.min.js
+0 18 0 13572 0 0
+/wp-content/uploads/2026/11/archen-45-300x200.jpg
+0 2 0 27488 0 0
+/wp-content/plugins/elementor/assets/js/elementor-admin-bar.min.js
+0 39 0 39480 0 0
+/wp-content/plugins/woocommerce/assets/client/admin/experimental/
+0 3 0 0 0 0
+/wp-content/plugins/elementor/assets/js/packages/query/query.min.js
+0 4 0 17778 0 0
+/wp-content/plugins/elementor/assets/lib/perfect-scrollbar/js/perfect-scrollbar.min.js
+0 4 0 5454 0 0
+/wp-content/uploads/2026/11/archen-sw-ronak-13-150x150.webp
+0 9 0 95760 0 0
+/wp-content/uploads/2026/11/archen-11-300x300.jpg
+0 3 0 45180 0 0
+/wp-includes/js/dist/vendor/react-dom.min.js
+0 18 0 780966 0 0
+/wp-json/wc/v3/products/461/variations/batch
+0 1 0 1009 0 0
+/wp-content/uploads/2026/11/archen-sw-padova-4-150x150.webp
+0 16 0 95342 0 0
+/wp-content/plugins/woocommerce/assets/js/admin/quick-edit.min.js
+0 5 0 7055 0 0
+/wp-includes/js/dist/html-entities.min.js
+0 1 0 521 0 0
+/wp-content/plugins/elementor-pro/assets/css/widget-woocommerce-product-meta-rtl.min.css
+0 1 0 356 0 0
+/wp-content/uploads/2026/11/archen-5-300x200.jpg
+0 2 0 25108 0 0
+/wp-content/plugins/elementor/assets/lib/animations/styles/e-animation-wobble-horizontal.min.css
+0 4 0 213 0 0
+/wp-content/uploads/2026/11/archen-sw-ronak-9-150x150.webp
+0 9 0 62176 0 0
+/wp-includes/js/jquery/suggest.min.js
+0 4 0 5360 0 0
+/wp-content/plugins/elementor-pro/assets/css/widget-posts-rtl.min.css
+0 3 0 7614 0 0
+/wp-content/plugins/elementor/assets/css/widget-contact-buttons-var-9-rtl.min.css
+0 4 0 1020 0 0
+/wp-content/plugins/elementor/assets/lib/animations/styles/e-animation-wobble-bottom.min.css
+0 4 0 220 0 0
+/wp-admin/js/updates.min.js
+0 4 0 42396 0 0
+/wp-admin/css/media-rtl.min.css
+0 1 0 5129 0 0
+/wp-includes/js/media-models.min.js
+0 1 0 4129 0 0
+/wp-content/uploads/2026/11/archen-71-300x300.jpg
+0 1 0 17234 0 0
+/wp-content/plugins/woocommerce/assets/css/dashboard-rtl.css
+0 4 0 6624 0 0
+/wp-content/uploads/2026/11/archen-73-300x300.jpg
+0 4 0 86096 0 0
+/wp-content/plugins/woocommerce/assets/js/flexslider/jquery.flexslider.min.js
+0 19 0 100544 0 0
+/wp-json/elementor/v1/variables/list
+0 8 0 648 0 0
+/wp-login.php
+0 1 0 3690 0 0
+/wp-content/uploads/2026/11/archen-95-straight.jpg
+0 2 0 419138 0 0
+/wp-content/plugins/elementor/assets/lib/animations/styles/rubberBand.min.css
+0 4 0 147 0 0
+/wp-content/uploads/2026/11/archen-64-300x200.jpg
+0 2 0 28310 0 0
+/wp-content/plugins/elementor/assets/js/packages/elementor-mcp-common/elementor-mcp-common.min.js
+0 20 0 675185 0 0
+/wp-includes/js/dist/hooks.min.js
+0 20 0 37200 0 0
+/wp-json/wp/v2/posts
+0 13 0 186 9 8
+/wp-content/uploads/2026/11/archen-38-straight.jpg
+0 3 0 354828 0 0
+/wp-includes/js/dist/keycodes.min.js
+0 1 0 1581 0 0
+/wp-json/wc/v3/products/488/variations
+0 2 0 2182 0 0
+/wp-content/plugins/woocommerce/assets/js/jquery-tiptip/jquery.tipTip.min.js
+0 5 0 1238 0 0
+/wp-includes/js/tinymce/plugins/media/plugin.min.js
+0 4 0 23700 0 0
+/wp-includes/js/dist/commands.min.js
+0 1 0 19905 0 0
+/wp-content/plugins/elementor/assets/css/modules/ai/layout-preview.min.css
+0 4 0 1116 0 0
+/wp-content/plugins/elementor-pro/assets/css/widget-lottie-rtl.min.css
+0 1 0 240 0 0
+/wp-admin/js/site-health.min.js
+0 4 0 9044 0 0
+/wp-content/uploads/2026/11/archen-81-300x300.jpg
+0 2 0 34332 0 0
+/wp-content/plugins/elementor-pro/assets/css/widget-call-to-action-rtl.min.css
+0 1 0 1386 0 0
+/wp-admin/js/edit-comments.min.js
+0 4 0 20780 0 0
+/wp-json/wc/v3/products/373
+0 1 0 3469 0 0
+/wp-includes/js/backbone.min.js
+0 19 0 153007 0 0
+/wp-content/uploads/2026/12/dining6-fabric-mask.png
+0 4 0 68390 0 0
+/wp-content/uploads/2026/11/archen-33-150x150.jpg
+0 3 0 16149 0 0
+/wp-includes/js/imgareaselect/jquery.imgareaselect.min.js
+0 1 0 3719 0 0
+/wp-content/uploads/2026/11/archen-51-300x200.jpg
+0 2 0 30122 0 0
+/wp-admin/js/widgets/media-widgets.min.js
+0 1 0 4672 0 0
+/wp-content/plugins/elementor/assets/js/chunks/container-grid-container.min.js
+0 4 0 10852 0 0
+/wp-content/plugins/elementor/assets/js/app-loader.min.js
+0 44 0 182826 0 0
+/wp-content/uploads/2026/12/iran4-wood-mask.png
+0 1 0 102398 0 0
+/wp-includes/js/tinymce/plugins/wordpress/plugin.min.js
+0 4 0 24580 0 0
+/wp-content/uploads/2026/11/archen-78-150x150.jpg
+0 2 0 13016 0 0
+/wp-includes/css/dist/block-library/style-rtl.min.css
+0 17 0 315008 0 0
+/wp-admin/media-new.php
+0 42 0 3947820 0 0
+/wp-content/plugins/elementor/assets/css/frontend.min.css
+0 41 0 156471 0 0
+/wp-includes/js/tinymce/plugins/wpdialogs/plugin.min.js
+0 4 0 2540 0 0
+/wp-content/plugins/elementor/assets/js/chunks/text-editor.min.js
+0 3 0 21798 0 0
+/wp-content/uploads/elementor/css/post-655.css
+0 3 0 2208 0 0
+/wp-content/plugins/elementor/assets/js/youtube-handler.min.js
+0 4 0 955 0 0
+/wp-admin/js/media.min.js
+0 2 0 2154 0 0
+/wp-content/plugins/elementor-pro/assets/css/preview.min.css
+0 1 0 1421 0 0
+/wp-content/uploads/2026/11/archen-28-straight-200x300.jpg
+0 2 0 18270 0 0
+/wp-content/plugins/elementor-pro/assets/css/widget-woocommerce-purchase-summary-rtl.min.css
+0 1 0 1703 0 0
+/wp-content/plugins/elementor/assets/css/widget-link-in-bio-var-7-rtl.min.css
+0 4 0 431 0 0
+/wp-content/plugins/elementor/assets/lib/animations/styles/e-animation-push.min.css
+0 4 0 161 0 0
+/wp-content/uploads/2026/11/archen-102-straight.jpg
+0 2 0 325138 0 0
+/wp-admin/js/application-passwords.min.js
+0 1 0 1111 0 0
+/wp-includes/js/dist/is-shallow-equal.min.js
+0 1 0 596 0 0
+/wp-content/uploads/2026/11/archen-1-300x200.jpg
+0 3 0 36288 0 0
+/wp-content/uploads/2026/11/archen-68-straight.jpg
+0 2 0 460982 0 0
+/wp-content/uploads/2026/11/archen-74-300x200.jpg
+0 2 0 26326 0 0
+/wp-includes/js/wp-embed.min.js
+0 5 0 3470 0 0
+/wp-content/plugins/elementor/assets/css/widget-image-rtl.min.css
+0 4 0 214 0 0
+/wp-content/uploads/2026/11/archen-85-300x200.jpg
+0 2 0 21966 0 0
+/wp-content/plugins/woocommerce/assets/client/admin/wp-admin-scripts/command-palette.js
+0 5 0 1719 0 0
+/wp-includes/js/tinymce/plugins/colorpicker/plugin.min.js
+0 4 0 2624 0 0
+/wp-includes/js/dist/autop.min.js
+0 1 0 2188 0 0
+/wp-includes/js/tinymce/plugins/wpeditimage/plugin.min.js
+0 4 0 17576 0 0
+/wp-content/uploads/2026/11/archen-61-300x200.jpg
+0 2 0 22734 0 0
+/wp-content/plugins/woocommerce/assets/js/jquery-flot/jquery.flot.min.js
+0 4 0 49380 0 0
+/wp-content/plugins/elementor/assets/css/widget-accordion-rtl.min.css
+0 4 0 422 0 0
+/wp-content/plugins/elementor/assets/lib/animations/styles/e-animation-buzz.min.css
+0 4 0 180 0 0
+/wp-content/uploads/2026/10/sofa-green.jpg
+0 6 0 321300 0 0
+/wp-content/plugins/elementor/assets/js/packages/editor-interactions/editor-interactions.min.js
+0 4 0 14234 0 0
+/wp-content/uploads/2026/11/archen-67-straight.jpg
+0 2 0 481028 0 0
+/wp-content/uploads/2026/12/dining-iran-fabric-mask.png
+0 2 0 132902 0 0
+/wp-content/plugins/elementor-pro/assets/js/packages/editor-variables-extended/editor-variables-extended.min.js
+0 1 0 4270 0 0
+/wp-content/plugins/elementor/assets/lib/animations/styles/jello.min.css
+0 4 0 203 0 0
+/wp-json/elementor/v1/global-widget/templates
+0 9 0 198 0 0
+/wp-content/uploads/2026/11/archen-90-straight.jpg
+0 2 0 483548 0 0
+/wp-includes/js/wp-emoji-release.min.js
+0 17 0 93245 0 0
+/wp-content/plugins/elementor/assets/lib/animations/styles/e-animation-grow.min.css
+0 4 0 198 0 0
+/wp-content/uploads/2026/11/archen-82-straight.jpg
+0 5 0 943600 0 0
+/wp-includes/js/wp-backbone.min.js
+0 1 0 1178 0 0
+/wp-content/uploads/2026/11/archen-74-straight.jpg
+0 7 0 1108555 0 0
+/wp-content/plugins/elementor-pro/assets/js/packages/editor-canvas-extended/editor-canvas-extended.min.js
+0 1 0 645 0 0
+/wp-json/elementor/v1/kit-elements-defaults
+0 9 0 198 0 0
+/wp-json/wc/v3/products/536
+0 2 0 6238 0 0
+/wp-includes/js/wp-api.min.js
+0 5 0 20715 0 0
+/wp-includes/js/jquery/ui/datepicker.min.js
+0 3 0 32931 0 0
+/wp-content/plugins/elementor-pro/assets//lib/instant-page/instant-page.min.js
+0 1 0 1177 0 0
+/wp-content/plugins/elementor-pro/assets/lib/sticky/jquery.sticky.min.js
+0 1 0 1544 0 0
+/wp-content/plugins/elementor/assets/lib/animations/styles/e-animation-bounce-out.min.css
+0 4 0 253 0 0
+/wp-content/uploads/2026/11/archen-71-1024x683.jpg
+0 9 0 785322 0 0
+/wp-content/uploads/2026/11/archen-6-300x200.jpg
+0 2 0 22682 0 0
+/wp-content/uploads/2026/11/archen-sw-lina-03-150x150.webp
+0 7 0 58608 0 0
+/wp-content/uploads/2026/11/archen-61-1024x683.jpg
+0 1 0 87025 0 0
+/wp-content/plugins/woocommerce/assets/client/admin/wp-admin-scripts/woo-purchase-subscription.js
+0 2 0 984 0 0
+/wp-content/plugins/elementor/assets/js/background-video-handler.min.js
+0 4 0 1130 0 0
+/wp-content/plugins/elementor/assets/lib/pickr/pickr.min.js
+0 4 0 8224 0 0
+/wp-content/uploads/2026/11/ال-بنتلی.png
+0 2 0 1733922 0 0
+/wp-content/plugins/elementor/assets/js/packages/editor-controls/editor-controls.min.js
+0 4 0 239871 0 0
+/wp-content/plugins/elementor/assets/js/chunks/container-shapes.min.js
+0 4 0 7407 0 0
+/wp-content/plugins/woocommerce/assets/js/admin/meta-boxes.min.js
+0 4 0 3114 0 0
+/wp-includes/images/spinner.gif
+0 2 0 7312 0 0
+/wp-content/uploads/2026/11/archen-sw-padova-3-150x150.webp
+0 16 0 113652 0 0
+/wp-content/uploads/2026/11/archen-sw-wood-2012-150x150.webp
+0 22 0 64106 0 0
+/wp-content/plugins/elementor/assets/lib/animations/styles/fadeIn.min.css
+0 4 0 77 0 0
+/wp-content/uploads/2026/12/paniz-wood-mask.png
+0 3 0 204897 0 0
+/wp-content/plugins/elementor/assets/js/styleguide-app-initiator.min.js
+0 4 0 21241 0 0
+/wp-includes/js/dist/element.min.js
+0 1 0 5220 0 0
+/wp-includes/js/mediaelement/wp-mediaelement.min.js
+0 1 0 538 0 0
+/wp-includes/js/dist/blob.min.js
+0 1 0 654 0 0
+/wp-content/plugins/elementor/assets/js/packages/editor/editor.min.js
+0 4 0 1173 0 0
+/wp-content/uploads/2026/11/archen-sw-ronak-10-150x150.webp
+0 9 0 74112 0 0
+/wp-content/plugins/woocommerce/assets/js/admin/wc-brands-enhanced-select.min.js
+0 5 0 3265 0 0
+/wp-content/plugins/elementor-pro/assets/css/widget-woocommerce-product-additional-information-rtl.min.css
+0 1 0 153 0 0
+/wp-content/plugins/woocommerce/assets/js/admin/backbone-modal.min.js
+0 4 0 3450 0 0
+/wp-content/uploads/2026/11/archen-73-1024x683.jpg
+0 4 0 485132 0 0
+/wp-content/uploads/2026/11/archen-35-300x200.jpg
+0 2 0 18416 0 0
+/wp-content/plugins/elementor/assets/js/editor-one-admin.min.js
+0 2 0 218 0 0
+/wp-includes/js/thickbox/loadingAnimation.gif
+0 1 0 15238 0 0
+/wp-includes/js/dist/theme.min.js
+0 1 0 22659 0 0
+/wp-content/uploads/2026/12/dining8-wood-mask.png
+0 2 0 219726 0 0
+/wp-content/plugins/elementor-pro/assets/css/conditionals/popup.min.css
+0 1 0 420 0 0
+/wp-content/plugins/elementor-pro/assets/js/packages/editor-editing-panel-extended/editor-editing-panel-extended.min.js
+0 1 0 2759 0 0
+/wp-content/plugins/woocommerce/assets/client/admin/app/
+0 2 0 152370 0 0
+/wp-content/plugins/elementor-pro/assets/css/widget-post-info-rtl.min.css
+0 1 0 200 0 0
+/wp-content/uploads/2026/11/archen-37-300x200.jpg
+0 2 0 21152 0 0
+/wp-content/uploads/2026/11/archen-76-straight.jpg
+0 7 0 1296640 0 0
+/wp-content/uploads/2026/11/archen-79-300x200.jpg
+0 2 0 26396 0 0
+/wp-includes/js/dist/preferences.min.js
+0 1 0 3346 0 0
+/wp-includes/js/quicktags.min.js
+0 4 0 14040 0 0
+/wp-includes/js/dist/dom-ready.min.js
+0 1 0 498 0 0
+/wp-content/uploads/2026/11/rojan-wood-mask3.png
+0 2 0 177110 0 0
+/wp-content/plugins/elementor/assets/lib/animations/styles/rollIn.min.css
+0 4 0 149 0 0
+/wp-content/uploads/2026/11/archen-sw-lina-04-150x150.webp
+0 7 0 59328 0 0
+/wp-content/plugins/elementor-pro/assets/css/conditionals/ribbon.min.css
+0 1 0 316 0 0
+/wp-content/plugins/elementor-pro/assets/js/editor-interactions-pro.min.js
+0 1 0 3663 0 0
+/wp-content/plugins/elementor-pro/assets/css/widget-loop-grid-rtl.min.css
+0 1 0 1313 0 0
+/wp-content/uploads/2026/11/archen-99-300x200.jpg
+0 2 0 20632 0 0
+/wp-includes/js/hoverintent-js.min.js
+0 18 0 12924 0 0
+/wp-includes/js/dist/block-editor.min.js
+0 2 0 430221 0 0
+/wp-content/plugins/elementor/assets/lib/font-awesome/js/brands.js
+0 1 0 2327 0 0
+/wp-content/uploads/2026/11/archen-36-150x150.jpg
+0 1 0 5774 0 0
+/wp-content/uploads/2026/11/archen-62-1024x683.jpg
+0 1 0 95741 0 0
+/wp-content/uploads/2026/11/archen-29-300x200.jpg
+0 2 0 16834 0 0
+/wp-includes/js/api-request.min.js
+0 19 0 11210 0 0
+/wp-content/plugins/elementor/assets/css/widget-rating-rtl.min.css
+0 4 0 400 0 0
+/wp-admin/css/widgets-rtl.min.css
+0 1 0 3423 0 0
+/wp-content/uploads/2026/11/archen-6-1024x683.jpg
+0 1 0 96905 0 0
+/wp-includes/js/jquery/jquery.ui.touch-punch.js
+0 1 0 585 0 0
+/wp-content/plugins/elementor-pro/assets/js/packages/editor-components-extended/editor-components-extended.min.js
+0 1 0 30805 0 0
+/wp-content/uploads/elementor/css/post-90.css
+0 27 0 9044 0 0
+/wp-content/plugins/elementor/assets/js/frontend.min.js
+0 39 0 406686 0 0
+/wp-content/uploads/2026/10/armchair-yellow.jpg
+0 2 0 105038 0 0
+/wp-content/uploads/2026/11/archen-sw-lina-12-150x150.webp
+0 7 0 51252 0 0
+/wp-includes/js/dist/url.min.js
+0 1 0 3947 0 0
+/wp-admin/js/user-profile.min.js
+0 1 0 3112 0 0
+/wp-content/uploads/2026/11/archen-8-1024x683.jpg
+0 1 0 104978 0 0
+/wp-includes/js/autosave.min.js
+0 4 0 9188 0 0
+/wp-content/uploads/2026/11/archen-91-1024x683.jpg
+0 3 0 271944 0 0
+/wp-content/plugins/woocommerce/assets/client/admin/remote-logging/
+0 3 0 0 0 0
+/wp-content/plugins/woocommerce/assets/js/admin/wc-status-widget-async.min.js
+0 4 0 1224 0 0
+/wp-content/plugins/woocommerce/assets/client/admin/chunks/store-alerts.style-rtl.css
+0 3 0 0 0 0
+/wp-includes/js/media-grid.min.js
+0 1 0 4004 0 0
+/wp-admin/js/media-upload.min.js
+0 4 0 2452 0 0
+/wp-content/uploads/2026/11/archen-31-300x200.jpg
+0 2 0 25604 0 0
+/wp-content/plugins/elementor/assets/lib/e-gallery/css/e-gallery.min.css
+0 4 0 846 0 0
+/wp-content/themes/archen/assets/fonts.css
+0 1 0 167 0 0
+/wp-includes/js/jquery/jquery.min.js
+0 19 0 582027 0 0
+/wp-content/uploads/2026/11/archen-87-300x200.jpg
+0 2 0 26582 0 0
+/wp-admin/js/widgets/text-widgets.min.js
+0 1 0 2031 0 0
+/wp-content/uploads/2026/12/archen-iran-main.jpg
+0 18 0 2853940 0 0
+/wp-includes/js/tinymce/plugins/textcolor/plugin.min.js
+0 4 0 7804 0 0
+/wp-content/uploads/2026/11/archen-75-straight.jpg
+0 7 0 1094985 0 0
+/wp-content/uploads/2026/11/archen-2-1-300x200.jpg
+0 2 0 22492 0 0
+/wp-includes/js/wplink.min.js
+0 6 0 23436 0 0
+/wp-content/uploads/2026/11/archen-61-150x150.jpg
+0 1 0 5145 0 0
+/wp-content/uploads/2026/11/archen-97-300x200.jpg
+0 2 0 22168 0 0
+/wp-content/plugins/elementor-pro/assets/css/widget-carousel-module-base-rtl.min.css
+0 1 0 679 0 0
+/wp-content/uploads/2026/12/iran-wood-mask2.png
+0 4 0 104048 0 0
+/wp-content/plugins/elementor/assets/js/editor.min.js
+0 4 0 271403 0 0
+/wp-content/uploads/2026/11/مبل-ال-روژان.png
+0 2 0 3102618 0 0
+/wp-includes/js/tinymce/plugins/wplink/plugin.min.js
+0 4 0 13584 0 0
+/wp-content/plugins/elementor/assets/js/editor-document.min.js
+0 4 0 5015 0 0
+/wp-content/plugins/elementor-pro/assets/css/widget-nested-carousel-rtl.min.css
+0 1 0 1486 0 0
+/wp-content/plugins/woocommerce/assets/client/admin/customer-effort-score/
+0 3 0 0 0 0
+/wp-content/uploads/2026/10/sofa-blue.jpg
+0 1 0 61101 0 0
+/wp-content/plugins/elementor-pro/assets/js/atomic-form-editor.min.js
+0 1 0 1160 0 0
+/wp-content/plugins/elementor/assets/js/packages/editor-embedded-documents-manager/editor-embedded-documents-manager.min.js
+0 4 0 1481 0 0
+/wp-content/uploads/2026/11/archen-home-hero.jpg
+0 6 0 490380 0 0
+/wp-content/plugins/elementor-pro/assets/css/modules/sticky.min.css
+0 1 0 162 0 0
+/wp-content/plugins/woocommerce/assets/images/product_data/no-variation-background-image.svg
+0 4 0 1536 0 0
+/wp-includes/js/dist/upload-media.min.js
+0 2 0 16495 0 0
+/wp-content/plugins/elementor/assets/lib/backbone/backbone.radio.min.js
+0 42 0 31440 0 0
+/
+0 137 0 3742966 31 6
+/wp-includes/js/utils.min.js
+0 1 0 819 0 0
+/wp-includes/js/tinymce/plugins/wpautoresize/plugin.min.js
+0 4 0 3584 0 0
+/wp-content/plugins/woocommerce/assets/client/admin/number/
+0 3 0 0 0 0
+/wp-content/uploads/2026/11/archen-76-300x200.jpg
+0 2 0 27414 0 0
+/wp-content/plugins/elementor/assets/js/packages/editor-ui/editor-ui.min.js
+0 4 0 14886 0 0
+/wp-content/uploads/2026/11/archen-86-1024x683.jpg
+0 3 0 269430 0 0
+/wp-content/uploads/2026/11/archen-2-300x200.jpg
+0 2 0 24530 0 0
+/wp-content/plugins/elementor/assets/lib/jquery-numerator/jquery-numerator.min.js
+0 4 0 738 0 0
+/wp-content/plugins/woocommerce/assets/js/sourcebuster/sourcebuster.min.js
+0 23 0 95980 0 0
+/wp-content/uploads/2026/11/archen-30-300x300.jpg
+0 3 0 42807 0 0
+/wp-content/plugins/elementor/assets/lib/backbone/backbone.marionette.min.js
+0 42 0 232520 0 0
+/wp-content/plugins/elementor/assets/js/locales/elementor-one-assets/en/common.json
+0 4 0 634 0 0
+/wp-content/uploads/2026/11/archen-60-straight.jpg
+0 2 0 520506 0 0
+/wp-content/uploads/2026/12/9e13d5bb-419d-47ca-9314-5d849bec6986.png
+0 2 0 2813500 0 0
+/wp-content/uploads/2026/11/archen-79-300x300.jpg
+0 2 0 33388 0 0
+/wp-content/uploads/2026/11/archen-sw-padova-21-150x150.webp
+0 16 0 133952 0 0
+/wp-admin/js/svg-painter.js
+0 1 0 1224 0 0
+/wp-includes/js/dist/deprecated.min.js
+0 1 0 763 0 0
+/wp-content/uploads/2026/12/iran-wood-mask11.png
+0 2 0 61160 0 0
+/wp-content/plugins/woocommerce/assets/images/icons/info.svg
+0 4 0 1588 0 0
+/wp-content/plugins/elementor-pro/assets/css/widget-loop-common-rtl.min.css
+0 1 0 207 0 0
+/wp-content/plugins/woocommerce/assets/client/admin/wp-admin-scripts/wcsettings-deprecation.js
+0 3 0 0 0 0
+/wp-content/uploads/2026/11/archen-sw-wood-2013-150x150.webp
+0 22 0 50084 0 0
+/wp-content/uploads/2026/11/archen-42-straight.jpg
+0 5 0 517235 0 0
+/wp-content/uploads/2026/11/archen-sw-lina-15-150x150.webp
+0 7 0 52716 0 0
+/wp-admin/js/iris.min.js
+0 1 0 8090 0 0
+/wp-content/plugins/elementor/assets/js/packages/env/env.min.js
+0 4 0 909 0 0
+/wp-content/uploads/2026/11/archen-73-scaled.jpg
+0 15 0 7042637 0 0
+/wp-content/plugins/elementor/assets/js/import-export-admin.min.js
+0 18 0 9570 0 0
+/wp-content/uploads/2026/11/archen-36-300x200.jpg
+0 2 0 27562 0 0
+/wp-includes/js/tinymce/plugins/charmap/plugin.min.js
+0 4 0 13000 0 0
+/wp-content/plugins/elementor/vendor/elementor/wp-one-package/assets/build/common.css
+0 13 0 1989 0 0
+/wp-content/plugins/woocommerce/assets/client/admin/embed/style-rtl.css
+0 3 0 0 0 0
+/wp-content/uploads/2026/11/archen-14-straight-1-200x300.jpg
+0 2 0 23668 0 0
+/wp-content/plugins/elementor/assets/js/locales/elementor-one-assets/en/assets-whatsnew.json
+0 4 0 6300 0 0
+/wp-content/uploads/2026/11/rojan-fabric-mask2.png
+0 2 0 165488 0 0
+/wp-content/plugins/woocommerce/assets/client/admin/chunks/store-alerts.js
+0 3 0 0 0 0
+/wp-includes/js/dist/undo-manager.min.js
+0 1 0 942 0 0
+/wp-content/uploads/2026/11/archen-65-straight.jpg
+0 2 0 490278 0 0
+/wp-content/uploads/2026/11/archen-1-768x512.jpg
+0 7 0 348804 0 0
+/wp-content/plugins/woocommerce/assets/css/photoswipe/default-skin/default-skin.min.css
+0 19 0 29535 0 0
+/wp-content/uploads/2026/11/archen-88-300x200.jpg
+0 2 0 27934 0 0
+/wp-json/elementor/v1/global-classes/usage
+0 10 0 380 0 0
+/wp-content/uploads/2026/11/archen-33-768x512.jpg
+0 5 0 218588 0 0
+/wp-content/plugins/elementor-pro/assets/css/widget-reviews-rtl.min.css
+0 1 0 1181 0 0
+/wp-content/uploads/2026/11/archen-26-straight-200x300.jpg
+0 2 0 17192 0 0
+/wp-json/elementor-one/v1/settings
+0 2 0 466 0 0
+/wp-content/plugins/elementor/assets/js/editor-v4-opt-in-alphachip.min.js
+0 4 0 2977 0 0
+/wp-admin/js/widgets/media-video-widget.min.js
+0 1 0 1160 0 0
+/wp-content/plugins/elementor-pro/assets/css/widget-woocommerce-product-add-to-cart-rtl.min.css
+0 16 0 37200 0 0
+/wp-content/plugins/elementor-pro/assets/css/widget-search-rtl.min.css
+0 1 0 2126 0 0
+/wp-content/plugins/elementor/assets/css/widget-heading-rtl.min.css
+0 31 0 3200 0 0
+/wp-content/plugins/elementor/assets/lib/animations/styles/e-animation-skew-backward.min.css
+0 4 0 142 0 0
+/wp-content/plugins/elementor/assets/js/background-video-preview-handler.min.js
+0 4 0 1246 0 0
+/wp-content/plugins/elementor/assets/css/widget-menu-anchor-rtl.min.css
+0 4 0 69 0 0
+/wp-content/plugins/woocommerce/assets/js/admin/wc-enhanced-select.min.js
+0 5 0 2218 0 0
+/wp-content/uploads/2026/11/archen-65-300x200.jpg
+0 2 0 25460 0 0
+/wp-content/uploads/2026/11/archen-12-300x200.jpg
+0 2 0 26056 0 0
+/wp-content/plugins/elementor/assets/js/packages/editor-notifications/editor-notifications.min.js
+0 4 0 10915 0 0
+/wp-content/plugins/elementor/assets/lib/animations/styles/fadeInDown.min.css
+0 4 0 137 0 0
+/wp-content/uploads/2026/12/iran-wood-mask9.png
+0 2 0 67716 0 0
+/wp-content/plugins/elementor/assets/css/widget-link-in-bio-var-2-rtl.min.css
+0 4 0 241 0 0
+/wp-content/uploads/2026/11/archen-40-768x512.jpg
+0 6 0 309135 0 0
+/wp-content/uploads/2026/11/archen-sw-ronak-4-150x150.webp
+0 12 0 120408 0 0
+/wp-includes/js/dist/keyboard-shortcuts.min.js
+0 1 0 1636 0 0
+/wp-content/uploads/2026/11/archen-70-300x200.jpg
+0 2 0 28958 0 0
+/wp-content/uploads/2026/11/archen-14-300x200.jpg
+0 2 0 23908 0 0
+/wp-content/plugins/woocommerce/assets/js/frontend/checkout.min.js
+0 1 0 5605 0 0
+/wp-content/plugins/elementor/assets/css/widget-google_maps-rtl.min.css
+0 4 0 138 0 0
+/wp-content/plugins/elementor/assets/js/packages/store/store.min.js
+0 4 0 1166 0 0
+/wp-includes/js/dist/compose.min.js
+0 1 0 11607 0 0
+/wp-content/plugins/elementor-pro/assets/css/widget-gallery-rtl.min.css
+0 1 0 1117 0 0
+/wp-content/plugins/elementor/assets/js/packages/wp-media/wp-media.min.js
+0 4 0 2051 0 0
+/wp-content/plugins/elementor/assets/css/modules/editor-one/sidebar-navigation.min.css
+0 2 0 683 0 0
+/wp-includes/js/admin-bar.min.js
+0 18 0 24426 0 0
+/wp-includes/js/jquery/jquery.color.min.js
+0 3 0 8181 0 0
+/wp-content/plugins/elementor/assets/lib/dialog/dialog.min.js
+0 52 0 90936 0 0
+/wp-content/plugins/elementor/assets/js/packages/editor-styles-repository/editor-styles-repository.min.js
+0 4 0 2777 0 0
+/hello-world/
+0 1 0 20879 0 0
+/wp-content/uploads/2026/11/archen-sw-lina-20-150x150.webp
+0 7 0 55476 0 0
+/wp-content/plugins/elementor/assets/js/packages/editor-styles/editor-styles.min.js
+0 4 0 1097 0 0
+/wp-content/uploads/2026/11/archen-93-300x200.jpg
+0 2 0 26640 0 0
+/wp-content/plugins/elementor/assets/js/packages/elementor-capabilities-mcp/elementor-capabilities-mcp.min.js
+0 20 0 23060 0 0
+/wp-content/plugins/elementor/assets/lib/animations/styles/e-animation-wobble-skew.min.css
+0 4 0 203 0 0
+/wp-content/plugins/elementor/assets/js/container-converter.min.js
+0 4 0 3977 0 0
+/wp-content/uploads/2026/12/iran-wood-mask4.png
+0 2 0 90690 0 0
+/wp-content/plugins/elementor/assets/lib/animations/styles/e-animation-wobble-vertical.min.css
+0 4 0 210 0 0
+/wp-json/wp/v2/posts/1
+0 1 0 968 0 0
+/wp-content/plugins/elementor/assets/js/web-cli.min.js
+0 44 0 499947 0 0
+/wp-content/plugins/woocommerce/assets/js/round/round.min.js
+0 4 0 690 0 0
+/wp-content/plugins/woocommerce/assets/js/frontend/order-attribution.min.js
+0 23 0 23700 0 0
+/wp-json/wc/v3/products/461/variations
+0 2 0 2178 0 0
+/wp-content/uploads/2026/11/archen-69-300x200.jpg
+0 2 0 28898 0 0
+/wp-includes/js/dist/shortcode.min.js
+0 1 0 1597 0 0
+/wp-content/plugins/elementor/assets/css/widget-floating-bars-var-2-rtl.min.css
+0 4 0 944 0 0
+/wp-content/plugins/elementor/assets/lib/font-awesome/js/solid.js
+0 1 0 4477 0 0
+/wp-includes/js/tinymce/plugins/wpview/plugin.min.js
+0 4 0 4920 0 0
+/wp-content/uploads/2026/11/archen-77-300x200.jpg
+0 2 0 26572 0 0
+/wp-content/uploads/2026/11/archen-84-scaled.jpg
+0 6 0 2599422 0 0
+/wp-content/plugins/woocommerce/assets/images/task_list/payment-illustration.svg
+0 4 0 2480 0 0
+/wp-content/uploads/2026/11/archen-57-768x512.jpg
+0 9 0 448896 0 0
+/wp-admin/js/password-strength-meter.min.js
+0 1 0 621 0 0
+/wp-content/plugins/elementor-pro/assets/js/packages/editor-notes/editor-notes.min.js
+0 1 0 594 0 0
+/wp-includes/js/dist/escape-html.min.js
+0 1 0 613 0 0
+/wp-json/wp/v2/categories
+0 2 0 44 0 0
+/wp-content/plugins/elementor/assets/css/widget-contact-buttons-var-7-rtl.min.css
+0 4 0 472 0 0
+/wp-content/uploads/2026/11/archen-27-300x200.jpg
+0 2 0 18708 0 0
+/wp-content/uploads/2026/11/archen-111-straight.jpg
+0 5 0 612236 0 0
+/wp-content/uploads/2026/11/archen-60-300x200.jpg
+0 2 0 26966 0 0
+/wp-content/uploads/2026/11/archen-86-300x300.jpg
+0 2 0 29584 0 0
+/wp-content/uploads/2026/11/archen-46-300x200.jpg
+0 2 0 24996 0 0
+/wp-content/plugins/elementor/assets/css/widget-image-box-rtl.min.css
+0 4 0 370 0 0
+/wp-content/plugins/elementor/assets/lib/animations/styles/bounceIn.min.css
+0 4 0 206 0 0
+/wp-content/plugins/elementor/assets/lib/animations/styles/e-animation-wobble-top.min.css
+0 4 0 218 0 0
+/wp-content/plugins/elementor/assets/css/editor-one-elements.min.css
+0 2 0 742 0 0
+/wp-content/plugins/elementor/assets/js/atomic-widgets-form-handler.min.js
+0 4 0 39822 0 0
+/wp-content/plugins/woocommerce/assets/js/js-cookie/js.cookie.min.js
+0 22 0 14994 0 0
+/wp-includes/js/plupload/moxie.min.js
+0 1 0 27668 0 0
+/wp-content/uploads/elementor/css/post-646.css
+0 3 0 3924 0 0
+/wp-content/themes/archen/assets/fonts/Vazirmatn-FD-ExtraBold.woff2
+0 21 0 992560 0 0
+/wp-content/uploads/2026/11/archen-sw-ronak-12-150x150.webp
+0 9 0 84176 0 0
+/wp-content/uploads/2026/12/dining2-wood-mask.png
+0 1 0 98423 0 0
+/wp-content/plugins/elementor/assets/css/widget-text-editor-rtl.min.css
+0 4 0 248 0 0
+/wp-content/plugins/elementor/assets/lib/swiper/v8/swiper.min.js
+0 4 0 40077 0 0
+/wp-content/plugins/elementor/assets/lib/e-gallery/js/e-gallery.min.js
+0 4 0 4637 0 0
+/wp-content/plugins/elementor/assets/lib/animations/styles/e-animation-skew-forward.min.css
+0 4 0 142 0 0
+/wp-includes/js/jquery/ui/autocomplete.min.js
+0 1 0 2827 0 0
+/wp-content/uploads/2026/12/iran-wood-mask3.png
+0 1 0 53736 0 0
+/wp-content/plugins/woocommerce/assets/client/admin/wp-admin-scripts/variable-product-tour.js
+0 4 0 5064 0 0
+/wp-json/elementor/v1/site-navigation/recent-posts
+0 9 0 3574 0 0
+/wp-content/uploads/2026/11/archen-47-150x150.jpg
+0 3 0 14976 0 0
+/wp-content/plugins/elementor/assets/js/packages/ui/ui.min.js
+0 13 0 1408805 0 0
+/wp-content/uploads/2026/11/archen-40-1024x683.jpg
+0 5 0 368586 0 0
+/wp-content/uploads/2026/11/archen-87-768x512.jpg
+0 5 0 309855 0 0
+/wp-content/plugins/elementor/vendor/elementor/wp-one-package/assets/build/common.js
+0 13 0 561 0 0
+/wp-json/elementor/v1/global-classes
+0 40 0 1440 0 0
+/wp-content/plugins/elementor-pro/assets/js/packages/editor-interactions-extended/editor-interactions-extended.min.js
+0 1 0 10598 0 0
+/wp-content/plugins/elementor/assets/lib/animations/styles/slideInDown.min.css
+0 4 0 153 0 0
+/wp-admin/profile.php
+0 10 0 1274851 0 0
+/wp-includes/js/dist/rich-text.min.js
+0 1 0 14930 0 0
+/wp-content/plugins/elementor/assets/js/packages/editor-elements/editor-elements.min.js
+0 4 0 7858 0 0
+/wp-content/plugins/elementor/assets/lib/animations/styles/rotateInUpRight.min.css
+0 4 0 212 0 0
+/wp-content/uploads/2026/11/archen-sw-lina-10-150x150.webp
+0 7 0 47868 0 0
+/wp-content/themes/archen/assets/fonts/Vazirmatn-FD-Bold.woff2
+0 21 0 997360 0 0
+/wp-content/uploads/2026/12/classic-wood-mask.png
+0 4 0 164066 0 0
+/wp-content/uploads/2026/11/archen-18-300x200.jpg
+0 2 0 23184 0 0
+/wp-content/uploads/2026/11/archen-83-300x200.jpg
+0 2 0 22858 0 0
+/wp-content/plugins/woocommerce/assets/css/woocommerce-layout-rtl.css
+0 22 0 66728 0 0
+/wp-content/uploads/2026/11/archen-51-straight.jpg
+0 2 0 451818 0 0
+/wp-content/plugins/elementor-pro/assets/css/widget-blockquote-rtl.min.css
+0 1 0 1126 0 0
+/wp-content/plugins/woocommerce/assets/css/woocommerce-smallscreen-rtl.css
+0 23 0 27075 0 0
+/wp-content/plugins/elementor/assets/js/editor-modules.min.js
+0 4 0 12884 0 0
+/wp-content/plugins/elementor/assets/css/widget-progress-rtl.min.css
+0 4 0 404 0 0
+/wp-content/plugins/elementor/assets/lib/animations/styles/swing.min.css
+0 4 0 252 0 0
+/wp-content/uploads/2026/11/archen-11-768x512.jpg
+0 8 0 346182 0 0
+/wp-content/plugins/elementor/assets/js/agents-dashboard-widget.min.js
+0 4 0 3840 0 0
+/wp-content/themes/archen/style.css
+0 20 0 5909 0 0
+/wp-content/plugins/elementor/assets/js/packages/editor-responsive/editor-responsive.min.js
+0 4 0 1298 0 0
+/wp-admin/async-upload.php
+0 55 0 30039 0 0
+/wp-content/uploads/2026/10/armchair-white.jpg
+0 1 0 32160 0 0
+/wp-content/plugins/elementor/assets/js/editor-one-menu.min.js
+0 18 0 32405 0 0
+/wp-content/plugins/elementor-pro/assets/css/widget-nav-menu-rtl.min.css
+0 1 0 3500 0 0
+/wp-includes/js/plupload/wp-plupload.min.js
+0 1 0 2338 0 0
+/wp-content/plugins/archen-widgets/assets/aw-front.css
+0 58 0 214291 0 0
+/wp-content/plugins/elementor/assets/lib/animations/styles/zoomInRight.min.css
+0 4 0 194 0 0
+/wp-content/uploads/2026/11/archen-3-1-300x300.jpg
+0 3 0 34983 0 0
+/wp-content/plugins/elementor-pro/assets/css/widget-social-rtl.min.css
+0 1 0 171 0 0
+/wp-content/uploads/2026/11/archen-86-scaled.jpg
+0 1 94387042315920 491193 0 0
+/wp-content/uploads/2026/11/archen-80-scaled.jpg
+0 1 0 517585 0 0
+/wp-content/uploads/2026/11/archen-3-1024x683.jpg
+0 1 0 113250 0 0
+/wp-content/plugins/elementor/assets/js/packages/pro-setup-promotion/pro-setup-promotion.min.js
+0 4 0 6671 0 0
+/wp-content/plugins/elementor/assets/css/widget-link-in-bio-var-3-rtl.min.css
+0 4 0 200 0 0
+/wp-content/uploads/2026/11/archen-41-300x300.jpg
+0 3 0 45459 0 0
+/wp-content/plugins/elementor/assets/lib/animations/styles/fadeInLeft.min.css
+0 4 0 137 0 0
+/wp-content/uploads/2026/11/archen-47-300x300.jpg
+0 3 0 46341 0 0
+/wp-content/plugins/elementor/assets/css/modules/editor-one/top-bar.min.css
+0 2 0 437 0 0
+/sofa-care-tips/
+0 3 0 67194 0 0
+/wp-includes/js/mce-view.min.js
+0 1 0 3732 0 0
+/wp-content/plugins/elementor/assets/lib/jquery-hover-intent/jquery-hover-intent.min.js
+0 4 0 439 0 0
+/wp-content/plugins/elementor/assets/lib/animations/styles/zoomInUp.min.css
+0 4 0 192 0 0
+/wp-content/themes/archen/assets/reveal.js
+0 21 0 6340 0 0
+/wp-content/plugins/elementor/assets/js/packages/editor-global-classes/editor-global-classes.min.js
+0 4 0 25262 0 0
+/wp-content/plugins/elementor/assets/css/widget-image-gallery-rtl.min.css
+0 4 0 359 0 0
+/wp-content/plugins/elementor-pro/assets/css/widget-off-canvas-rtl.min.css
+0 1 0 803 0 0
+/wp-content/plugins/elementor-pro/assets/css/modules/motion-fx.min.css
+0 1 0 310 0 0
+/wp-cron.php
+0 598 0 0 0 0
+/wp-content/plugins/elementor/assets/lib/font-awesome/js/regular.js
+0 1 0 751 0 0
+/wp-content/uploads/2026/10/hero-living.jpg
+0 2 0 412244 0 0
+/wp-includes/js/tinymce/plugins/wpgallery/plugin.min.js
+0 4 0 2940 0 0
+/wp-content/uploads/2026/11/archen-58-straight.jpg
+0 2 0 366372 0 0
+/wp-content/plugins/woocommerce/assets/js/frontend/utils/custom-place-order-button.min.js
+0 1 0 922 0 0
+/wp-content/plugins/elementor/assets/images/logo-panel.svg
+0 4 0 2601 0 0
+/wp-content/plugins/elementor/assets/lib/animations/styles/rotateInUpLeft.min.css
+0 4 0 206 0 0
+/wp-content/plugins/elementor/assets/css/conditionals/shapes.min.css
+0 4 0 288 0 0
+/wp-includes/js/jquery/ui/menu.min.js
+0 1 0 3058 0 0
+/wp-includes/js/tinymce/plugins/wpemoji/plugin.min.js
+0 4 0 2924 0 0
+/wp-includes/js/tinymce/plugins/tabfocus/plugin.min.js
+0 4 0 3176 0 0
+/wp-content/uploads/2026/11/archen-sw-lina-08-150x150.webp
+0 7 0 47604 0 0
+/wp-content/plugins/elementor/assets/js/common.min.js
+0 44 0 2747346 0 0
+/wp-content/plugins/elementor/assets/lib/animations/styles/slideInRight.min.css
+0 4 0 155 0 0
+/wp-content/uploads/2026/11/archen-43-300x200.jpg
+0 2 0 21966 0 0
+/wp-includes/js/dist/primitives.min.js
+0 1 0 1033 0 0
+/wp-includes/js/dist/dom.min.js
+0 1 0 5117 0 0
+/wp-includes/js/dist/warning.min.js
+0 1 0 474 0 0
+/wp-content/uploads/2026/11/archen-40-300x200.jpg
+0 2 0 27010 0 0
+/wp-includes/js/mediaelement/mediaelementplayer-legacy.min.css
+0 1 0 2593 0 0
+/product/classic-bedroom/
+0 3 94387042316768 85931 0 1
+/wp-content/plugins/elementor-pro/assets/css/widget-countdown-rtl.min.css
+0 1 0 341 0 0
+/wp-content/uploads/2026/10/sofa-grey.jpg
+0 2 0 187268 0 0
+/wp-content/plugins/woocommerce/assets/js/dompurify/purify.min.js
+0 5 0 8595 0 0
+/wp-content/uploads/2026/11/archen-93-straight.jpg
+0 5 0 1398305 0 0
+/wp-content/plugins/elementor/assets/lib/animations/styles/fadeInRight.min.css
+0 4 0 139 0 0
+/wp-admin/admin-ajax.php
+0 788 0 9470087 0 0
+/wp-content/plugins/elementor/assets/lib/tipsy/tipsy.min.js
+0 4 0 1712 0 0
+/wp-includes/js/media-views.min.js
+0 1 0 26493 0 0
+/wp-content/uploads/2026/11/archen-sw-padova-17-150x150.webp
+0 16 0 118638 0 0
+/wp-content/plugins/woocommerce/assets/js/frontend/password-strength-meter.min.js
+0 1 0 841 0 0
+/wp-content/plugins/elementor-pro/assets/js/packages/editor-documents-extended/editor-documents-extended.min.js
+0 1 0 4546 0 0
+/wp-admin/js/image-edit.min.js
+0 1 0 4792 0 0
+/wp-content/uploads/2026/11/archen-98-300x200.jpg
+0 2 0 21362 0 0
+/wp-content/plugins/elementor/assets/lib/animations/styles/slideInLeft.min.css
+0 4 0 153 0 0
+/wp-content/plugins/woocommerce/assets/client/admin/embed/style.css
+0 3 0 0 0 0
+/wp-content/plugins/elementor/assets/lib/animations/styles/tada.min.css
+0 4 0 155 0 0
+/wp-content/uploads/2026/11/archen-112-1-300x200.jpg
+0 2 0 17340 0 0
+/wp-content/uploads/2026/11/archen-sw-padova-13-150x150.webp
+0 16 0 131612 0 0
+/wp-content/uploads/2026/11/archen-16-300x200.jpg
+0 2 0 27344 0 0
+/wp-content/themes/archen/assets/fonts/Vazirmatn-FD-Medium.woff2
+0 21 0 995680 0 0
+/wp-content/plugins/elementor/assets/js/packages/editor-v1-adapters/editor-v1-adapters.min.js
+0 4 0 3087 0 0
+/wp-content/plugins/elementor/assets/lib/animations/styles/bounceInLeft.min.css
+0 4 0 197 0 0
+/wp-content/uploads/2026/11/archen-sw-ronak-6-150x150.webp
+0 9 0 90064 0 0
+/wp-content/uploads/2026/11/archen-14-straight-200x300.jpg
+0 2 0 23668 0 0
+/wp-content/plugins/elementor-pro/assets/js/packages/editor-controls-extended/editor-controls-extended.min.js
+0 1 0 11195 0 0
+/wp-content/plugins/elementor/assets/lib/animations/styles/e-animation-wobble-to-top-right.min.css
+0 4 0 228 0 0
+/wp-json/wc/v3/products/488
+0 6 0 13535 0 0
+/wp-content/uploads/2026/11/archen-84-300x200.jpg
+0 2 0 16126 0 0
+/wp-content/plugins/elementor-pro/assets/css/widget-progress-tracker-rtl.min.css
+0 1 0 666 0 0
+/wp-content/plugins/woocommerce/assets/client/admin/admin-layout/
+0 3 0 0 0 0
+/wp-content/plugins/elementor/assets/js/chunks/handles-position.min.js
+0 4 0 893 0 0
+/wp-content/plugins/elementor/assets/js/dev-tools.min.js
+0 44 0 42756 0 0
+/wp-content/uploads/2026/11/archen-sw-lina-01-new-150x150.webp
+0 7 0 52296 0 0
+/about/
+0 4 0 109025 0 0
+/wp-content/uploads/2026/12/classic-wood-mask2.png
+0 3 94387042316480 86136 0 0
+/wp-includes/js/dist/data.min.js
+0 1 0 9776 0 0
+/wp-content/plugins/elementor-pro/assets/css/editor.min.css
+0 1 0 3028 0 0
+/wp-content/plugins/woocommerce/assets/client/admin/components/
+0 3 0 0 0 0
+/wp-content/uploads/2026/11/archen-71-300x200.jpg
+0 2 0 23634 0 0
+/wp-content/plugins/elementor/assets/js/vendors-redux.min.js
+0 44 0 445956 0 0
+/wp-content/plugins/elementor/assets/js/chunks/background-slideshow.min.js
+0 38 0 160700 0 0
+/wp-content/uploads/2026/11/archen-83-straight.jpg
+0 5 0 858068 0 0
+/wp-content/uploads/2026/11/archen-64-1024x683.jpg
+0 1 0 114281 0 0
+/wp-content/uploads/2026/11/archen-sw-padova-18-150x150.webp
+0 16 0 124462 0 0
+/wp-content/uploads/2026/11/archen-55-straight.jpg
+0 2 0 429146 0 0
+/wp-content/uploads/2026/11/archen-16-1024x683.jpg
+0 1 0 105785 0 0
+/wp-content/plugins/elementor/assets/js/e-react-promotions.min.js
+0 4 0 392535 0 0
+/wp-content/plugins/elementor/assets/css/modules/container-converter/editor.min.css
+0 4 0 236 0 0
+/wp-content/uploads/2026/11/archen-56-300x200.jpg
+0 2 0 26780 0 0
+/wp-content/uploads/2026/11/archen-sw-ronak-5-150x150.webp
+0 9 0 77632 0 0
+/wp-content/plugins/elementor-pro/assets/css/woocommerce-notices.min.css
+0 1 0 1713 0 0
+/wp-content/plugins/elementor/assets/js/packages/editor-variables/editor-variables.min.js
+0 4 0 24315 0 0
+/wp-content/plugins/elementor/assets/css/widget-social-icons-rtl.min.css
+0 4 0 1143 0 0
+/wp-includes/js/dist/core-data.min.js
+0 5 0 73692 0 0
+/wp-content/plugins/elementor-pro/assets/css/widget-testimonial-carousel-rtl.min.css
+0 1 0 1689 0 0
+/wp-content/uploads/2026/11/archen-1-1-300x200.jpg
+0 2 0 21552 0 0
+/wp-content/uploads/2026/11/rojan-fabric-mask.png
+0 2 0 164760 0 0
+/wp-includes/js/tinymce/themes/modern/theme.min.js
+0 4 0 168316 0 0
+/wp-content/plugins/woocommerce/assets/client/admin/onboarding/style-rtl.css
+0 3 0 0 0 0
+/wp-content/uploads/2026/11/archen-101-300x200.jpg
+0 2 0 18418 0 0
+/wp-content/plugins/woocommerce/assets/js/jquery-blockui/jquery.blockUI.min.js
+0 27 0 67374 0 0
+/wp-content/plugins/elementor/assets/css/widget-contact-buttons-var-1-rtl.min.css
+0 4 0 577 0 0
+/wp-content/plugins/woocommerce/assets/client/admin/navigation/
+0 3 0 0 0 0
+/wp-content/plugins/woocommerce/assets/client/admin/experimental/style-rtl.css
+0 3 0 0 0 0
+/wp-content/uploads/2026/11/archen-110-1-300x200.jpg
+0 2 0 20984 0 0
+/wp-content/uploads/2026/11/archen-11-300x200.jpg
+0 2 0 22728 0 0
+# End Of Table - urls
+# -sites- (monthly)
+ec2-98-82-18-255.compute-1.amazonaws.com
+0 1 0 0 1 1796397535
+/
+97.195.132.66.censys-scanner.com
+0 1 0 248 1 1796733615
+/
+119.28.110.133
+0 2 2 0 1 1796825555
+/
+45.138.12.40
+0 1 0 0 1 1796365157
+/
+172.69.150.155
+0 1 0 0 0 0
+-
+159.65.250.236
+0 1 1 0 1 1796378146
+/
+178.131.176.120
+0 236 236 19873255 3 1796917271
+/
+ip-195-189-97-30.007.ptr.cherryservers.net
+0 1 1 0 1 1796120746
+/
+45.138.12.32
+0 1 1 0 1 1796180824
+/
+66.132.186.177
+0 1 0 248 1 1796894974
+/
+157.66.47.245
+0 9 9 0 9 1796796318
+/wp-json/wp/v2/posts
+91.242.110.136
+0 1 1 0 1 1796190607
+/
+41.172.132.66.censys-scanner.com
+0 1 0 248 1 1796738389
+/
+107.166.125.243
+0 7 6 31231 1 1796190615
+/shop/
+172.71.164.96
+0 2 0 0 0 0
+-
+172.68.195.165
+0 1 0 0 0 0
+-
+66.132.159.105
+0 1 0 248 1 1796889367
+/
+142.172.132.66.censys-scanner.com
+0 1 0 248 1 1796272612
+/
+ip17.ip-51-68-72.eu
+0 7691 5321 151898121 9 1796917312
+/
+64.227.26.120
+0 1 0 0 1 1796305216
+/
+nova.pythonho.st
+0 686 626 1272551 4 1796792466
+/
+45.138.12.47
+0 2 1 0 1 1796673833
+/wp-admin/
+114.159.132.66.censys-scanner.com
+0 1 0 248 1 1796733355
+/
+ec2-100-60-114-106.compute-1.amazonaws.com
+0 1 1 0 1 1796100871
+/
+85.11.167.160
+0 1 0 0 0 0
+-
+ec2-23-22-90-199.compute-1.amazonaws.com
+0 1 0 0 1 1796100871
+/
+ec2-35-84-142-85.us-west-2.compute.amazonaws.com
+0 1 0 0 0 0
+-
+66.132.224.93
+0 1 0 248 1 1796888409
+/
+102.220.161.89
+0 2 1 0 2 1796276232
+/
+ec2-184-32-48-56.us-west-2.compute.amazonaws.com
+0 1 0 0 0 0
+-
+107.166.108.59
+0 1 1 0 1 1796190607
+/
+# End Of Table - sites (monthly)
+# -sites- (daily)
+178.131.176.120
+0 1 1 30854 1 1796917271
+/
+66.132.186.177
+0 1 0 248 1 1796894974
+/
+66.132.159.105
+0 1 0 248 1 1796889367
+/
+ip17.ip-51-68-72.eu
+0 123 120 3938407 1 1796917312
+/
+nova.pythonho.st
+0 3 1 0 0 0
+-
+66.132.224.93
+0 1 0 248 1 1796888409
+/
+# End Of Table - sites (daily)
+# -referrers- 
+https://new.archenmobl.com/
+0 3709
+https://new.archenmobl.com/shop/
+0 11
+https://new.archenmobl.com/hello-world/
+0 16
+https://new.archenmobl.com/product/classic-bedroom/
+0 56
+https://new.archenmobl.com/wp-admin/plugin-install.php
+0 7
+https://new.archenmobl.com/wp-admin/index.php
+0 34
+https://new.archenmobl.com/wp-admin/
+0 263
+https://new.archenmobl.com/choose-sofa-fabric/
+0 1
+https://new.archenmobl.com/wp-admin/update-core.php
+0 36
+https://new.archenmobl.com/wp-admin/upload.php
+0 455
+https://new.archenmobl.com/wp-admin/post.php
+0 1745
+https://new.archenmobl.com/wp-content/plugins/elementor/assets/lib/font-awesome/css/solid.min.css
+0 1
+https://new.archenmobl.com/wp-content/themes/archen/assets/base.css
+0 42
+- (Direct Request)
+0 866
+https://new.archenmobl.com/blog/
+0 21
+https://new.archenmobl.com/wp-admin/load-styles.php
+0 2
+https://new.archenmobl.com/wp-content/plugins/elementor/assets/lib/eicons/css/elementor-icons.min.css
+0 37
+https://new.archenmobl.com/product/homa/
+0 34
+https://new.archenmobl.com/wp-admin/update.php
+0 3
+https://new.archenmobl.com/about/
+0 149
+https://new.archenmobl.com/wp-admin/edit.php
+0 427
+https://new.archenmobl.com/wp-admin/profile.php
+0 398
+https://new.archenmobl.com/wp-includes/js/tinymce/skins/lightgray/skin.min.css
+0 4
+https://new.archenmobl.com/wp-admin/admin.php
+0 78
+https://new.archenmobl.com/wp-admin/plugins.php
+0 210
+https://new.archenmobl.com/sofa-care-tips/
+0 9
+https://new.archenmobl.com/wp-admin/media-new.php
+0 40
+https://new.archenmobl.com/wp-content/plugins/woocommerce/assets/css/menu-rtl.css
+0 4
+http://new.archenmobl.com/admin
+0 1
+# End Of Table - referrers
+# -agents- 
+Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36
+0 2
+Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36
+0 9
+Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
+0 12
+Mozilla/5.0 (compatible; CensysInspect/1.1; +https://about.censys.io/)
+0 7
+Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36
+0 1
+Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36
+0 4649
+WordPress/7.1.5; https://new.archenmobl.com
+0 686
+Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:92.0) Gecko/20100101 Firefox/92.0
+0 1
+Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Safari/537.36
+0 1
+Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36 PrivasSignalResea
+0 2
+Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0.0.0 Safari/537.36
+0 2
+Mozilla/5.0 (X11; Linux x86_64; rv:153.0) Gecko/20100101 Firefox/153.0
+0 1
+Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Claude/18.35363.2 Chrome/156.0.8078.129 Safa
+0 333
+Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.5 Mobile/15E148 Sa
+0 179
+Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Claude/18.19841.1 Chrome/156.0.8078.100 Safa
+0 2766
+Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:126.0) Gecko/20100101 Firefox/126.0
+0 2
+Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/153.0.0.0 Safari/537.36
+0 1
+Mozilla/5.0 (compatible; wpbot/1.4; +https://forms.gle/ajBaxygz9jSR8p8G9)
+0 2
+Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/125.0.0.0 Safari/537.36
+0 2
+Nx-zDHub
+0 1
+# End Of Table - agents
+# -search strings- 
+# End Of Table - search strings
+# -usernames- 
+# End Of Table - usernames

@@ -406,6 +406,12 @@
       {% endblock %}
       {# Render back button if defined in the extending template; dashboard omits it by leaving the block empty #}
       {% block back_button %}{% endblock %}
+      {% if is_daily_work_administrator %}
+        <a href="{% url 'production_line:work_entry_select' %}"
+           class="inline-flex items-center px-2 py-1 text-sm font-bold rounded border border-green-700 text-green-700 hover:bg-green-100">
+          ثبت کار روزانه
+        </a>
+      {% endif %}
       <!-- Prefer POST for logout; view accepts GET as fallback.
            On the login page, this button becomes an "Exit app" control
            that closes the PWA/tab without submitting the form. -->

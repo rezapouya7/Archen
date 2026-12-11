@@ -2,63 +2,57 @@
 import os
 import sys
 from pathlib import Path
+from django.core.exceptions import ImproperlyConfigured
 from django.urls import reverse_lazy  # type: ignore
 # import locale
 # import jdatetime
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-
-def _load_env_file() -> None:
-    """
-    English: Load optional KEY=VALUE overrides from BASE_DIR/.env (git-ignored).
-
-    Secrets (DB password, SECRET_KEY, ...) must not live in the repository.
-    Values are only injected when the real environment does not already
-    define the variable, so production env vars always win over .env.
-    """
-    env_path = BASE_DIR / '.env'
-    if not env_path.exists():
-        return
-    try:
-        for raw_line in env_path.read_text(encoding='utf-8').splitlines():
-            line = raw_line.strip()
-            if not line or line.startswith('#') or '=' not in line:
+# Local-only PostgreSQL credentials live outside source control. Do not load
+# this file for production/Passenger processes.
+_local_venv = Path(sys.prefix).resolve() == (BASE_DIR / '.venv').resolve()
+if _local_venv:
+    _local_env_file = BASE_DIR / '.env.local'
+    if _local_env_file.is_file():
+        for _line in _local_env_file.read_text(encoding='utf-8').splitlines():
+            _line = _line.strip()
+            if not _line or _line.startswith('#') or '=' not in _line:
                 continue
-            key, _, value = line.partition('=')
-            key = key.strip()
-            value = value.strip().strip('"').strip("'")
-            if key and key not in os.environ:
-                os.environ[key] = value
-    except Exception:
-        # Never block startup because of an unreadable .env file.
-        pass
+            _key, _value = _line.split('=', 1)
+            _key, _value = _key.strip(), _value.strip().strip('"\'')
+            if _key in {'DB_ENGINE', 'DB_NAME', 'DB_USER', 'DB_PASSWORD', 'DB_HOST', 'DB_PORT'}:
+                os.environ.setdefault(_key, _value)
 
+# Keep the checked-out local virtual environment convenient for management
+# commands while production WSGI/Passenger runs fail closed by default.
+_default_debug = '1' if 'runserver' in sys.argv or _local_venv else '0'
+DEBUG = str(os.environ.get('DEBUG', _default_debug)).strip().lower() in {'1', 'true', 'yes'}
+SECRET_KEY = os.environ.get('SECRET_KEY', '').strip()
+if not SECRET_KEY:
+    if DEBUG:
+        SECRET_KEY = 'django-insecure-local-development-only-key'
+    else:
+        raise ImproperlyConfigured('SECRET_KEY must be configured when DEBUG is disabled.')
 
-_load_env_file()
-
-# NOTE: In production, SECRET_KEY must come from environment for security.
-# English comment: Prefer to set SECRET_KEY via environment; fallback is for local dev only.
-SECRET_KEY = os.environ.get('SECRET_KEY', 'django-insecure-archen-key')
-
-# English comment: DEBUG defaults to True for dev; set DEBUG=0/false in production.
-DEBUG = str(os.environ.get('DEBUG', '1')).lower() in {'1', 'true', 'yes'}
-
-# English comment: Allow all in dev; in production set ALLOWED_HOSTS from env.
-_env_allowed = os.environ.get('ALLOWED_HOSTS')
-ALLOWED_HOSTS: list[str] = (
-    [h for h in (_env_allowed.split() if _env_allowed else ['*']) if h]
-)
+_env_allowed = os.environ.get('ALLOWED_HOSTS', '')
+ALLOWED_HOSTS: list[str] = [host.strip() for host in _env_allowed.split() if host.strip()]
+if not ALLOWED_HOSTS:
+    if DEBUG:
+        ALLOWED_HOSTS = ['localhost', '127.0.0.1', '[::1]']
+    else:
+        raise ImproperlyConfigured('ALLOWED_HOSTS must be configured when DEBUG is disabled.')
 # Trust HTTPS scheme from reverse proxies like Cloudflare Tunnel
 # This ensures Django sees requests as secure when X-Forwarded-Proto: https
 SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
-# Allow CSRF for Cloudflare Quick Tunnel URLs
-# (e.g., https://<rand>.trycloudflare.com)
-# NOTE: Keep this broad only for development; restrict in production.
+# Trust only the configured HTTPS origins used by the application.
 CSRF_TRUSTED_ORIGINS = [
-    'https://*.trycloudflare.com',
-    'https://archenmobl.com',
-    'https://www.archenmobl.com',
+    origin.strip()
+    for origin in os.environ.get(
+        'CSRF_TRUSTED_ORIGINS',
+        'https://archenmobl.com https://www.archenmobl.com',
+    ).split()
+    if origin.strip()
 ]
 # CSRF_TRUSTED_ORIGINS = ['http://192.168.31.114:8000']  # Actual computer IP
 
@@ -139,7 +133,7 @@ CONTENT_SECURITY_POLICY = {
         "default-src": ["'self'"],
         # Allow inline/eval in DEBUG for Tailwind CDN convenience (not for strict prod)
         # NOTE: We keep the two CDN hosts here so first-run can populate SW cache.
-        "script-src": ["'self'", "'unsafe-inline'", "'unsafe-eval'", "cdn.tailwindcss.com", "code.jquery.com"],
+        "script-src": ["'self'", "'unsafe-inline'", "cdn.tailwindcss.com", "code.jquery.com"],
         "style-src": ["'self'", "'unsafe-inline'", "code.jquery.com"],
         "img-src":    ["'self'", "data:", "blob:"],
         "connect-src": ["'self'"],
@@ -175,15 +169,17 @@ ASGI_APPLICATION = 'Archen.asgi.application'
 
 AUTH_USER_MODEL = 'users.CustomUser'
 
-# English comment: Default DB is PostgreSQL. Can be overridden with env vars for SQLite/MySQL.
-# English: Tests default to SQLite so `manage.py test` runs hermetically on
-# any machine without a PostgreSQL server available.
+# Honor an explicit database backend first. Tests default to SQLite, while
+# local DEBUG mode remains convenient for development and production uses PostgreSQL.
 if os.environ.get('DB_ENGINE'):
     _db_engine = os.environ['DB_ENGINE']
 elif 'test' in sys.argv:
     _db_engine = 'django.db.backends.sqlite3'
 else:
-    _db_engine = 'django.db.backends.postgresql'
+    _default_db_engine = (
+        'django.db.backends.sqlite3' if DEBUG else 'django.db.backends.postgresql'
+    )
+    _db_engine = os.environ.get('DB_ENGINE', _default_db_engine)
 if _db_engine == 'django.db.backends.sqlite3':
     DATABASES = {
         'default': {
@@ -195,7 +191,7 @@ else:
     # English comment: Generic RDBMS config (PostgreSQL/MySQL) from environment.
     DATABASES = {
         'default': {
-            'ENGINE': _db_engine, 
+            'ENGINE': _db_engine,
             'NAME': os.environ.get('DB_NAME','archenmo_db'),
             'USER': os.environ.get('DB_USER','archenmo_archenmo'),
             'PASSWORD': os.environ.get('DB_PASSWORD', ''),
@@ -258,7 +254,7 @@ PWA_APP_ICONS = [
 ]
 PWA_APP_LANG = 'fa'
 
-LOGIN_URL = reverse_lazy("login")          
+LOGIN_URL = reverse_lazy("login")
 LOGIN_REDIRECT_URL = reverse_lazy("dashboard")
 LOGOUT_REDIRECT_URL = reverse_lazy("login")
 
@@ -275,7 +271,7 @@ else:
     CONTENT_SECURITY_POLICY = {
         "DIRECTIVES": {
             "default-src": ["'self'"],
-            "script-src": ["'self'", "'unsafe-inline'", "'unsafe-eval'"],
+            "script-src": ["'self'", "'unsafe-inline'"],
             "style-src": ["'self'", "'unsafe-inline'"],
             "img-src":    ["'self'", "data:"],
             "connect-src": ["'self'"],
@@ -287,6 +283,13 @@ else:
 # --- Static files: enable WhiteNoise in production for robust static serving ---
 # We add the middleware dynamically in production to keep dev friction low.
 if not DEBUG:
+    SECURE_SSL_REDIRECT = str(os.environ.get('SECURE_SSL_REDIRECT', '1')).lower() in {'1', 'true', 'yes'}
+    SESSION_COOKIE_SECURE = True
+    CSRF_COOKIE_SECURE = True
+    SECURE_HSTS_SECONDS = int(os.environ.get('SECURE_HSTS_SECONDS', '31536000'))
+    SECURE_HSTS_INCLUDE_SUBDOMAINS = True
+    SECURE_HSTS_PRELOAD = True
+    SECURE_REFERRER_POLICY = 'strict-origin-when-cross-origin'
     # Insert WhiteNoise right after SecurityMiddleware
     try:
         idx = MIDDLEWARE.index('django.middleware.security.SecurityMiddleware')

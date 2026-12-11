@@ -56,6 +56,25 @@
         {% csrf_token %}
         <div class="space-y-4">
 
+        {% if is_admin_work_entry %}
+          <div>
+            <label for="target-user-select" class="block text-sm text-gray-700 mb-1 font-bold">ثبت به نام کاربر</label>
+            <select id="target-user-select" name="target_user" required
+                    class="block w-full rounded-md border border-gray-300 p-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+              {% if target_users|length != 1 %}
+                <option value="">انتخاب کاربر فعال</option>
+              {% endif %}
+              {% for target_user in target_users %}
+                <option value="{{ target_user.pk }}" {% if target_user.pk == selected_target_user_id %}selected{% endif %}>
+                  {{ target_user.full_name|default:target_user.username }} — {{ target_user.get_role_display }}
+                </option>
+              {% empty %}
+                <option value="" disabled>برای این بخش کاربر فعالی وجود ندارد</option>
+              {% endfor %}
+            </select>
+          </div>
+        {% endif %}
+
         {% if is_products_based %}
           {% if open_jobs_data and open_jobs_data|length > 0 %}
         <div>
@@ -348,6 +367,9 @@
       </span>
     </div>
     <form id="daily-filter-form" method="get" class="grid grid-cols-1 gap-2 w-full md:w-auto{% if is_products_based %} sm:grid-cols-2{% else %} sm:grid-cols-1{% endif %}">
+      {% if is_admin_work_entry and selected_target_user_id %}
+        <input type="hidden" name="target_user" value="{{ selected_target_user_id }}" />
+      {% endif %}
       <div>
         <label for="filter-jdate" class="block text-xs font-bold text-gray-700 mb-1">تاریخ</label>
         <input type="text" id="filter-jdate" name="jdate" value="{{ selected_jdate_input|default:'' }}" placeholder="مثال: 1402/01/15" autocomplete="off" dir="ltr" class="persian-date-picker w-full rounded-md border border-gray-300 p-2 text-xs bg-white focus:outline-none focus:ring-2 focus:ring-blue-500" />
@@ -374,6 +396,7 @@
     if (!form || !container) return;
     var jd = document.getElementById('filter-jdate');
     var job = document.getElementById('filter-job');
+    var targetUser = form.querySelector('input[name="target_user"]');
     var selectedLabel = document.getElementById('selected-jdate-label');
     var timer;
     var lastDateValue = jd ? jd.value : '';
@@ -390,6 +413,9 @@
       }
       if (job && job.value) {
         params.append('job_search', job.value);
+      }
+      if (targetUser && targetUser.value) {
+        params.append('target_user', targetUser.value);
       }
       params.append('partial', 'daily_logs');
       return params.toString();

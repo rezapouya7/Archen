@@ -1,9 +1,8 @@
 __pycache__/
-*.py[cod]
-*$py.class
+*.pyc
 venv/
+.venv/
 env/
-virtualenv/
 staticfiles/
 media/
 *.sqlite3
@@ -11,8 +10,6 @@ media/
 
 # Python tooling
 .mypy_cache/
-mypy_cache/
-mypy_chache/
 .pytest_cache/
 .coverage
 *.egg-info/
@@ -29,3 +26,4 @@ node_modules/
 
 # Local env files
 .env
+.env.local

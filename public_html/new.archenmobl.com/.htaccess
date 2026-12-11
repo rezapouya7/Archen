@@ -1,0 +1,59 @@
+# Protect WordPress configuration and files that can contain server data.
+<FilesMatch "^(wp-config\.php|\.env.*|\.user\.ini|error_log|debug\.log|.*\.(log|sql|dump|bak|old))$">
+Require all denied
+</FilesMatch>
+
+# BEGIN Archen staging (hamberweb)
+# The Django app on the main domain must not be inherited by this subdomain.
+PassengerEnabled off
+<IfModule mod_headers.c>
+Header set X-Robots-Tag "noindex, nofollow"
+</IfModule>
+<IfModule lsapi_module>
+php_value memory_limit 256M
+php_value upload_max_filesize 64M
+php_value post_max_size 64M
+</IfModule>
+<IfModule php8_module>
+php_value memory_limit 256M
+php_value upload_max_filesize 64M
+php_value post_max_size 64M
+</IfModule>
+# END Archen staging
+
+# BEGIN cPanel-generated php ini directives, do not edit
+# Manual editing of this file may result in unexpected behavior.
+# To make changes to this file, use the cPanel MultiPHP INI Editor (Home >> Software >> MultiPHP INI Editor)
+# For more information, read our documentation (https://go.cpanel.net/EA4ModifyINI)
+<IfModule php8_module>
+ php_value error_log "/home/archenmo/logs/php.error.log"
+ php_flag log_errors On
+</IfModule>
+<IfModule lsapi_module>
+ php_value error_log "/home/archenmo/logs/php.error.log"
+ php_flag log_errors On
+</IfModule>
+# END cPanel-generated php ini directives, do not edit
+
+# BEGIN WordPress
+# دستورالعمل‌های (خطوط) بین "BEGIN WordPress" و "END WordPress"
+# به طور پویا تولید شده‌اند، و فقط باید به وسیلهٔ صافی‌های وردرپرس ویرایش شوند.
+# هر تغییری در دستورالعمل‌های بین این نشان‌گرها بازنویشی خواهند شد.
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+RewriteBase /
+RewriteRule ^index\.php$ - [L]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule . /index.php [L]
+</IfModule>
+
+# END WordPress
+
+# php -- BEGIN cPanel-generated handler, do not edit
+# Set the “alt-php82” package as the default “PHP” programming language.
+<IfModule mime_module>
+  AddHandler application/x-httpd-alt-php82 .php .php8 .phtml
+</IfModule>
+# php -- END cPanel-generated handler, do not edit

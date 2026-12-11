@@ -1,0 +1,1991 @@
+AWSTATS DATA FILE 8.0 (build 20240604)
+# If you remove this file, all statistics for date 202606 will be lost/reset.
+# Last config file used to build this data file was /home/archenmo/tmp/awstats/ssl/awstats.archenmobl.com.conf.
+
+# Position (offset in bytes) in this file for beginning of each section for
+# direct I/O access. If you made changes somewhere in this file, you should
+# also remove completely the MAP section (AWStats will rewrite it at next
+# update).
+BEGIN_MAP 28
+POS_GENERAL 2086                
+POS_TIME 2770                
+POS_VISITOR 30888               
+POS_DAY 43014               
+POS_DOMAIN 3768                
+POS_LOGIN 4378                
+POS_ROBOT 4533                
+POS_WORMS 5190                
+POS_EMAILSENDER 5321                
+POS_EMAILRECEIVER 5464                
+POS_SESSION 43980               
+POS_FILESIZE 58543               
+POS_REQUESTTIME 58703               
+POS_SIDER 44190               
+POS_FILETYPES 5599                
+POS_DOWNLOADS 5914                
+POS_OS 5962                
+POS_BROWSER 6239                
+POS_SCREENSIZE 7931                
+POS_UNKNOWNREFERER 8005                
+POS_UNKNOWNREFERERBROWSER 8409                
+POS_ORIGIN 8587                
+POS_SEREFERRALS 8733                
+POS_PAGEREFS 8950                
+POS_SEARCHWORDS 9256                
+POS_KEYWORDS 9408                
+POS_MISC 2432                
+POS_ERRORS 9467                
+POS_CLUSTER 4234                
+POS_SIDER_404 9643                
+END_MAP
+
+# LastLine    = Date of last record processed - Last record line number in last log - Last record offset in last log - Last record signature value
+# FirstTime   = Date of first visit for history file
+# LastTime    = Date of last visit for history file
+# LastUpdate  = Date of last update - Nb of parsed records - Nb of parsed old records - Nb of parsed new records - Nb of parsed corrupted - Nb of parsed dropped
+# TotalVisits = Number of visits
+# TotalUnique = Number of unique visitors
+# MonthHostsKnown   = Number of hosts known
+# MonthHostsUnKnown = Number of hosts unknown
+BEGIN_GENERAL 8
+LastLine 20260701003357 844 205238 4197601729219
+FirstTime 20260601010440
+LastTime 20260630215347
+LastUpdate 20260701154521 844 0 843 0 0
+TotalVisits 291                 
+TotalUnique 228                 
+MonthHostsKnown 0                   
+MonthHostsUnknown 334                 
+END_GENERAL
+
+# Misc ID - Pages - Hits - Bandwidth
+BEGIN_MISC 10
+WindowsMediaPlayerSupport 0 0 0
+JavascriptDisabled 0 0 0
+PDFSupport 0 0 0
+TotalMisc 0 0 0
+JavaEnabled 0 0 0
+FlashSupport 0 0 0
+AddToFavourites 0 143 0
+DirectorSupport 0 0 0
+RealPlayerSupport 0 0 0
+QuickTimeSupport 0 0 0
+END_MISC
+
+# Hour - Pages - Hits - Bandwidth - Not viewed Pages - Not viewed Hits - Not viewed Bandwidth
+BEGIN_TIME 24
+0 9 15 1069030 39 52 581882
+1 75 310 17426965 213 239 1849737
+2 110 308 16464445 161 186 1339214
+3 30 134 7299079 227 252 1953944
+4 2 2 111958 23 51 1768610
+5 36 132 7986282 48 68 513481
+6 4 5 433347 13 14 89971
+7 68 77 7677596 66 71 181412
+8 3111 3488 300804438 1798 1810 2859456
+9 23991 26676 2258713218 11055 11062 9062419
+10 11651 12864 1173133053 5419 5440 5732465
+11 27231 30168 2885046348 13037 13060 12676917
+12 14101 15849 1573539090 6020 6035 5961885
+13 1231 1466 138231353 609 617 811569
+14 14638 16427 1587676054 6588 6627 6928226
+15 19277 21433 1957426167 9602 9651 9461915
+16 13410 14861 1503831279 6799 6818 4884243
+17 3339 3689 421546054 1901 1923 1916223
+18 185 311 25975916 327 340 849271
+19 17 22 1238850 236 268 2523496
+20 175 268 20023100 128 139 361388
+21 88 216 10415020 206 216 796781
+22 60 225 12102618 75 83 282145
+23 20 24 1513677 49 55 168679
+END_TIME
+
+# Domain - Pages - Hits - Bandwidth
+# The 25 first Pages must be first (order not required for others)
+BEGIN_DOMAIN 25
+ir 132006 146776 13795799444
+us 310 944 56124255
+de 169 185 15812280
+ua 136 358 24442790
+ru 64 118 4328408
+gb 54 179 9929838
+ro 33 97 5065407
+hn 26 130 7019870
+fr 14 76 4179958
+jp 13 65 3509751
+in 5 5 279863
+sc 4 4 223524
+ca 4 6 642592
+cn 4 6 642596
+se 2 4 530552
+sk 2 2 112126
+it 2 3 321303
+za 2 2 55881
+es 2 2 111768
+au 2 3 272944
+ch 1 1 55887
+gr 1 1 56067
+lt 1 1 55881
+tr 1 1 55979
+nl 1 1 55973
+END_DOMAIN
+
+# Cluster ID - Pages - Hits - Bandwidth
+BEGIN_CLUSTER 0
+END_CLUSTER
+
+# Login - Pages - Hits - Bandwidth - Last visit
+# The 10 first Pages must be first (order not required for others)
+BEGIN_LOGIN 0
+END_LOGIN
+
+# Robot ID - Hits - Bandwidth - Last visit - Hits on robots.txt
+# The 25 first Hits must be first (order not required for others)
+BEGIN_ROBOT 13
+Googlebot/ 124 6879956 20260630190735 0
+facebookexternalhit/ 26 1505803 20260630220202 0
+Applebot/ 15 713424 20260628003045 0
+Googlebot\-Image/ 15 2181555 20260626144518 0
+bingbot/ 13 718469 20260630034138 0
+Go\-http\-client/ 7 391753 20260628232737 0
+bot[\s_+:,\.\;\/\\-] 5 433265 20260628003045 0
+360Spider 1 55971 20260612034641 0
+SemrushBot/ 1 55887 20260604191340 0
+crawl 1 55979 20260608132527 0
+[\s_+:,\.\;\/\\-]bot 1 56067 20260628002947 0
+DuckDuckBot 1 30134 20260628003045 0
+no_user_agent 1 89514 20260617133150 0
+END_ROBOT
+
+# Worm ID - Hits - Bandwidth - Last visit
+# The 5 first Hits must be first (order not required for others)
+BEGIN_WORMS 0
+END_WORMS
+
+# EMail - Hits - Bandwidth - Last visit
+# The 20 first Hits must be first (order not required for others)
+BEGIN_EMAILSENDER 0
+END_EMAILSENDER
+
+# EMail - Hits - Bandwidth - Last visit
+# The 20 first hits must be first (order not required for others)
+BEGIN_EMAILRECEIVER 0
+END_EMAILRECEIVER
+
+# Files type - Hits - Bandwidth - Bandwidth without compression - Bandwidth after compression
+BEGIN_FILETYPES 12
+woff2 90 4576680 0 0
+ttf 90 11060460 0 0
+map 40 566560 0 0
+Unknown 25296 32860395 0 0
+png 1380 104793193 0 0
+svg 2 32035 0 0
+cgi 1 7622 0 0
+js 14424 221538068 0 0
+css 214 3192624 0 0
+html 107184 13548286248 0 0
+json 158 117106 0 0
+jpg 91 2653946 0 0
+END_FILETYPES
+
+# Downloads - Hits - Bandwidth
+BEGIN_DOWNLOADS 0
+END_DOWNLOADS
+
+# OS ID - Hits
+BEGIN_OS ID - Hits - Pages 13
+Unknown 20 8
+android10 8706 7152
+android 344 76
+macosx15 37 20
+ios_ipad 1 1
+androidmarshmallow 1 1
+win7 2 2
+linuxubuntu 1 1
+android13 72 12
+win10 138464 125201
+linux 828 192
+ios_iphone 492 191
+androidkitkat 2 2
+END_OS
+
+# Browser ID - Hits - Pages
+BEGIN_BROWSER 81
+chrome121.0.0.0 1 1
+chrome105.0.0.0 4 2
+chrome116.0.0.0 1 1
+chrome94.0.4606.61 1 1
+chrome148.0.7778.178 64 12
+firefox137.0 1 1
+chrome140.0.0.0 1 1
+chrome149.0.7827.46 154 39
+chrome55.0.2883.87 1 1
+chrome125.0.0.0 1 1
+chrome42.0.2311.90 1 1
+chrome131.0.0.0 10 4
+chrome83.0.4103.61 1 1
+chrome114.0.0.0 5 5
+chrome91.0.4472.124 1 1
+chrome148.0.0.0 83215 74626
+mozilla 5 1
+safari16.6 115 53
+opera93.0.0.0 1 1
+chrome143.0.0.0 13 3
+firefox142.0 12 8
+firefox130.0 1 1
+chrome83.0.4093.0 1 1
+firefox141.0 1 1
+firefox149.0 11 2
+chrome149.0.7827.87 64 12
+chrome145.0.0.0 133 27
+android 1 0
+chrome120.0.0.0 17 13
+firefox150.0 5 5
+chrome130.0.0.0 328 68
+netscape5.0 13 13
+safari26.5 94 30
+firefox146.0 1 1
+chrome139.0.7258.5 53 11
+firefox129.0 1 1
+firefox125.0 1 1
+safari26.0.1 3 3
+chrome128.0.0.0 1 1
+chrome148.0.7778.208 64 12
+chrome138.0.0.0 43 31
+chrome133.0.0.0 53 36
+chrome119.0.0.0 11 1
+firefox117.0 1 1
+safari18.4 1 1
+safari 39 9
+opera113.0.0.0 10 1
+firefox140.0 1 1
+firefox135.0 16 16
+chrome64.0.3282.137 1 1
+chrome118.0.0.0 2 2
+chrome109.0.0.0 1 1
+chrome139.0.0.0 24 4
+chrome132.0.0.0 1 1
+chrome147.0.0.0 33 7
+chrome146.0.0.0 54 11
+chrome148.0.7778.215 65 12
+firefox114.0 4 4
+safari18.6 92 32
+chrome42.0.2311.108 1 1
+Unknown 14 6
+chrome134.0.0.0 79 15
+chrome146.0.7680.165 126 22
+iphone 16 4
+chrome33.0.0.0 1 1
+chrome124.0.0.0 2 2
+chrome107.0.0.0 1 1
+chrome142.0.0.0 149 40
+chrome137.0.0.0 4 4
+chrome149.0.0.0 62516 56737
+firefox120.0 2 2
+chrome115.0.0.0 1 1
+chrome136.0.0.0 13 3
+safari26.0 137 64
+samsung 3 0
+chrome120.0.6099.144 1 1
+firefox151.0 875 771
+chrome138.0.7204.23 142 33
+chrome74.0.3729.169 1 1
+firefox152.0 2 2
+chrome126.0.0.0 31 9
+END_BROWSER
+
+# Screen size - Hits
+BEGIN_SCREENSIZE 0
+END_SCREENSIZE
+
+# Unknown referer OS - Last visit date
+BEGIN_UNKNOWNREFERER 6
+greedyhand/0.1 20260606232254
+python-requests/2.31.0 20260603081615
+okhttp/5.3.0 20260622103326
+Mozilla/5.0_(compatible;_InternetMeasurement/1.0;__https://internet-measurement.com/) 20260607194418
+Mozilla/5.0 20260603105756
+Mozilla/5.0_(compatible;_GoogleOther;__https://developers.google.com/search/) 20260628003044
+END_UNKNOWNREFERER
+
+# Unknown referer Browser - Last visit date
+BEGIN_UNKNOWNREFERERBROWSER 3
+greedyhand/0.1 20260606232254
+python-requests/2.31.0 20260603081615
+okhttp/5.3.0 20260622103326
+END_UNKNOWNREFERERBROWSER
+
+# Origin - Pages - Hits 
+BEGIN_ORIGIN 6
+From0 192 348
+From1 0 4
+From2 4 5
+From3 15 55
+From4 132648 148558
+From5 0 0
+END_ORIGIN
+
+# Search engine referers ID - Pages - Hits
+BEGIN_SEREFERRALS 4
+www_bing_com 1 1
+www_google_com_hk 1 1
+google_com 1 2
+www_google_com 1 1
+END_SEREFERRALS
+
+# External page referers - Pages - Hits
+# The 25 first Pages must be first (order not required for others)
+BEGIN_PAGEREFS 4
+https://mail.archenmobl.com/serviceworker.js 12 27
+https://www.facebook.com 2 2
+https://mail.archenmobl.com 1 1
+https://mail.archenmobl.com/users/login/ 0 25
+END_PAGEREFS
+
+# Search keyphrases - Number of search
+# The 10 first number of search must be first (order not required for others)
+BEGIN_SEARCHWORDS 0
+END_SEARCHWORDS
+
+# Search keywords - Number of search
+# The 25 first number of search must be first (order not required for others)
+BEGIN_KEYWORDS 0
+END_KEYWORDS
+
+# Errors - Hits - Bandwidth
+BEGIN_ERRORS 8
+500 74 2324443
+302 45820 0
+403 8062 2912204
+301 1 0
+401 6 318
+404 10756 54184947
+400 1 52
+421 2 724
+END_ERRORS
+
+# URL with 404 errors - Hits - Last URL referrer
+BEGIN_SIDER_404 826
+/META-INF/context.xml 1 -
+//.tmb/class_api.php 2 -
+//wp-content/themes/travel/issue.php 1 -
+//wp-content/themes/seotheme/db.php 2 -
+/gelay.php 2 -
+/lv.php 1 -
+/moon.php 3 -
+/config/database.yml 1 -
+/application_default_credentials.json 1 -
+//wp-includes/Requests/Text/admin.php 1 -
+/1.php 7 -
+/wp-includes/fonts/index.php 2 -
+/plugin.php 3 -
+//wp-content/themes/twentyseventeen/page/index.php 2 -
+/wp-content/plugins/clean-tools/clean-tools.php 1 -
+/wp-configs.php 2 -
+/wp-content/plugins/kirki/readme.txt 1 -
+//xmrlpc.php 2 -
+//wp-includes/images/crystal/filed.php 1 -
+/.well-known/acme-challenge/doc.php 1 -
+/wp-config.php~ 1 -
+/wp-content.php.php 1 -
+/sagax1.php 2 -
+/keyfile.json 1 -
+/u.php 2 -
+/.claude/settings.json 1 -
+/en/.env 1 -
+/settings.php 1 -
+//wp-admin/ccx/index.php 2 -
+/wp-block.php 3 -
+/wp-content/themes/wp-classic/inc/ 1 -
+/wp-includes/html-api/ 6 -
+/wp-admin/js/widgets/ 6 -
+//class-wp-ms-themes-list-table-other.php 1 -
+//wp-includes/Requests/about.php 2 -
+/xmrlpc.php 2 -
+/sitemaps/.env 1 -
+/deepseek_d.php 2 -
+/core/.env 13 -
+/service_account.json 1 -
+/f35.php 1 -
+/web.config.old 1 -
+/NewFile.php 3 -
+/appsettings.Production.json 1 -
+//class.api.php 2 -
+/.git/credentials 1 -
+//wp-conflg.php 2 -
+/credentials.json 1 -
+/gecko-new.php 3 -
+//assets/css/403.php 2 -
+/crm/.env 1 -
+//alfa-rex.php7 1 -
+/application-production.properties 1 -
+/config/secrets.yml 1 -
+/tes.php 1 -
+/backups/.env 1 -
+//wp-2019.php 2 -
+//wp-content/ccx/index.php 2 -
+/bb.php 2 -
+/.env.bak 1 -
+/actuator/env 1 -
+/headers.php 1 -
+//wp-includes/rest-api/about.php 1 -
+/users/login//app-ads.txt 1 -
+//wp-content/banners/about.php 1 -
+//wp-activate.php 2 -
+/wp-content/plugins/FoxPanel/assets/login/cpanel-login.css 2 -
+/worksec.php 7 -
+/wp-admin/network/network.php 1 -
+/robots.txt 80 -
+/keys/service-account.json 1 -
+/include/config.php 1 -
+/wp-content/themes/pridmag/il.php 2 -
+/wp-includes/SimplePie/index.php 2 -
+/wp-content/plugins/updraftplus/includes/jquery.blockUI.js 1 https://www.google.com
+/wp-includes/js/index.php 4 -
+/wp-content/uploads/wp-login.php 4 -
+/gcp-credentials.json 1 -
+/wp-content/themes/twentynineteen/404.php 7 -
+/wp-admin/ 18 -
+/test1.php 6 -
+/wp-content/themes/admin.php 8 -
+/rip.php 4 -
+/wp-content/themes/twentystd/ 1 -
+/product/l-karma-sofa/ 2 -
+//wp-content/index.php 2 -
+/radio.php 2 -
+/ws54.php 2 -
+/.env.backup1 1 -
+/store/.env 1 -
+/database.php 1 -
+/config/gcloud.json 1 -
+/gifclass.php 3 -
+/wp-admin/includes/about.php 1 -
+//wp-admin/maint/ff2.php 1 -
+/about.php 10 -
+/.DS_Store 2 -
+/aaa-debug-probe 1 -
+/bulk/.env 1 -
+/php8.php 3 -
+/goat1.php 1 -
+//wp-content/plugins/core/include.php 2 -
+/wp.php 6 -
+/404.php 8 -
+/wp-admin/network/index.php 13 -
+/web.config.bak 1 -
+//wp-admin/includes/BDKR28_jsfbufzt.php 1 -
+/application.properties 1 -
+//hexx.php 1 -
+/gitlab/.env 1 -
+//wp-admin/css/colors/coffee/index.php 2 -
+//wp-admin/css/index.php 2 -
+/cgi-bin/ 4 -
+/backend/.env 13 -
+//gecko-litespeed.php 1 -
+/wp-admin/license.php 1 -
+/test.php 1 -
+/efeczoyj.php 1 www.google.com
+/new/.env 9 -
+/index/function.php 7 -
+/local.php 1 -
+/lab/.env 1 -
+/config.json 1 -
+/.env.dev 1 -
+/wp-conf.php 2 -
+//wp-content/plugins/linkpreview/db.php 2 -
+//wp-admin/images/about.php 1 -
+/dev/.env 6 -
+//simple.php 2 -
+/connect.php 1 -
+/phpinfo 1 -
+//.well-known/1mages.php 1 -
+//mark.php 1 -
+//users.php 2 -
+/6xBAm3vODE05BSzkJZRAws.php 1 -
+/randkeyword.PhP7 4 -
+/panel/.env 1 -
+/wp-content/themes/alera/alpha.php 3 -
+//wp-includes/plugins.php 2 -
+/wp-admin/admin-ajax.php 4 -
+/app/config.php 1 -
+/wp-content/themes/Divi/404.php 7 -
+/xxx.php 1 -
+/ss.php 5 -
+//rk2.php 1 -
+/wp-admin/js/index.php 11 -
+/wp-content/plugins/admin.php 2 -
+/inputs.php 8 -
+//fw.php 2 -
+//wp-admin/dropdown.php 2 -
+/application-prod.yml 1 -
+/wp-content/uploads/ 22 -
+//wp.php 2 -
+/brevo/.env 1 -
+//images/cloud.php 1 -
+/uploads/ 2 -
+/email/.env 1 -
+/github/.env 1 -
+/wp-login.php 31 -
+/wp-json/wp/v3/ 1 -
+//gawean.PhP7 2 -
+/wp-content/et-cache/ 4 -
+/brand/hay/ 1 -
+/.env.backup2 1 -
+/k.php 3 -
+/php_info.php 1 -
+/wp-content/plugins/waves/style.css 1 -
+//bak.php 2 -
+/wp-json/ 3 -
+/wp-content/plugins/updraftplus/includes/updraft-admin-ui.js 1 https://www.google.com
+/mah.php 3 -
+/wp-content/plugins/different-shipping-and-billing-address-for-woocommerce/readme.txt 1 -
+/ms-edit.php 2 -
+/wp-admin/css/colors/blue/ 3 -
+//wp-sigunq.php 2 -
+/product/homa-sofa/ 1 -
+/plugins.php 4 -
+//wp-admin/includes/about.php 1 -
+/mari.php 2 -
+/aw.php 2 -
+/p.php 2 -
+//admin.php 2 -
+/wp-includes/images/ 2 -
+//wp-admin/user/langsung-pointer.php 1 -
+/wp-config.bak 1 -
+/tmp.php 2 -
+/vx.php 2 -
+/cron/.env 1 -
+/api 1 -
+/wp-includes/block-supports/index.php 2 -
+/item.php 3 -
+//themes.php 3 -
+/wp-includes/Requests/library/ 4 -
+/wp-blog-header.php 2 -
+/newsletter/.env 1 -
+/abc.php 2 -
+//wp-content/wso.php 1 -
+/wp-admins.php 2 -
+/ioxi-o.php 11 -
+/x.php 3 -
+//bypass.php 2 -
+/ww5.php 2 -
+/wp-content/ 3 -
+/wp-content/uploads/2024/ 4 -
+/mongodb/.env 1 -
+//wp-pano.php 1 -
+/chosen.php 15 -
+/wp-content/worksec.php 7 -
+//ws.php 2 -
+/wp-content/plugins/mainwp-child/privacy-policy.txt 1 -
+/input.php 4 -
+/bthil.php 2 -
+//wp-admin/css/colors/blue/az.php 1 -
+/css/autoload_classmap.php 2 -
+//css.php 2 -
+/application-prod.properties 1 -
+//wp-admin/images/index.php 2 -
+/wp-includes/css/ 2 -
+/file-manager/initialize 1 -
+/buy.php 3 -
+/wp-content/plugins/woolentor-addons/readme.txt 1 -
+/sitemap.txt 2 -
+/.well-known/classwithtostring.php 1 -
+/wp-content/languages/index.php 10 -
+/wp-content/plugins/pwnd-1/pwnd.php 7 -
+//repeater.php 2 -
+//cong.php 2 -
+//alfa-rex.php 1 -
+/wso.php 6 -
+//worm0.PhP7 2 -
+/wp-content/plugins/fix/up.php 11 -
+//alfanew.php 1 -
+/wi.php 1 -
+/xx.php 1 -
+/file5.php 2 -
+/appsettings.Staging.json 1 -
+/google-credentials.json 1 -
+/aaa.php/getid3-core.php 2 -
+/wp-json/sure-triggers/v1/automation/action 1 -
+/wp-content/index.php 20 -
+/travis/.env 1 -
+/backup/.env 1 -
+/13.php 1 -
+//wp-admin/maint/wp-login.php 1 -
+/application-dev.properties 1 -
+/vue/.env 1 -
+/.git/logs/HEAD 1 -
+//templates/beez5/mar.php 1 -
+/project/.env 1 -
+/lock360.php 1 -
+/next/.env 1 -
+//wp-admin/images/xmrlpc.php 2 -
+/wp-json/wp/v2/users 1 -
+/ 18 -
+/wp-index.php 1 -
+//uploads/k69834253_index.php 1 -
+/sendgrid/.env 1 -
+/php.php 5 -
+//wp-admin/images/admin.php 1 -
+/filemanager/dialog.php 2 -
+/wp-content/plugins/mainwp-child/readme.txt 1 -
+//wp-content/themes/travelscape/json.php 1 -
+/users/ 8580 https://archenmobl.com/serviceworker.js
+/wp-config.php.bak 2 -
+/01.php 1 -
+//cgi-bin/about.php 2 -
+/wp-admin/css/colors/ocean/ 4 -
+//admin-filters-part.php 1 -
+/connection.php 1 -
+/wp-includes/ID3/ 2 -
+/wp-admin/js/ 8 -
+/stage/.env 1 -
+//.well-known/admin.php 2 -
+/kubernetes/.env 1 -
+/wp-file.php 4 -
+/num.php 2 -
+/min.php 2 -
+/worker/.env 1 -
+/wp-includes/IXR/test1.php 2 -
+/WEB-INF/web.xml 1 -
+//about.php 2 -
+/css/index.php 4 -
+/rabbitmq/.env 1 -
+/atomlib.php 6 -
+/wp-content/plugins/smart-manager-for-wp-e-commerce/readme.txt 2 -
+/wpc.php 2 -
+/cloud-key.json 1 -
+/a7.php 2 -
+/sparkpost/.env 1 -
+/favicon.png 4 -
+//wp-content/plugins/seoplugins/mar.php 2 -
+/wp-content/uploads/index.php 11 -
+/wp-content/plugins/wp-travel-engine/readme.txt 1 -
+/wp-includes/fonts/ 2 -
+/wp-admin/images/about.php 2 -
+/cgi-bin/cgi-bin/cgi-bin/cgi-bin/cache.php 3 www.google.com
+/images/class-config.php 1 -
+/gcp/sa.json 1 -
+/conn.php 1 -
+/wp-admin/maint/index.php 9 -
+//mail.php 2 -
+/wp-content/wplog.php 1 -
+/rqewtjzi.php 1 www.google.com
+/wp-admin/network/security-post.php 1 -
+/scripts/.env 1 -
+/pinfo.php 1 -
+//index.php 2 -
+/wp-content/themes/seotheme/db.php 7 www.google.com
+/wp-json/wc/v1 1 -
+/wp-content/txets.php 4 www.google.com
+/info 1 -
+/wp-includes/Requests/library/index.php 2 -
+//.well-known/acme-challenge/cloud.php 4 -
+//wp-admin/css/about.php 1 -
+/config/master.key 1 -
+/laravel/.env 3 -
+/wp-content/upgrade/index.php 9 -
+/lol.php 2 -
+/wp-content/x/index.php 1 -
+/.well-known/acme-challenge/makeasmtp.php 2 -
+/app/config/gcp.json 1 -
+/wp-config.php.swp 1 -
+/configuration.php 1 -
+/0/bridge2cart/bridge.php 1 -
+//ccx/index.php 2 -
+/w1.php 2 -
+/gcp-key.json 1 -
+/local/.env 1 -
+/admin-panel/.env 1 -
+/notifications/.env 1 -
+//wp-content/plugins/hellopress/wp_filemanager.php 2 -
+/_ignition/health-check 1 -
+/media/vendor/jquery/js/jquery.min.js 1 -
+/product/tubular-table-2/ 2 -
+/administrator/.env 1 -
+/wp-config.php.orig 1 -
+//wp-admin/css/colors/ectoplasm/12.php 1 -
+/config/credentials.yml.enc 1 -
+/sa.json 1 -
+/core/config.php 1 -
+/inc/config.php 1 -
+/chosen 1 -
+/wp-includes/block-bindings/ 4 -
+/wp-content/plugins/table-rate-shipping-rates/changelogs.md 2 -
+/wp-includes/blocks/block/ 4 -
+/node/.env 1 -
+/sender/.env 1 -
+/wp-content/uploads/admin.php 4 -
+/a.php 2 -
+//plugins.php 2 -
+/feed/ 14 -
+/wp-admin/user/index.php 13 -
+/wp-admin/classwithtostring.php 5 -
+/humans.txt 1 -
+/images/index.php 4 -
+/xleet.php 3 -
+/home-retail/main-page/ 1 -
+/postgres/.env 1 -
+/infrastructure/.env 1 -
+/wp-content/languages/about.php 1 -
+/appsettings.Development.json 1 -
+/wp-content/plugins/root-file-manager/wp-file.php 2 www.google.com
+/wp-content/plugins/dummyyummy/wp-signup.php 4 -
+/job/.env 1 -
+/abcd.php 5 -
+/wp-good.php 7 -
+/.well-known/traffic-advice 3 -
+/logs/.env 1 -
+/wp-includes/.cache_key 2 -
+/elp.php 2 -
+//wp-admin/x.php 2 -
+/nw.php 2 -
+/config.php 2 -
+/.well-known/gecko-litespeed.php 1 -
+/terraform/.env 1 -
+/wp-content/edit.php 4 -
+/wp-content/plugins/nikstore-core/public/js/nikstore-core-public.js 1 -
+/wp-includes/customize/index.php 3 -
+//wp-admin/css/colors/ocean/Module.php 1 -
+//wp-admin/includes/class-wp-privacy-policy-content-https.php 1 -
+/wp-json/wp/v2/posts 1 -
+/application.yaml 1 -
+/setup.php 1 -
+/.claude/.env 1 -
+/wp-includes/js/codemirror/about.php 3 -
+/wp-includes/IXR/chosen.php 2 -
+/wp-admin.php 4 -
+/wp-content/themes/hideo/network.php 2 -
+/google-key.json 1 -
+/4.php 1 -
+/wp-admin/wp.php 2 -
+/wp-admin/css/wp-login.php 3 -
+/svelte/.env 1 -
+/shop/ 1 -
+//wp-includes/widgets/about.php 1 -
+//wp-content/shell20211028.php 1 -
+//wp-content/about.php 1 -
+/as.php 10 -
+/wp-content/plugins/pwnd/pwnd.php 9 -
+/gmo.php 1 -
+/aws/.env 1 -
+//cjfuns.php 2 -
+/express/.env 1 -
+//nf_tracking.php 1 -
+/wp-admin/css/colors 2 -
+/txets.php 2 www.google.com
+/fix.php 1 -
+/wp-content/plugins/cidaas-pro-master/composer.json 5 -
+/wp-content/plugins/the-events-calendar/common/build/js/user-agent.js 1 -
+/zup.php73 2 -
+/96i.php 2 -
+/simple.php 14 -
+/nuxt/.env 1 -
+/mysql/.env 1 -
+/cronlab/.env 1 -
+/web.config.txt 1 -
+//404.php 2 -
+/dashboard/.env 1 -
+/administrator/components/com_jce/ 1 -
+//ae.php 2 -
+/wp-plain.php 7 www.google.com
+/classwithtostring.php 10 -
+/conf.php 1 -
+/.git/HEAD 2 -
+/wp-content/plugins/updraftplus/js/tour.js 1 https://www.google.com
+/wp-admin/css/colors/sunrise/ 2 -
+/cvskcouz.php 1 www.google.com
+//wp-content/plugins/seoplugins/db.php 2 -
+/wp-admin/index.php 14 -
+/.env.prod 1 -
+/preview/.env 1 -
+/wp-admin/file-manaager2.php 1 -
+//.well-known/acme-challenge/xmrlpc.php 2 -
+//updates.php 2 -
+/wp-includes/sitemaps/providers/ 2 -
+/wp-content/plugins/hdinvoice3/readme.txt 1 -
+/term.php 2 -
+//wp-includes/ID3/about.php 1 -
+/bless.php 5 -
+//wp-includes/images/media/newfl.php 1 -
+/403.php 3 -
+/m.php 2 -
+/bittfmbn.php 1 www.google.com
+/wk/index.php 9 -
+//xl2023.php 1 -
+/phpinfo.php 1 -
+/campaign/.env 1 -
+/users/login/ 4 -
+/saas/.env 1 -
+/mandrill/.env 1 -
+/__/firebase/init.json 1 -
+//atomlib.php 2 -
+/o.php 2 -
+/gcp/.env 1 -
+//wp-includes/pomo/about.php 1 -
+/class.php 2 -
+//log.php 2 -
+//wp-info.php 2 -
+/application-production.yml 1 -
+/wp-includes/js/crop/ 3 -
+/edit-tags.php 2 -
+//wp-admin/css/colors/blue/about.php 2 -
+//content.php 2 -
+/wp-content/plugins/wp-security-audit-log-premium/css/dist/wsal-wizard.css 2 -
+/.config/gcloud/application_default_credentials.json 1 -
+/svusbalv.php 1 www.google.com
+/.vscode/sftp.json 1 -
+/pi.php 1 -
+/css.php 1 -
+/wp-admin/css/colors/modern/ 4 -
+/wp-content/plugins/wp-google-map-gold/ 1 -
+/adminfuns.php 12 -
+/wp-includes/about.php 1 -
+/gg.php 2 -
+/admin/.env 14 -
+//wso112233.php 1 -
+/222.php 8 -
+/wp-includes/js/crop/cropper.php 2 -
+/fone1.php 2 -
+/transactional/.env 1 -
+/actuator/configprops 1 -
+/function/function.php 4 -
+//wp-blog.php 2 -
+/archive.php 2 -
+//makeasmtp.php 2 -
+/wp-config.txt 1 -
+/wp-admin/includes/index.php 7 -
+/cloud/.env 1 -
+/wp-admin/css/colors/blue/admin.php 2 -
+//wp-includes/images/about.php 1 -
+/firebase-key.json 1 -
+/exapi/.env 1 -
+/config/initializers/secret_token.rb 1 -
+/sites/default/settings.php 1 -
+/function.php 1 -
+/wp-content/admin.php 11 -
+/wp-content/plugins/profilegrid-user-profiles-groups-and-communities/public/css/pg-profile-menu.css 1 -
+/ouogqvlu.php 1 www.google.com
+/temp/.env 1 -
+/wp-config.php 1 -
+/wp-content/plugins/index.php 13 -
+//chosen.php 2 -
+//defaul1.php 1 -
+/aaa.php 2 -
+/defaults.php 2 -
+//images/about.php 1 -
+/gcp-sa.json 1 -
+//wp-includes/images/smilies/techl.php 1 -
+/.git/config 14 -
+/wp-content/plugins/updraftplus/readme.txt 2 https://archenmobl.com/
+/wp-config.php.save 1 -
+/alfa.php 6 -
+/wp-content/themes/ 2 -
+/2.php 4 -
+/_rNd9xZ7kL3 1 -
+/sid3.php 3 -
+//wp-content/themes/seotheme/mar.php 2 -
+/wp-includes/ 2 -
+/goods.php 8 -
+/wp-json 9 -
+/wp-admin/install.php 1 -
+//wp-content/plugins/revslider/includes/external/page/index.php 2 -
+/cc.php 1 -
+/config/.env 1 -
+/wp-corn-sample.php 2 -
+/blog-verify 15 -
+//doc.php 2 -
+//mah.php 2 -
+//yanz.php 2 -
+/qnyrvstn.php 1 www.google.com
+/wp-admin/js/js/cache.php 1 -
+/wp-content/plugins/updraftplus/ 1 -
+//BDKR28_shell.php 1 -
+/default.php 2 -
+/web.config 1 -
+/mail/.env 1 -
+//wp-content/gallery/about.php 1 -
+//erros_run.php 1 -
+/wp-admin/js/admiin.php 2 -
+/product/seti_sofa/ 2 -
+/wp-fmfile.php 1 -
+/cd/.env 1 -
+//wp-content/plugins/fix/up.php 1 -
+//wp-content/plugins/wordpress-seo/rk1.php 1 -
+/bgymj.php 2 -
+/app/.env 11 -
+/cache/.env 1 -
+//wp-admin/network/xmrlpc.php 2 -
+/wp-includes/images/crystal/ 4 -
+//blog.php 2 -
+//alfaajapet.php 1 -
+//upfile.php 2 -
+/@.php 1 -
+/wp-content/plugins/kirki/assets/css/kirki.min.css 1 -
+/actuator/info 1 -
+/wp-includes/css/dist/widgets/ 2 -
+/cd.php 1 -
+/.gitlab-ci.yml 1 -
+/wp-content/themes/index.php 15 -
+/wp-blink.php 2 -
+//wp-login.php 2 -
+/wp-content/plugins/updraftplus/index.html 2 -
+/gcp_key.json 1 -
+/wp-content/plugins/simple/simple.php 7 -
+/wp-config.old 1 -
+/link.php 1 -
+/wp-includes/ID3/about.php 2 -
+//.well-known/wso112233.php 1 -
+/gcloud-service-key.json 1 -
+/ci/.env 1 -
+/llms.txt 2 -
+/themes.php 8 -
+//wp-includes/about.php 1 -
+//file.php 2 -
+/nest/.env 1 -
+/wp-Blogs.php 2 -
+/.claude/.env.local 1 -
+/application.yml 1 -
+/wp-content/plugins/updraftplus/css/updraftplus-notices.css 1 -
+//.well-known/akp.php 1 -
+/fx.php 2 -
+/wp-theme.php 1 -
+//install.php 2 -
+/api/.env.save 1 -
+/mailjet/.env 1 -
+//wp-admin/css/colors/index.php 2 -
+/wp-content/atomlib.php 2 -
+//BDKR28_pnbi8jhp.php 1 -
+//wp-admin/network/cloud.php 1 -
+/wp-admin/css/colors/ectoplasm/ 8 -
+//wp-mail.php 2 -
+//.well-known/pki-validation/about.php 1 -
+/admintest 1 -
+//radio.php 2 -
+/.claude/credentials.json 1 -
+/wp-content/plugins/creative-mail-by-constant-contact/README.md 2 -
+/vite/.env 1 -
+/actions/.env 1 -
+/flower.php 1 -
+/666.php 2 -
+/.well-known/ 4 -
+/wp-content/plugins/burst-statistics/readme.txt 1 -
+/php-info 1 -
+/azure/.env 1 -
+/options.php 1 -
+/images/images/cache.php 6 www.google.com
+/aa.php 7 -
+/edit.php 5 -
+/wp-content/themes/twentytwenty/404.php 1 -
+/.claude/.env.local.txt 1 -
+/angular/.env 1 -
+/wp-mail.php 2 -
+/bank/.env 3 -
+/test/.env 1 -
+/wp-admin/js/widgets/index.php 3 -
+/send.php 3 -
+/wp-includes/customize/chosen.php 1 -
+/array.php 1 -
+/kbfr.php 2 -
+/.gitconfig 1 -
+/bolt.php 2 -
+/sh.php 1 -
+/members/.env 1 -
+/jenkins/.env 1 -
+/wp/xmlrpc.php 6 -
+/wp-includes/Text/about.php 2 -
+/users/login//sellers.json 1 -
+/wp-includes/blocks/about.php 3 -
+/sftp-config.json 1 -
+/erp/.env 1 -
+/wp-trackback.php 4 -
+/secrets/gcp.json 1 -
+/autoload_classmap.php 2 -
+//wp-content/plugins/rsquaaj/index4.php 1 -
+//wp-admin/includes/BDKR28_qzg8coxf.php 1 -
+//as.php 2 -
+//wp-admin/js/about.php 3 -
+/155.php 2 -
+/.ftpconfig 1 -
+/firebase-adminsdk.json 1 -
+/text.php 2 -
+/ses/.env 1 -
+/xpw.php 1 -
+/redis/.env 1 -
+//403.php 2 -
+/old/.env 1 -
+/wp-content/plugins/WordPressCore/ 6 -
+/asd.php 3 -
+/react/.env 1 -
+/ansible/.env 1 -
+/mini.php 3 -
+/wp-includes/IXR/wp-login.php 3 -
+/theme.php 1 -
+/wp-cron.php 5 -
+//wp-apxupx.php 2 -
+/wp-content/1.php 4 -
+/core/.env.save 1 -
+/wap.php 2 -
+/wp-content/plugins/hippoo/assets/css/owl.theme.default.min.css 1 -
+/wp-includes/block-supports/ 4 -
+/wp-content/plugins/wp-mail/modules/tags-contribute.php 1 -
+/development/.env 1 -
+//wp-content/plugins/zgdsfagck/rk2.php 1 -
+/client/.env 1 -
+/admin.php 12 -
+/kafka/.env 1 -
+/api/.env 13 -
+/wp-remote-api 1 -
+/info.php 7 -
+/wp-signin.php 1 -
+/lib/config.php 1 -
+/wp-admin/alfa.php 2 -
+//cgi-bin/xmrlpc.php 2 -
+/livewire/preview-file/123 1 -
+//wp-includes/themes.php 2 -
+/appsettings.json 1 -
+/manager.php 2 -
+//wp-admin/user/xmrlpc.php 2 -
+/static/img/archen-watermark.png 2 https://archenmobl.com/orders/warranty/s/5a9f400cd0bc43ae859985a7cb583290/
+/wp-includes/certificates/ 2 -
+/portal/.env 1 -
+/.env.backup 1 -
+/jquery.php 1 -
+//wp-content/plugins/Cache/Cache.php 1 -
+/circleci/.env 1 -
+//wp-includes/style-engine/about.php 2 -
+/wp-content/cache/index.php 7 -
+/modules/mod_login/mod_login.xml 1 -
+/plugins/editors/jce/jce.xml 1 -
+//lufix.php 2 -
+/i.php 3 -
+/an.php 2 -
+//dropdown.php 2 -
+/firebase-config.json 1 -
+//wp-content/plugins/contact-form-7/includes/js/jquery-ui/themes/smoothness/admin.php 1 -
+/wp-info.php 1 -
+/postmark/.env 1 -
+//wp-includes/IXR/about.php 1 -
+/h.php 2 -
+/wp-includes/pomo/ 2 -
+/k8s/.env 1 -
+/notify/.env 1 -
+//wp-includes/widgets/ff2.php 1 -
+/init.php 3 -
+//henla-68-APT-66x66.php 1 -
+/.env.local 2 -
+/uat/.env 1 -
+/god4m.php 2 -
+/wp-content/themes/twentytwentyone/404.php 7 -
+//ini.php 2 -
+/wp-json/gravitysmtp/v1/tests/mock-data 2 -
+//wp-content/themes/pridmag/db.php 2 -
+/mailgun/.env 1 -
+/wp-content/plugins/appointment-booking/backend/resources/js/help.js 1 -
+//wp-content/themes/about.php 1 -
+/docker/.env 1 -
+//fm1.php 1 -
+//moon.php 2 -
+/ncx.php 2 -
+/wp-config.php.old 1 -
+/db.php 1 -
+/doors-test-article 2 -
+/elasticsearch/.env 1 -
+/.git-credentials 1 -
+/mailer/.env 1 -
+/.env 22 -
+/production/.env 1 -
+/wp-includes/index.php 4 -
+//wp-includes/blocks/table/int/tmpl/index.php 2 -
+/wp-content/shell20211028.php 3 -
+/size.php 3 -
+/media/system/js/core.js 1 -
+//wp-includes/BDKR28_asq3dm1u.php 1 -
+//wp-config-sample.php 2 -
+/wp-includes/Requests/src/Response/about.php 2 -
+/debug.php 1 -
+/wp-admin/file.php 4 -
+/member/.env 9 -
+/ws.php 2 -
+//wp-admin/admin.php 1 -
+//wp-content/uploads/lock360.php 1 -
+/cache.php 2 -
+/new.php 1 -
+//BDKR28_jblnamqu.php 1 -
+/gecko.php 1 -
+/wp-admin/images/ 6 -
+/sf.php 6 -
+//%40.php 1 -
+/wp-content/plugins/fancy-elementor-gallery-box/assets/js/fancy-elementor-flipbox.js 3 -
+/wp-content/plugins/fusion-builder/languages/fusion-builder.pot 1 -
+/smtp/.env 1 -
+/assets/images/accesson.php 4 -
+/file.php 12 -
+//.well-known/about.php 1 -
+/service-account.json 1 -
+/media/jui/js/bootstrap.min.js 1 -
+/wp-admin/images/index.php 11 -
+//.well-known/acme-challenge/license.php 2 -
+/psnlink/.env 1 -
+/includes/config.php 1 -
+//wp-content/plugins/wp-apxupx.php 2 -
+/wp-includes/wp-class.php 3 -
+//.well-known/pki-validation/cloud.php 1 -
+/9.php 2 -
+/google-service-account.json 1 -
+/wp-includes/Text/Diff/Engine/index.php 3 -
+/queue/.env 1 -
+/adminer.php 3 -
+/wp-includes/SimplePie/about.php 4 -
+/ai.txt 1 -
+/wp-includes/rest-api/fields/ 4 -
+/wp-includes/fonts/wp-login.php 1 -
+/atex1.php 2 -
+/2024/07/04/elementor-9000/ 1 -
+/contact-us/ 3 -
+/file56.php 3 -
+//wp-includes/js/tinymce/skins/lightgray/img/index.php 2 -
+/wp-json/teknocore/v1/ 2 -
+/config/app/.env 1 -
+/config.inc.php 1 -
+/wp-content/plugins/core-plugin/include.php 5 -
+//wp-includes/SimplePie/about.php 1 -
+/.gcp/credentials.json 1 -
+/indeex.php 1 -
+/wp-admin/css/index.php 11 -
+/buildkite/.env 1 -
+/wp-content/plugins/updraftplus/includes/jquery-ui-1.8.22.custom.css 1 https://www.google.com
+/class-t.api.php 4 -
+/wp-content/plugins/SecureLine/secure.php 1 -
+/wp-includes/PHPMailer/ 6 -
+/category/furniture/classic/ 1 -
+/wp-content/plugins/ph-file-manager/wp-file.php 2 www.google.com
+/.git/.env 1 -
+/wp-content/plugins/wp-security-audit-log/css/admin-notices.css 1 -
+/wp-json/wp/v2/pages/ 2 -
+/wp-config.php.txt 1 -
+/tmp/.env 1 -
+//.well-known/pki-validation/xmrlpc.php 2 -
+//wp-includes/block-patterns/about.php 1 -
+/beta/.env 1 -
+/shop/.env 1 -
+/product-category/table-and-chairs/ 1 -
+/wp-includes/rest-api/ 4 -
+/application-staging.properties 1 -
+//shell.php 2 -
+//wp-content/themes/twentyfive/include.php 2 -
+/02.php 1 -
+/w.php 4 -
+/wp-includes/blocks/button/index.php 2 -
+/payment/index.php 15 -
+/cv.php 2 -
+/xmlrpc.php 44 -
+//shell20211028.php 1 -
+//wp-content/plugins/index.php 2 -
+//wp-admin/includes/class_api.php 2 -
+/sitemap.xml 2 -
+/qa/.env 1 -
+/key.json 1 -
+/ws83.php 2 -
+/wp-admin/a.php 5 -
+/users/login//ads.txt 1 -
+/.env.save 3 -
+//wp-includes/Text/about.php 1 -
+//wp-head.php 2 -
+/mailing/.env 1 -
+//wp-atom.php 2 -
+END_SIDER_404
+
+# Host - Pages - Hits - Bandwidth - Last visit date - [Start date of last visit] - [Last page of last visit]
+# [Start date of last visit] and [Last page of last visit] are saved only if session is not finished
+# The 25 first Hits must be first (order not required for others)
+BEGIN_VISITOR 334
+178.131.152.133 23406 26179 2275567028 20260601170436
+178.131.146.199 17411 19287 1865433809 20260606171946
+2.188.38.251 10694 11775 1003197891 20260608171453
+2.188.38.222 10537 11620 1115592819 20260609165933
+2.188.38.42 7484 8224 822754075 20260607171208
+2.188.38.244 5998 6560 684189458 20260611170109
+178.131.6.158 5892 6511 587341622 20260616122252
+188.213.192.159 5410 5990 551959651 20260629170104
+188.213.192.180 4542 4958 445277955 20260627171127
+178.131.6.178 3948 4320 428117174 20260614170703
+2.188.39.247 3850 4162 400312118 20260623164742
+2.188.39.229 3676 3960 350778263 20260620150400
+2.188.39.157 3193 3523 325723943 20260622165957
+2.188.38.66 2859 3163 340866071 20260610164135
+178.131.6.83 2701 2930 249265283 20260613171519
+188.213.192.64 2686 2927 319051797 20260630165409
+188.213.192.221 2589 2877 289873909 20260628154634
+178.131.6.181 2565 2835 294455302 20260615171451
+2.188.39.177 2376 2560 249605073 20260617152823
+5.52.68.56 1612 1824 177475876 20260613113132
+2.188.39.141 1494 1639 180910199 20260621165822
+31.2.186.41 1374 1551 139188008 20260617152731
+2.188.39.36 1138 1254 122877806 20260618151434
+5.201.253.67 887 1004 110652507 20260606120924
+86.55.117.166 560 639 69528875 20260606145203
+51.89.39.37 4 4 224180 20260623024727
+106.63.26.14 1 1 55879 20260604050025
+4.187.185.229 3 5 586341 20260601010727
+173.252.69.23 0 1 1916 
+164.92.179.242 1 1 867 20260602173636
+173.252.69.15 0 1 2804 
+173.252.70.50 0 1 32571 
+186.179.59.249 13 65 3510119 20260613155516
+37.32.35.77 13 65 3510119 20260612035944
+173.252.82.8 1 1 123036 20260625023522
+37.19.221.236 85 97 10105413 20260628202230
+173.252.82.3 0 1 209349 
+173.252.82.18 1 2 136080 20260610012421
+173.252.95.5 0 1 89514 
+69.171.234.32 1 2 105766 20260625023524
+46.100.1.205 30 85 4207877 20260619220732
+66.249.93.134 7 7 391309 20260606142059
+173.252.70.18 1 1 56061 20260625023608
+2.147.164.130 231 269 23515139 20260602164947
+160.119.76.58 2 2 55881 20260605130416
+173.252.69.17 0 1 54228 
+173.252.95.54 0 1 54581 
+5.208.119.116 9 31 2050234 20260619200909
+195.96.139.236 1 1 55887 20260607194413
+5.210.232.171 17 78 4112036 20260608143921
+45.149.78.11 3 3 167915 20260623100800
+62.116.169.223 4 4 223916 20260609220357
+173.252.95.2 0 1 19927 
+66.249.93.165 1 1 55979 20260613110649
+185.115.218.235 1 1 55887 20260604094253
+178.170.196.130 1 1 43223 20260605224936
+95.111.247.252 12 66 3807756 20260601152805
+5.215.176.135 257 287 31232377 20260622094650
+100.53.87.14 8 31 2216828 20260604052820
+52.90.126.239 8 28 1745719 20260604053955
+52.7.204.30 2 2 111958 20260610063522
+69.171.234.10 0 1 43404 
+173.252.70.11 0 1 41894 
+173.252.87.6 0 3 155464 
+173.252.87.9 0 1 2804 
+3.217.128.115 1 1 56067 20260627072745
+44.244.147.64 1 1 55973 20260617124724
+69.171.234.2 0 1 49497 
+45.92.85.32 1 1 55887 20260603131337
+173.252.87.42 0 1 59502 
+173.252.70.38 0 1 32571 
+69.63.184.22 0 2 64594 
+173.252.70.22 0 2 304462 
+173.252.70.52 0 1 253995 
+173.252.82.14 0 1 29610 
+173.252.70.75 0 1 13684 
+69.63.184.25 0 1 57273 
+173.252.87.112 0 1 2804 
+139.59.184.186 1 2 265322 20260616121948
+69.171.234.5 1 2 62690 20260610012511
+51.158.205.122 11 12 578476 20260626163658
+5.212.246.149 11 12 576679 20260603110234
+66.249.93.98 2 2 112046 20260630172436
+5.52.92.48 106 119 13576314 20260621184042
+193.148.56.79 2 2 112126 20260626192457
+54.248.49.249 1 1 55888 20260601100003
+91.202.233.115 45 45 193098 20260613210841
+178.128.14.143 1 1 56067 20260624073323
+91.107.150.128 12 64 3509261 20260616105712
+44.196.199.122 2 2 111958 20260616042448
+69.171.234.30 0 1 22280 
+101.201.58.111 1 1 56067 20260626143114
+144.126.203.152 1 2 265410 20260624000228
+173.252.87.46 0 1 47285 
+69.171.234.33 0 1 42206 
+173.252.82.26 1 1 858 20260610012414
+144.126.213.145 1 2 265322 20260611232822
+69.171.234.29 0 2 36158 
+69.63.184.53 0 1 16553 
+178.16.57.182 2 2 111774 20260605205714
+15.204.154.16 8 8 447768 20260627185143
+42.83.147.53 1 1 55979 20260618225208
+69.63.184.17 0 1 57273 
+167.99.213.238 1 1 12455 20260601091326
+69.63.184.24 0 1 16406 
+5.209.211.106 13 67 3546858 20260628220558
+95.164.232.169 13 65 3509751 20260605125933
+40.77.177.110 22 126 6907140 20260629021441
+69.171.234.4 0 1 43404 
+173.252.69.38 0 1 2804 
+91.215.85.88 3 3 116128 20260613090321
+212.47.250.49 2 12 670697 20260601021552
+86.55.34.207 87 96 14419153 20260613093758
+5.52.155.121 52 62 4644898 20260602165708
+173.252.82.112 1 2 210207 20260610012416
+81.17.97.99 158 174 15196535 20260602123852
+173.252.70.37 1 1 56061 20260625023605
+173.252.95.57 0 1 89514 
+106.63.26.21 0 1 209349 
+2.147.31.15 13 65 3510143 20260609160313
+173.252.82.37 0 1 36777 
+173.252.70.112 0 1 32571 
+5.133.192.94 1 2 265322 20260617162555
+87.106.134.37 1 1 55887 20260603105756
+69.63.184.10 1 1 49553 20260610012414
+32.196.198.163 1 1 55979 20260612074229
+37.63.184.2 1 7 526224 20260613110111
+104.244.77.108 0 2 110484 
+173.252.69.31 1 1 50684 20260610012423
+149.57.180.127 12 64 3508917 20260603180414
+95.164.234.114 13 65 3510119 20260609085122
+143.137.164.113 13 65 3509751 20260607220701
+173.252.95.13 1 1 14164 20260610012509
+173.252.95.25 1 1 122752 20260610012421
+173.252.95.36 0 2 40695 
+196.245.157.237 4 4 223524 20260605071146
+173.252.87.8 0 1 89517 
+15.204.155.217 4 14 727632 20260612115153
+173.252.87.43 0 1 64107 
+93.90.188.34 1 1 56067 20260627191234
+173.252.82.23 1 1 55973 20260610012533
+173.252.70.23 0 1 1650 
+173.252.82.39 0 1 36777 
+2.147.202.54 13 67 3546506 20260618224319
+173.252.70.15 0 2 327781 
+193.222.97.157 1 1 55887 20260601030126
+66.102.8.169 0 1 32571 
+3.221.14.168 1 1 55979 20260608220909
+66.102.8.166 0 3 124004 
+178.156.249.178 3 3 111762 20260608030117
+147.182.154.190 1 2 265322 20260610005157
+37.148.78.144 30 94 4953645 20260610214215
+137.184.235.66 1 2 265410 20260627103013
+51.158.127.214 1 1 56067 20260623161801
+173.252.69.113 0 1 2786 
+92.4.85.129 1 1 0 20260603081615
+66.249.93.99 2 2 111958 20260617121746
+173.252.87.20 0 1 4969 
+74.125.208.5 2 2 110689 20260617152445
+100.57.223.130 1 1 55979 20260610212830
+173.252.70.40 1 1 56061 20260625023516
+2.147.22.3 204 239 21073935 20260618215326
+5.133.192.133 1 2 265230 20260605233751
+51.158.241.106 1 1 55979 20260614193128
+173.252.87.13 0 2 66911 
+173.252.69.25 0 1 54228 
+173.252.87.25 0 1 42576 
+173.252.69.13 0 1 1916 
+188.95.114.233 1 1 55887 20260602121557
+173.252.87.36 0 1 42576 
+63.124.68.6 2 12 670697 20260606120344
+52.37.37.33 1 1 56061 20260623174545
+173.252.70.45 0 1 45206 
+123.160.223.75 1 1 55973 20260617121558
+173.252.95.14 0 1 53407 
+173.252.70.32 0 1 49497 
+104.28.197.14 2 12 670697 20260606214636
+191.102.149.187 13 65 3509751 20260606124210
+74.125.208.6 1 1 55887 20260605131219
+69.63.184.5 0 2 67734 
+54.92.170.186 8 28 1843231 20260622103418
+185.178.195.194 1 1 55887 20260603051751
+173.252.70.63 2 2 111946 20260610012538
+173.252.82.28 1 1 858 20260625023518
+66.102.8.170 1 1 54802 20260617152446
+34.239.167.39 13 67 3864127 20260608165723
+87.106.33.230 1 1 56061 20260627050336
+173.252.95.1 0 1 89514 
+66.249.93.132 4 4 223648 20260606142812
+69.171.234.34 0 1 22280 
+173.252.87.27 0 2 106787 
+69.171.234.113 0 1 54746 
+173.252.69.27 0 1 1916 
+69.63.184.4 0 1 69612 
+69.63.184.112 1 1 49553 20260625023518
+45.148.10.245 1 1 55887 20260602113136
+138.197.85.255 1 2 265230 20260608011135
+2.188.38.155 39 73 5612243 20260613091018
+69.171.234.11 1 1 51020 20260610012421
+173.252.87.41 0 2 100822 
+66.102.8.165 0 3 90944 
+164.90.137.100 1 2 265322 20260613122722
+2.147.147.13 13 65 3509775 20260604095438
+173.252.87.125 0 1 63143 
+23.21.53.69 1 1 55979 20260616042853
+123.160.223.72 0 1 209349 
+89.198.175.197 33 137 7647031 20260620124051
+37.98.30.192 1 2 69657 20260617224134
+173.252.95.20 1 1 122752 20260625023523
+46.34.168.21 47 53 5094089 20260630172502
+188.253.50.7 1 3 92342 20260619001922
+173.252.87.29 1 1 55973 20260610012410
+98.89.175.179 1 1 56067 20260623115728
+173.252.69.29 0 1 2786 
+5.212.236.198 56 65 7005992 20260613074904
+173.252.70.12 0 2 98994 
+69.63.184.30 0 1 51328 
+176.58.99.96 12 72 4041175 20260609012017
+2.147.238.143 463 620 62511722 20260607205546
+5.201.220.45 418 464 49468538 20260613124505
+152.53.246.82 1 1 56061 20260630170420
+185.247.137.210 0 1 89514 
+173.252.95.113 0 1 20768 
+173.252.70.2 0 2 36363 
+173.252.69.114 0 1 1916 
+173.252.82.12 1 1 858 20260625023520
+173.252.87.114 0 1 89517 
+47.77.220.146 1 1 55973 20260617121610
+173.252.70.54 0 2 5442 
+142.93.71.200 1 2 265410 20260629221500
+31.57.184.39 1 1 55979 20260617060604
+151.232.104.3 5 7 235505 20260609141125
+35.170.162.125 2 2 111958 20260609163926
+66.249.93.166 1 1 55979 20260613102644
+74.125.208.7 4 4 223912 20260621101650
+44.209.117.207 1 1 55979 20260611231759
+172.237.121.160 22 75 4022807 20260609140628
+142.250.32.40 1 1 55887 20260607172637
+5.250.121.186 32 92 4910632 20260626015819
+45.61.187.30 1 1 55979 20260611060415
+45.84.107.174 1 1 55881 20260606095448
+173.252.82.30 1 1 56061 20260625023605
+100.49.63.68 1 1 55979 20260615233418
+51.89.45.116 1 1 56067 20260625224445
+216.40.72.234 1 1 55973 20260616035258
+173.252.95.8 1 2 68745 20260625023559
+69.171.234.31 0 1 22280 
+85.137.57.233 1 1 55881 20260601134622
+162.120.188.28 1 1 56061 20260623185037
+96.9.211.220 2 2 111866 20260609034617
+173.252.82.29 0 1 36777 
+45.63.34.37 12 65 3598775 20260613200149
+69.171.234.9 1 1 418 20260625023556
+69.171.234.19 0 1 46014 
+5.208.115.26 557 624 63626580 20260622122724
+34.205.11.22 1 1 55979 20260609020155
+31.2.247.123 53 115 6154335 20260624172724
+69.63.184.29 0 1 232946 
+69.171.234.35 0 1 62272 
+173.252.82.33 0 1 13044 
+69.63.184.26 0 1 16553 
+69.171.234.26 0 1 49497 
+160.3.24.37 2 12 670877 20260630172425
+34.222.172.115 1 1 55973 20260617073155
+89.199.176.127 64 137 7146164 20260621022159
+173.252.95.7 0 1 51581 
+37.129.235.6 13 67 3546858 20260628184822
+173.252.69.2 1 1 50684 20260625023523
+161.97.183.199 77 144 10307948 20260602122325
+152.42.225.238 1 1 56067 20260629071243
+173.252.95.17 0 1 370046 
+5.181.187.10 1 1 56061 20260628020224
+173.252.70.114 0 1 50467 
+51.158.248.202 12 76 4301879 20260604113016
+142.93.200.54 1 1 55979 20260613055417
+51.89.39.36 3 3 167845 20260612031020
+89.198.60.6 51 59 5977424 20260621101811
+95.164.233.158 13 65 3509751 20260604050954
+66.102.8.171 1 3 91165 20260617152446
+51.81.245.138 1 1 55887 20260606232254
+185.197.249.223 1 2 265410 20260630064336
+173.252.70.44 0 2 267679 
+173.252.95.0 0 1 45507 
+80.94.92.242 1 1 55979 20260617180643
+5.237.18.247 4 16 1071440 20260608144612
+173.252.95.23 0 2 459560 
+161.35.46.235 1 1 12427 20260630055753
+23.27.145.61 1 1 55881 20260605152437
+66.249.93.133 2 2 111874 20260606142117
+195.96.139.51 0 1 209349 
+173.252.70.36 0 1 49497 
+69.171.234.39 0 1 13878 
+173.252.70.13 0 1 73786 
+37.98.43.5 12 65 3598407 20260604164443
+188.229.9.18 152 173 17239788 20260617120703
+173.252.82.13 0 1 36777 
+66.102.8.164 2 5 371347 20260605131228
+178.33.123.144 12 64 3509261 20260619030906
+119.13.86.68 1 1 7622 20260602120150
+51.89.32.55 1 1 55887 20260604074142
+5.134.124.81 1 1 56067 20260628232738
+173.252.69.28 0 1 2786 
+173.252.95.112 0 1 54581 
+173.252.87.28 0 1 4969 
+137.184.41.126 1 1 12423 20260629050508
+69.63.184.45 0 1 232946 
+23.27.145.147 1 1 55881 20260603154353
+100.51.194.111 1 1 56067 20260628205352
+94.176.37.92 0 1 89514 
+46.164.74.109 20 80 4240604 20260602113140
+103.186.129.233 1 1 56061 20260628180518
+162.120.187.156 1 1 55973 20260619215029
+173.252.82.27 0 1 29610 
+84.55.2.163 1 1 55881 20260606001610
+170.64.232.172 3 4 181621 20260616015435
+69.63.184.42 0 2 64594 
+51.89.44.65 2 2 112134 20260629211715
+173.252.70.27 0 1 45206 
+81.215.199.165 1 1 55979 20260613050328
+44.217.144.79 1 1 55887 20260605222207
+51.68.179.234 3 3 168201 20260630215347
+174.138.45.146 1 1 12423 20260615162732
+173.252.95.26 0 2 107988 
+173.252.69.21 0 1 2786 
+31.70.67.141 1 1 56061 20260626075212
+5.211.42.246 21 23 2258538 20260623095823
+207.241.173.38 1 1 55887 20260602113155
+69.171.234.7 0 1 46014 
+69.63.184.14 0 1 69612 
+5.211.11.17 11 13 591283 20260618110545
+168.144.113.122 1 2 265230 20260605225202
+15.152.100.112 2 7 155609 20260603085250
+173.252.87.10 0 1 11305 
+5.255.124.172 1 1 55973 20260613202127
+END_VISITOR
+
+# Date - Pages - Hits - Bandwidth - Visits
+BEGIN_DAY 30
+20260601 23427 26266 2280811933 9
+20260602 543 734 58081274 11
+20260603 31 89 4520634 9
+20260604 69 334 19259361 9
+20260605 402 606 54202780 19
+20260606 18873 21014 2050365566 17
+20260607 7611 8424 841430760 7
+20260608 10738 11947 1012957968 10
+20260609 10612 11914 1131472358 14
+20260610 2905 3333 350185392 19
+20260611 6001 6564 684566738 5
+20260612 19 81 4349709 4
+20260613 4995 5646 511848592 20
+20260614 3949 4321 428173153 3
+20260615 2568 2838 294579683 7
+20260616 5923 6599 592202530 9
+20260617 4087 4505 426552273 22
+20260618 1185 1360 128316280 8
+20260619 53 184 9915687 5
+20260620 3709 4097 358425294 3
+20260621 1717 1956 207722235 9
+20260622 4016 4463 422482198 5
+20260623 3877 4191 402907040 9
+20260624 56 119 6531879 4
+20260625 14 75 4134989 14
+20260626 47 108 5713362 5
+20260627 4550 4967 445935804 8
+20260628 2706 3116 307519912 10
+20260629 5436 6121 559256758 8
+20260630 2740 2998 325262795 9
+END_DAY
+
+# Session range - Number of visits
+BEGIN_SESSION 7
+0s-30s 201
+15mn-30mn 9
+30s-2mn 18
+30mn-1h 13
+1h+ 36
+2mn-5mn 9
+5mn-15mn 5
+END_SESSION
+
+# URL - Pages - Bandwidth - Entry - Exit
+# The 25 first Pages must be first (order not required for others)
+BEGIN_SIDER 391
+/production_line/api/jobs/search 17883 31901789 0 0
+/users/login/ 15732 880840283 242 218
+/production_line/work/ 10700 2803797341 0 0
+/orders/ 10367 1261975273 3 3
+/ 9582 497372731 17 6
+/admin/login/ 8519 31850151 1 23
+/reports/ 8157 4840688536 0 1
+/production_line/api/job-details 7413 958606 0 0
+/production_line/api/job-info/ 7410 891473 0 0
+/jobs/ 6440 1796558266 1 0
+/inventory/ 4574 232239351 0 0
+/production_line/ 4562 239718567 0 0
+/maintenance/ 4561 349425129 0 0
+/accounting/ 4545 304495985 0 0
+/jobs/api/shortages/ 3258 174416 0 0
+/production_line/api/product-requires-workpage/ 2155 85780 0 0
+/orders/jobs-by-selection/ 2128 37830927 0 0
+/jobs/add/ 1171 83394301 1 0
+/production_line/api/products/ 1138 1147528 0 0
+/orders/products-by-models/ 594 858311 0 0
+/reports/api/metrics/ 293 930578 0 3
+/orders/create/ 170 18525011 0 0
+/manifest.json 117 100386 7 13
+/admin/ 100 1268100 0 0
+/orders/api/live-orders/ 57 1144394 0 0
+/jobs/edit/6726/ 2 148071 0 0
+/orders/public/43becf9c1942451b9de7ebc5e0de45e0/ 2 97501 0 0
+/orders/edit/601/ 4 440852 0 0
+/orders/edit/614/ 3 513947 0 0
+/orders/public/9f5361bcf6294cd2bdd58e63d7413e4c/ 2 90926 0 0
+/jobs/edit/7081/ 1 74797 0 0
+/orders/edit/674/ 3 424092 0 0
+/orders/label/714/ 1 81204 0 0
+/orders/public/93bdde9303fe4895a0298f7ef4aea054/ 1 77728 0 0
+/jobs/edit/6346/ 1 74584 0 0
+/jobs/edit/6312/ 1 74787 0 0
+/orders/edit/605/ 3 624369 0 0
+/orders/label/634/ 1 81260 0 0
+/orders/edit/693/ 3 328620 0 0
+/orders/label/630/ 1 103929 0 0
+/jobs/edit/6318/ 1 74814 0 0
+/orders/edit/719/ 3 410176 0 0
+/jobs/edit/6089/ 1 74787 0 0
+/jobs/edit/6315/ 1 74814 0 0
+/inventory/parts/inline_update/ 6 590 0 0
+/orders/edit/731/ 5 675476 0 0
+/jobs/edit/6425/ 1 75266 0 0
+/jobs/edit/7089/ 1 74797 0 0
+/orders/edit/596/ 1 112932 0 0
+/jobs/edit/6735/ 2 148071 0 0
+/orders/edit/629/ 5 662152 0 0
+/jobs/export/list/xlsx/ 1 44568 0 0
+/orders/edit/648/ 2 257536 0 0
+/orders/edit/661/ 2 314789 0 0
+/jobs/edit/6738/ 1 74814 0 0
+/orders/edit/659/ 1 108341 0 0
+/jobs/edit/6732/ 3 221633 0 0
+/inventory/parts/edit/25/ 1 55355 0 0
+/orders/warranty/s/cd9a09de067f4155893e8a362cb0b6a5/ 1 66104 0 0
+/orders/public/6cf63b44bbc04712b33f63ea6ea45bd1/ 1 72219 0 0
+/reports/open-jobs-list/ 2 306607 0 0
+/orders/edit/724/ 2 276218 0 0
+/jobs/edit/6979/ 1 74824 0 0
+/orders/edit/689/ 2 218379 0 0
+/orders/edit/677/ 3 372296 0 0
+/orders/edit/665/ 1 114725 0 0
+/orders/public/41f8f1c697c44ce2b27e6894075c660e/ 1 37812 0 0
+/jobs/edit/6493/ 1 74814 0 0
+/orders/edit/617/ 1 118937 0 0
+/jobs/edit/6854/ 1 74787 0 0
+/jobs/edit/5918/ 2 150748 0 0
+/orders/label/687/ 1 81309 0 0
+/jobs/edit/6736/ 2 148071 0 0
+/orders/edit/637/ 8 1050731 0 0
+/orders/public/ed205963e5fe42e491ef3ac974ce6474/ 2 75223 0 0
+/orders/edit/651/ 1 131840 0 0
+/jobs/edit/6372/ 1 74584 0 0
+/jobs/edit/5915/ 1 75374 0 0
+/orders/public/ee3a852da4f54f01b60bef313f3b8d29/ 1 55239 0 0
+/orders/label/618/ 1 88066 0 0
+/orders/edit/633/ 8 1062393 0 0
+/production_line/upholstery/upholstery/ 1 80904 0 0
+/orders/edit/685/ 5 607685 0 0
+/orders/edit/669/ 1 131170 0 0
+/orders/edit/703/ 4 462720 0 0
+/jobs/edit/5872/ 1 75084 0 0
+/jobs/edit/6310/ 4 299229 0 0
+/offline/ 51 2527412 2 2
+/orders/label/598/ 1 74840 0 0
+/reports/order-details/676/export/xlsx/ 1 6349 0 0
+/orders/edit/655/ 1 118973 0 0
+/orders/edit/621/ 2 259154 0 0
+/orders/edit/707/ 7 961922 0 0
+/jobs/edit/6296/ 2 150597 0 0
+/orders/edit/704/ 16 2078310 0 0
+/reports/order-details/604/export/xlsx/ 1 6389 0 0
+/jobs/edit/6150/ 1 75331 0 0
+/orders/edit/711/ 11 1194960 0 0
+/cgi-sys/suspendedpage.cgi 1 7622 1 1
+/jobs/edit/6847/ 1 75331 0 0
+/jobs/edit/6725/ 2 148071 0 0
+/jobs/edit/6841/ 1 75266 0 0
+/jobs/edit/6509/ 1 74814 0 0
+/jobs/edit/6728/ 3 221633 0 0
+/jobs/edit/6730/ 1 74509 0 0
+/orders/public/8763ab778d4e40a199077e309f11bf7e/ 3 136515 0 0
+/orders/public/a17287b45cab472dbcdddc74daf2fda1/ 1 46357 0 0
+/orders/edit/715/ 4 526878 0 0
+/orders/public/4178eb335da84fcb87a309d0a1e4c54c/ 1 51119 0 0
+/jobs/edit/5905/ 1 75374 0 0
+/orders/edit/609/ 4 438728 0 0
+/users/list/ 20 1772404 0 0
+/orders/public/0aab0a49036544a79a29ad6a20d71969/ 4 173761 0 0
+/jobs/edit/6517/ 1 74787 0 0
+/orders/public/be49b77aab8d4e7a979366ac2ac2a4ff/ 5 224807 0 0
+/orders/edit/642/ 9 1012991 0 0
+/orders/edit/634/ 10 1295062 0 0
+/jobs/edit/6404/ 1 75331 0 0
+/orders/edit/592/ 3 534950 0 0
+/orders/public/68fb278d4ece43aa9dcca6f659016202/ 3 122971 0 0
+/orders/public/6ed946a07846409382b8d57728bd3e17/ 1 59175 0 0
+/jobs/edit/6727/ 2 148071 0 0
+/orders/edit/725/ 1 136951 0 0
+/orders/edit/664/ 1 123932 0 0
+/jobs/edit/6759/ 1 75266 0 0
+/orders/edit/733/ 2 258078 0 0
+/jobs/edit/6889/ 1 74985 0 0
+/orders/edit/691/ 4 437203 0 0
+/jobs/edit/6654/ 1 74611 0 0
+/orders/label/705/ 1 107238 0 0
+/reports/api/user-insights/ 29 759996 1 1
+/orders/edit/607/ 3 450871 0 0
+/orders/edit/721/ 8 1058785 0 0
+/orders/label/594/ 1 84527 0 0
+/jobs/edit/6816/ 1 75266 0 0
+/jobs/edit/6570/ 1 74814 0 0
+/orders/edit/603/ 1 131880 0 0
+/inventory/products/ 12 1941174 0 0
+/orders/edit/640/ 8 1068414 0 0
+/orders/public/db6e1623760e44c192d556a2fd8877c5/ 1 36820 0 0
+/production_line/workpage/ 2 106993 0 0
+/jobs/edit/5871/ 1 75293 0 0
+/jobs/edit/6729/ 2 148071 0 0
+/orders/edit/604/ 5 1053571 0 0
+/orders/public/5a9f400cd0bc43ae859985a7cb583290/ 8 445516 3 3
+/orders/edit/611/ 3 425135 0 0
+/orders/public/fb30a9f95bf14cb38e4adfcef20946d4/ 5 214372 0 0
+/orders/edit/671/ 1 125650 0 0
+/jobs/edit/6414/ 1 75266 0 0
+/orders/edit/663/ 1 114329 0 0
+/orders/edit/709/ 3 412147 0 0
+/orders/public/90c3d94778e84efa97a6916d38694563/ 1 42206 0 0
+/orders/edit/734/ 1 128394 0 0
+/jobs/edit/6576/ 1 74509 0 0
+/jobs/edit/6733/ 2 148547 0 0
+/orders/edit/615/ 5 768618 0 0
+/orders/label/721/ 1 110653 0 0
+/jobs/edit/6371/ 2 149258 0 0
+/orders/edit/675/ 1 111559 0 0
+/orders/edit/667/ 1 132473 0 0
+/jobs/edit/6737/ 3 221633 0 0
+/orders/edit/623/ 1 130818 0 0
+/jobs/edit/6731/ 2 148071 0 0
+/orders/edit/635/ 5 582351 0 0
+/orders/edit/627/ 2 238442 0 0
+/orders/edit/701/ 6 723187 0 0
+/reports/logs/export/xlsx/ 1 14824 0 0
+/jobs/edit/6609/ 1 74787 0 0
+/jobs/edit/6334/ 2 150191 0 0
+/orders/edit/714/ 5 625882 0 0
+/production_line/carpentry/ 8 409437 0 0
+/maintenance/backup/ 8 35837035 0 1
+/orders/edit/653/ 2 228378 0 0
+/orders/edit/619/ 3 342248 0 0
+/orders/edit/687/ 10 1198170 0 0
+/orders/public/f50aed5bb13a44b2832198d28fede99d/ 1 47618 0 0
+/reports/logs-list/ 12 35716938 0 0
+/orders/edit/679/ 1 148688 0 0
+/orders/edit/598/ 4 463283 0 0
+/orders/edit/631/ 6 683463 0 0
+/jobs/edit/6666/ 1 75412 0 0
+/orders/label/638/ 2 221274 0 0
+/production_line/carpentry/cutting/ 4 214247 0 0
+/orders/edit/705/ 7 791504 0 0
+/orders/edit/657/ 1 123860 0 0
+/orders/edit/646/ 1 120276 0 0
+/jobs/edit/6575/ 1 74989 0 0
+/jobs/edit/7079/ 1 74814 0 0
+/orders/label/601/ 1 61714 0 0
+/orders/edit/654/ 1 123255 0 0
+/reports/order-details/ 3 42300 0 0
+/static/fonts/Vazirmatn/Vazirmatn-Regular.woff2 45 2280780 2 5
+/orders/edit/684/ 1 123874 0 0
+/orders/public/e7a767740b384eb8bc36bd4fed210791/ 1 76681 0 0
+/orders/public/c0f80e1f1b344bf0957236bcdc92b393/ 1 24641 0 0
+/orders/edit/729/ 1 109010 0 0
+/orders/public/18067070356945548d52b71df2d159b0/ 3 229968 0 0
+/jobs/edit/6561/ 1 75293 0 0
+/jobs/edit/6969/ 1 75293 0 0
+/orders/public/6117959bfb3641d78441aaa03092b1d3/ 4 179894 0 0
+/jobs/edit/6567/ 4 299229 0 0
+/orders/public/769320867c1344b5b62ac12b298db560/ 5 217510 0 0
+/orders/edit/717/ 8 1066666 0 0
+/orders/edit/699/ 6 726593 0 0
+/orders/public/b5e9bdbef44d478b8919b1dcdf260bdc/ 1 38791 0 0
+/orders/edit/713/ 1 113329 0 0
+/orders/label/619/ 1 81479 0 0
+/orders/label/676/ 1 84477 0 0
+/orders/public/3bd793c9ce0941ce9cb0da66c3640cf6/ 8 375161 0 0
+/orders/edit/720/ 4 542140 0 0
+/orders/label/628/ 1 104153 0 0
+/orders/label/635/ 1 61703 0 0
+/orders/edit/652/ 1 109729 0 0
+/orders/public/80f76f59a1824b7fba7b13541505a32e/ 1 38777 0 0
+/orders/edit/738/ 1 112279 0 0
+/users/edit/27/ 1 55588 0 0
+/jobs/edit/6956/ 1 75293 0 0
+/jobs/edit/6396/ 1 75266 0 0
+/inventory/materials/ 1 60076 0 0
+/static/fonts/Vazirmatn/Vazirmatn-Regular.ttf 45 5523840 2 2
+/jobs/edit/6269/ 3 226155 0 0
+/orders/edit/690/ 2 218430 0 0
+/orders/edit/608/ 9 1147415 0 0
+/orders/public/be4dc2e670f2431f96d09a35eb75e06a/ 1 47274 0 0
+/orders/public/cd9a09de067f4155893e8a362cb0b6a5/ 2 134100 0 0
+/jobs/edit/6724/ 2 148071 0 0
+/static/fonts/Vazirmatn/Vazirmatn-Bold.ttf 45 5536620 2 2
+/orders/edit/645/ 2 341482 0 0
+/orders/label/626/ 1 65055 0 0
+/orders/edit/706/ 2 218696 0 0
+/static/manifest.json 41 16720 2 2
+/orders/edit/712/ 1 130792 0 0
+/jobs/edit/6333/ 1 75063 0 0
+/inventory/models/1/edit/ 2 105991 0 0
+/jobs/edit/6417/ 1 75347 0 0
+/orders/edit/641/ 5 574223 0 0
+/jobs/edit/7095/ 1 74797 0 0
+/orders/public/8177f0c005764d5cb9c9ef29a14c4353/ 1 68693 0 0
+/inventory/products/4/edit/ 3 237624 0 0
+/orders/edit/668/ 1 114850 0 0
+/jobs/edit/6556/ 2 149628 0 0
+/jobs/edit/6855/ 1 74814 0 0
+/reports/job-list/ 1 355389 0 0
+/orders/public/6249499957594fd3aebb20a8a943d0ce/ 7 323731 0 0
+/jobs/edit/5923/ 2 150748 0 0
+/orders/edit/670/ 1 123498 0 0
+/orders/edit/636/ 1 127143 0 0
+/orders/public/15af57f5e96947ebb077efffe5f97e6d/ 2 74749 0 0
+/orders/edit/610/ 4 664350 0 0
+/jobs/edit/6552/ 1 75266 0 0
+/jobs/edit/6090/ 1 74787 0 0
+/orders/public/37feddf94fd540b888cd9205afa0f5f2/ 1 89976 0 0
+/orders/label/597/ 1 104204 0 0
+/orders/edit/628/ 2 259198 0 0
+/orders/edit/630/ 4 521565 0 0
+/orders/edit/676/ 11 1357825 0 0
+/jobs/edit/5921/ 1 75293 0 0
+/jobs/edit/6212/ 1 75266 0 0
+/orders/edit/616/ 2 239844 0 0
+/inventory/parts/edit/23/ 1 55333 0 0
+/orders/edit/649/ 1 123508 0 0
+/orders/edit/602/ 5 734972 0 0
+/jobs/edit/6479/ 1 75293 0 0
+/jobs/edit/6331/ 3 225319 0 0
+/orders/edit/658/ 1 127350 0 0
+/jobs/edit/6337/ 1 75063 0 0
+/orders/edit/732/ 4 540587 0 0
+/orders/public/484f43b13c8248d7914027856a86d218/ 2 82652 0 0
+/orders/edit/593/ 2 219402 0 0
+/orders/public/9636bd21803946b0b811486b6633e474/ 1 74043 0 0
+/jobs/edit/6773/ 1 74814 0 0
+/orders/edit/688/ 4 476023 0 0
+/orders/edit/700/ 10 1290009 0 0
+/orders/label/708/ 1 110429 0 0
+/orders/public/263500f06bc3461ea13fa8b2e60e5eaa/ 1 76691 0 0
+/jobs/edit/6734/ 2 148547 0 0
+/jobs/edit/6930/ 1 74797 0 0
+/orders/public/cf662e065f8f417db16f7e92826b0631/ 3 63672 0 0
+/orders/edit/597/ 6 910303 0 0
+/orders/edit/662/ 1 123454 0 0
+/orders/public/696726ef700347a8b516861cef9eadff/ 1 58165 0 0
+/production_line/upholstery/ 1 50711 0 0
+/orders/edit/594/ 3 460335 0 0
+/jobs/edit/7074/ 1 74787 0 0
+/jobs/edit/6403/ 1 75331 0 0
+/jobs/edit/7149/ 1 75293 0 0
+/orders/public/f222d6055e2e48039e387ec793cf21d5/ 4 250360 0 1
+/jobs/edit/6653/ 1 74611 0 0
+/jobs/edit/6564/ 3 224361 0 0
+/production_line/carpentry/assembly/ 13 1045218 0 0
+/orders/public/93aa4172c4154ecd96aa94ce961fc523/ 1 32756 0 0
+/orders/public/40cde8f8ab534d4ab32d12732a9e7a9e/ 1 41207 0 0
+/orders/label/686/ 1 84453 0 0
+/orders/public/0e7eaecb829645f1a7bf1aa0d7ac3ee3/ 1 52249 0 0
+/jobs/edit/6339/ 2 150191 0 0
+/orders/public/f2948b657a534c6bb04cde37b546f978/ 2 140316 0 0
+/production_line/painting/ 3 239511 0 0
+/jobs/edit/6530/ 1 75293 0 0
+/orders/public/d140215c337b4a1e8285fee63988ef25/ 2 140154 0 0
+/orders/edit/718/ 2 254686 0 0
+/inventory/models/ 4 246662 0 0
+/jobs/edit/6030/ 2 149655 0 0
+/orders/edit/702/ 8 984550 0 0
+/inventory/parts/ 12 2659859 0 0
+/orders/export/list/xlsx/ 5 95095 0 0
+/production_line/carpentry/cnc_tools/ 3 160807 0 0
+/users/add/ 5 274363 0 0
+/orders/edit/728/ 2 243215 0 0
+/orders/edit/730/ 3 406639 0 0
+/orders/edit/716/ 4 458440 0 0
+/jobs/edit/6391/ 1 74795 0 0
+/orders/edit/600/ 4 598899 0 0
+/jobs/edit/6481/ 1 74787 0 0
+/jobs/edit/7084/ 1 74797 0 0
+/orders/edit/644/ 1 121560 0 0
+/orders/edit/632/ 5 556670 0 0
+/orders/edit/647/ 1 119599 0 0
+/orders/edit/656/ 2 294072 0 0
+/jobs/edit/5925/ 1 75374 0 0
+/jobs/edit/6332/ 2 150329 0 0
+/orders/warranty/s/5a9f400cd0bc43ae859985a7cb583290/ 1 66085 0 0
+/orders/edit/643/ 2 259531 0 0
+/users/edit/33/ 1 55588 0 0
+/orders/edit/686/ 10 1193535 0 0
+/jobs/edit/6416/ 1 75266 0 0
+/orders/public/db2ea27839b64bff95d871bf6d5c3d9f/ 1 59898 0 0
+/jobs/edit/5922/ 1 75374 0 0
+/orders/edit/626/ 3 338886 0 0
+/orders/edit/599/ 5 609284 0 0
+/orders/label/629/ 1 110685 0 0
+/reports/job-details/ 2 21279 0 0
+/orders/edit/618/ 5 751960 0 0
+/jobs/edit/6335/ 2 150191 0 0
+/orders/edit/678/ 1 138186 0 0
+/orders/public/8e77ca29c2404998a77c7170f9db609e/ 2 145970 0 0
+/jobs/edit/6338/ 1 75063 0 0
+/orders/edit/660/ 1 112679 0 0
+/orders/public/080f5c6f70af478a8cdfd2f6d1caef59/ 1 41041 0 0
+/jobs/edit/6769/ 1 74877 0 0
+/orders/label/637/ 1 81246 0 0
+/jobs/edit/5926/ 2 150748 0 0
+/orders/label/620/ 1 74780 0 0
+/orders/public/07de6060b123459f80251731ba88efdf/ 1 20716 0 0
+/orders/edit/666/ 1 131966 0 0
+/orders/edit/620/ 3 352571 0 0
+/inventory/products/1/edit/ 1 79391 0 0
+/jobs/edit/6415/ 1 75266 0 0
+/jobs/edit/6664/ 1 75331 0 0
+/orders/edit/591/ 1 113396 0 0
+/orders/edit/638/ 5 677221 0 0
+/orders/edit/708/ 3 400739 0 0
+/jobs/edit/6336/ 2 150191 0 0
+/orders/edit/680/ 1 134339 0 0
+/jobs/edit/6625/ 1 75358 0 0
+/jobs/edit/7050/ 1 74814 0 0
+/orders/edit/650/ 1 123633 0 0
+/orders/label/641/ 1 68205 0 0
+/jobs/edit/6358/ 3 225600 0 0
+/orders/public/70760408ab3c47a5a5288037cca02c71/ 1 76662 0 0
+/orders/edit/595/ 2 280913 0 0
+/jobs/edit/5852/ 1 75320 0 0
+/static/fonts/Vazirmatn/Vazirmatn-Bold.woff2 45 2295900 2 2
+/orders/edit/722/ 1 111597 0 0
+/orders/edit/612/ 4 463306 0 0
+/orders/public/68203db63f1f41889df72c59a478679d/ 2 40394 0 0
+/orders/edit/672/ 1 110331 0 0
+/jobs/edit/6514/ 2 150586 0 0
+/users/edit/32/ 1 55584 0 0
+/orders/public/d15c039cf490458ba436d6f2554805b2/ 1 74157 0 0
+/orders/label/631/ 2 215736 0 0
+/jobs/edit/6118/ 1 74814 0 0
+/orders/edit/606/ 2 350404 0 0
+/jobs/edit/5920/ 1 75402 0 0
+/jobs/edit/6170/ 1 75331 0 0
+/orders/public/85e3dc0b299245ab9011df04a0fe0d4d/ 1 74444 0 0
+/orders/label/711/ 3 331203 0 0
+/jobs/edit/5864/ 1 75293 0 0
+/jobs/edit/6539/ 2 150597 0 0
+/users/edit/28/ 1 55599 0 0
+/static/orders/css/persian-datepicker.min.css.map 40 566560 2 2
+/orders/edit/736/ 1 138355 0 0
+/orders/public/c2fc03141130472ca19ae8056a2e9609/ 3 213725 0 0
+/orders/public/70223528aec24b84b2909e6775e288e9/ 2 90475 0 0
+/orders/edit/710/ 2 219590 0 0
+/orders/public/5a40dca4ef274f478ee7a8d0ad049a7d/ 3 240703 0 0
+/orders/label/633/ 1 81127 0 0
+/jobs/edit/6405/ 1 75331 0 0
+/jobs/edit/6330/ 1 75063 0 0
+/jobs/edit/6896/ 1 73562 0 0
+/production_line/undercoating/ 6 481339 0 0
+/orders/label/606/ 1 78071 0 0
+END_SIDER
+
+# Payload Range - Payload Frequency
+BEGIN_FILESIZE 7
+44-100 7156
+2K-5K 13545
+5K+ 111438
+1K-2K 2890
+0-44 53918
+500-1K 2873
+100-500 22227
+END_FILESIZE
+
+# Request Time Range - Request Time Frequency
+BEGIN_REQUESTTIME 0
+END_REQUESTTIME

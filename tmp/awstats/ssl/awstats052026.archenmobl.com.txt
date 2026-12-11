@@ -1,0 +1,666 @@
+AWSTATS DATA FILE 8.0 (build 20240604)
+# If you remove this file, all statistics for date 202605 will be lost/reset.
+# Last config file used to build this data file was /home/archenmo/tmp/awstats/ssl/awstats.archenmobl.com.conf.
+
+# Position (offset in bytes) in this file for beginning of each section for
+# direct I/O access. If you made changes somewhere in this file, you should
+# also remove completely the MAP section (AWStats will rewrite it at next
+# update).
+BEGIN_MAP 28
+POS_GENERAL 2086                
+POS_TIME 2760                
+POS_VISITOR 12871               
+POS_DAY 15032               
+POS_DOMAIN 3511                
+POS_LOGIN 3917                
+POS_ROBOT 4072                
+POS_WORMS 4324                
+POS_EMAILSENDER 4455                
+POS_EMAILRECEIVER 4598                
+POS_SESSION 15257               
+POS_FILESIZE 17028               
+POS_REQUESTTIME 17176               
+POS_SIDER 15463               
+POS_FILETYPES 4733                
+POS_DOWNLOADS 4986                
+POS_OS 5034                
+POS_BROWSER 5252                
+POS_SCREENSIZE 5910                
+POS_UNKNOWNREFERER 5984                
+POS_UNKNOWNREFERERBROWSER 6233                
+POS_ORIGIN 6387                
+POS_SEREFERRALS 6525                
+POS_PAGEREFS 6688                
+POS_SEARCHWORDS 6868                
+POS_KEYWORDS 7020                
+POS_MISC 2423                
+POS_ERRORS 7079                
+POS_CLUSTER 3773                
+POS_SIDER_404 7205                
+END_MAP
+
+# LastLine    = Date of last record processed - Last record line number in last log - Last record offset in last log - Last record signature value
+# FirstTime   = Date of first visit for history file
+# LastTime    = Date of last visit for history file
+# LastUpdate  = Date of last update - Nb of parsed records - Nb of parsed old records - Nb of parsed new records - Nb of parsed corrupted - Nb of parsed dropped
+# TotalVisits = Number of visits
+# TotalUnique = Number of unique visitors
+# MonthHostsKnown   = Number of hosts known
+# MonthHostsUnKnown = Number of hosts unknown
+BEGIN_GENERAL 8
+LastLine 20260601001031 2136 533455 12660556465510
+FirstTime 0
+LastTime 20260531164742
+LastUpdate 20260601154447 2136 0 2135 0 0
+TotalVisits 52                  
+TotalUnique 50                  
+MonthHostsKnown 0                   
+MonthHostsUnknown 53                  
+END_GENERAL
+
+# Misc ID - Pages - Hits - Bandwidth
+BEGIN_MISC 10
+WindowsMediaPlayerSupport 0 0 0
+QuickTimeSupport 0 0 0
+JavascriptDisabled 0 0 0
+RealPlayerSupport 0 0 0
+TotalMisc 0 0 0
+AddToFavourites 0 18 0
+JavaEnabled 0 0 0
+FlashSupport 0 0 0
+PDFSupport 0 0 0
+DirectorSupport 0 0 0
+END_MISC
+
+# Hour - Pages - Hits - Bandwidth - Not viewed Pages - Not viewed Hits - Not viewed Bandwidth
+BEGIN_TIME 24
+0 0 1 13684 1 3 2518
+1 0 0 0 2 4 14397
+2 79 155 8748795 77 90 571619
+3 2 2 111766 49 50 198361
+4 0 0 0 102 102 428795
+5 5 5 279405 27 28 149262
+6 1 1 55887 3 6 186928
+7 3 15 830289 4 5 8540
+8 0 0 0 1 1 0
+9 1 1 55887 2 2 0
+10 16 40 2566198 49 51 127849
+11 8 15 889430 13 22 535074
+12 1348 1475 58661997 288 293 527362
+13 17 70 3886755 16 28 548167
+14 3068 3534 249915320 908 911 1634231
+15 746 846 71700157 220 231 992914
+16 1479 1690 143337950 388 390 624392
+17 0 0 0 105 109 505890
+18 2 4 530460 7 10 73150
+19 0 0 0 1 1 4264
+20 2 2 111768 5 6 17060
+21 0 0 0 2 2 8378
+22 2 4 530460 106 115 963955
+23 1 4 402185 39 42 175487
+END_TIME
+
+# Domain - Pages - Hits - Bandwidth
+# The 25 first Pages must be first (order not required for others)
+BEGIN_DOMAIN 13
+ir 6710 7672 530787529
+us 42 133 8162158
+in 10 25 1652911
+gb 5 6 368946
+es 3 3 167643
+za 2 2 55881
+ru 2 3 201282
+se 1 2 265230
+fr 1 12 759353
+lt 1 3 83249
+gr 1 1 12451
+be 1 1 55881
+cn 1 1 55879
+END_DOMAIN
+
+# Cluster ID - Pages - Hits - Bandwidth
+BEGIN_CLUSTER 0
+END_CLUSTER
+
+# Login - Pages - Hits - Bandwidth - Last visit
+# The 10 first Pages must be first (order not required for others)
+BEGIN_LOGIN 0
+END_LOGIN
+
+# Robot ID - Hits - Bandwidth - Last visit - Hits on robots.txt
+# The 25 first Hits must be first (order not required for others)
+BEGIN_ROBOT 3
+Googlebot/ 51 2852240 20260531150220 0
+Googlebot\-Image/ 2 298863 20260531150225 0
+SemrushBot/ 1 55887 20260530050025 0
+END_ROBOT
+
+# Worm ID - Hits - Bandwidth - Last visit
+# The 5 first Hits must be first (order not required for others)
+BEGIN_WORMS 0
+END_WORMS
+
+# EMail - Hits - Bandwidth - Last visit
+# The 20 first Hits must be first (order not required for others)
+BEGIN_EMAILSENDER 0
+END_EMAILSENDER
+
+# EMail - Hits - Bandwidth - Last visit
+# The 20 first hits must be first (order not required for others)
+BEGIN_EMAILRECEIVER 0
+END_EMAILRECEIVER
+
+# Files type - Hits - Bandwidth - Bandwidth without compression - Bandwidth after compression
+BEGIN_FILETYPES 10
+jpg 6 175836 0 0
+json 10 7260 0 0
+woff2 6 305112 0 0
+js 957 17324031 0 0
+css 15 250884 0 0
+map 3 42492 0 0
+ttf 6 737364 0 0
+html 6754 515190692 0 0
+png 106 8582271 0 0
+Unknown 1 12451 0 0
+END_FILETYPES
+
+# Downloads - Hits - Bandwidth
+BEGIN_DOWNLOADS 0
+END_DOWNLOADS
+
+# OS ID - Hits
+BEGIN_OS ID - Hits - Pages 11
+macosx9 1 1
+win7 1 1
+linux 74 19
+win10 7668 6719
+androidkitkat 1 1
+macosx15 34 18
+android10 78 15
+linuxubuntu 2 1
+ios_iphone 1 1
+Unknown 3 3
+win8.1 1 1
+END_OS
+
+# Browser ID - Hits - Pages
+BEGIN_BROWSER 30
+netscape5.0 2 2
+chrome105.0.0.0 2 1
+chrome148.0.0.0 1812 1531
+firefox83.0 1 1
+safari17.5 1 1
+chrome50.0.2661.102 1 1
+chrome149.0.0.0 1 1
+chrome90.0.4430.85 1 1
+safari26.3 5 5
+chrome124.0.0.0 19 5
+chrome122.0.0.0 1 1
+chrome120.0.0.0 2 2
+chrome48.0.2564.95 1 1
+chrome145.0.0.0 2 1
+chrome100.0.4896.60 1 1
+chrome125.0.0.0 1 1
+chrome142.0.0.0 4 2
+chrome99.0.4844.51 1 1
+firefox134.0 2 1
+chrome99.0.4844.84 1 0
+chrome131.0.0.0 28 11
+chrome132.0.0.0 65 13
+chrome130.0.0.0 12 5
+Unknown 2 2
+firefox142.0 2 1
+safari13.1.2 2 1
+chrome147.0.0.0 5763 5118
+chrome146.0.0.0 3 2
+firefox150.0 125 66
+chrome33.0.1750.152 1 1
+END_BROWSER
+
+# Screen size - Hits
+BEGIN_SCREENSIZE 0
+END_SCREENSIZE
+
+# Unknown referer OS - Last visit date
+BEGIN_UNKNOWNREFERER 3
+greedyhand/0.1 20260531103430
+Mozilla/5.0_(l9scan/2.0.133313e23373e2538313e2033313;__https://leakix.net) 20260531101730
+Python/3.11_aiohttp/3.13.5 20260531102730
+END_UNKNOWNREFERER
+
+# Unknown referer Browser - Last visit date
+BEGIN_UNKNOWNREFERERBROWSER 2
+Python/3.11_aiohttp/3.13.5 20260531102730
+greedyhand/0.1 20260531103430
+END_UNKNOWNREFERERBROWSER
+
+# Origin - Pages - Hits 
+BEGIN_ORIGIN 6
+From0 36 85
+From1 1 1
+From2 1 1
+From3 1 1
+From4 6741 7776
+From5 0 0
+END_ORIGIN
+
+# Search engine referers ID - Pages - Hits
+BEGIN_SEREFERRALS 1
+www_google_com 1 1
+END_SEREFERRALS
+
+# External page referers - Pages - Hits
+# The 25 first Pages must be first (order not required for others)
+BEGIN_PAGEREFS 1
+https://mail.archenmobl.com 1 1
+END_PAGEREFS
+
+# Search keyphrases - Number of search
+# The 10 first number of search must be first (order not required for others)
+BEGIN_SEARCHWORDS 0
+END_SEARCHWORDS
+
+# Search keywords - Number of search
+# The 25 first number of search must be first (order not required for others)
+BEGIN_KEYWORDS 0
+END_KEYWORDS
+
+# Errors - Hits - Bandwidth
+BEGIN_ERRORS 4
+401 1 53
+404 1032 5039635
+403 14 51862
+302 1382 0
+END_ERRORS
+
+# URL with 404 errors - Hits - Last URL referrer
+BEGIN_SIDER_404 247
+//wp-content/plugins/hellopress/wp_filemanager.php 1 -
+/wp-admin/css/index.php 1 -
+/fone1.php 3 -
+/console/ 1 -
+/wp-content/upgrade/index.php 1 -
+/wp-content/themes/hideo/network.php 1 -
+/wp-content/plugins/WordPressCore/ 1 -
+/wp-content/plugins/ninja-forms-uploads/readme.txt 1 -
+/api/graphql 1 -
+/ww5.php 3 -
+/my-account/ 2 -
+/xleet.php 3 -
+/.env.backup 1 -
+/members/.env 1 -
+/.env.save 2 -
+/.env2 1 -
+/wp-good.php 4 -
+/___proxy_subdomain_whm/login 1 -
+/.env.yml 1 -
+/wp-includes/images/ 1 -
+/zup.php73 3 -
+/.env.uat 1 -
+/wp-content/plugins/simple/simple.php 1 -
+/wp-content/themes/seotheme/db.php 1 www.google.com
+/dash/.env 1 -
+/kbfr.php 1 -
+/cgi-bin/ 4 -
+/edit.php 3 -
+/users/ 490 https://archenmobl.com/serviceworker.js
+/abcd.php 4 -
+/xmlrpc.php 3 -
+/NewFile.php 3 -
+/new/.env 2 -
+/manager.php 3 -
+/wp-content/themes/Divi/404.php 1 -
+/wp-content/themes/pridmag/il.php 3 -
+/.git/credentials 1 -
+/.git/config 2 -
+/users/login/%3Fnext=/ 2 https://archenmobl.com/
+/wp-content/worksec.php 1 -
+/404.php 4 -
+/uploads/ 1 -
+/gecko-new.php 3 -
+/classwithtostring.php 4 -
+/api/gql 1 -
+/.env.local 2 -
+/wp-admin/images/ 1 -
+/wp-admin/js/ 3 -
+/wp-admin/images/index.php 1 -
+/bgymj.php 3 -
+/login/.env 2 -
+/wp-admin/wp.php 3 -
+/wp-admin/network/index.php 1 -
+/.env.bak 1 -
+/i.php 3 -
+//wp-2019.php 1 -
+/min.php 3 -
+/index/function.php 4 -
+/.env.txt 1 -
+/.env.live 1 -
+/themes.php 4 -
+/.git-credentials 1 -
+/sites/default/files/ 1 binance.com
+/wp-content/themes/twentynineteen/404.php 1 -
+/wp-includes/html-api/ 1 -
+/.env.json 1 -
+/wp-content/themes/index.php 5 -
+/wp.php 3 -
+/files/ 1 binance.com
+/w.php 3 -
+/admin.php 4 -
+/wp-login.php 7 -
+/site/.env 1 -
+/function/function.php 4 -
+/account/.env 1 -
+/wso.php 3 -
+/dashboard/.env 2 -
+/wp-content/plugins/fusion-builder/assets/css/side-header.min.css 1 -
+/worksec.php 1 -
+/.env.old 1 -
+/wp-Blogs.php 3 -
+/wp-includes/fonts/ 3 -
+/aa.php 3 -
+/wp-mail.php 3 -
+/wp-admin/js/index.php 4 -
+/.env~ 1 -
+/php-cgi/php-cgi.exe 1 -
+/server-status 1 -
+/2.php 3 -
+/v2/_catalog 1 -
+/.env.prod 2 -
+/u.php 3 -
+/info.php 5 -
+/.env 4 -
+/api 1 -
+/bthil.php 3 -
+/apps/.env 1 -
+/wp-content/plugins/pwnd-1/pwnd.php 1 -
+/config.json 1 -
+/222.php 3 -
+/wp-plain.php 2 www.google.com
+//atomlib.php 1 -
+/wp-includes/Requests/library/index.php 3 -
+/wp-admin/user/index.php 2 -
+/wp-content/uploads/ 4 -
+/wp-content/plugins/pwnd/pwnd.php 1 -
+/wp-includes/Requests/src/Response/about.php 1 -
+/sagax1.php 3 -
+/default.php 3 -
+/json/version 1 -
+/wp-trackback.php 1 -
+/wp-admin/includes/index.php 1 -
+/doors-test-article 1 -
+/wp-admin/classwithtostring.php 3 -
+/wp-content/plugins/index.php 2 -
+/wp-json/gravitysmtp/v1/tests/mock-data 2 -
+/bless.php 3 -
+/bolt.php 3 -
+/wp-includes/.cache_key 1 -
+/about 1 -
+/wp-includes/fonts/index.php 3 -
+/cv.php 3 -
+/adminfuns.php 4 -
+/a.php 3 -
+/.env.test 1 -
+/php.php 3 -
+/.env.remote 1 -
+/telescope/requests 1 -
+/assets/images/accesson.php 1 -
+/wp-json/wp/v2/posts 1 -
+/s/133313e23373e2538313e2033313/_/ 1 -
+/wp-content/plugins/ninja-forms-uploads/assets/css/file-upload.css 1 -
+/goods.php 4 -
+/elp.php 3 -
+/alfa.php 3 -
+/api/users/tokens/provision/ 1 -
+/about-us-3/ 1 -
+/inputs.php 4 -
+/atomlib.php 3 -
+/wp-content/themes/twentytwentyone/404.php 1 -
+/.env.preprod 1 -
+/wp-admin/ 6 -
+/rip.php 4 -
+/wp-content/plugins/cidaas-pro-master/composer.json 1 -
+/.env.sample 1 -
+/web/.env 2 -
+/server 1 -
+/155.php 3 -
+/ecp/Current/exporttool/microsoft.exchange.ediscovery.exporttool.application 1 -
+/.env.staging 1 -
+/contact-us 1 -
+/wp-includes/ 1 -
+/wp-includes/PHPMailer/ 1 -
+/login/ 1 -
+/.env.docker 1 -
+/secure/.env 1 -
+/edit-tags.php 3 -
+/h.php 3 -
+/graphql 1 -
+/.env.dev 1 -
+/wp-content/plugins/wp-google-map-plugin/assets/css/modal.css 1 -
+/.env.swp 1 -
+/.env.yaml 1 -
+/admin/.env 3 -
+/.env.ci 1 -
+/wp-admin/css/colors/ectoplasm/ 4 -
+/1.php 3 -
+/wp-content/plugins/fix/up.php 1 -
+/666.php 3 -
+/ 2 https://archenmobl.com/
+/rjbqataf.php 1 www.google.com
+/p.php 3 -
+/graphql/api 1 -
+/wp-admin/maint/index.php 1 -
+/wepgxrrx.php 1 www.google.com
+/randkeyword.PhP7 4 -
+/file.php 4 -
+/aaa.php 3 -
+/about.php 4 -
+/blog-verify 2 -
+/sf.php 1 -
+/autoload_classmap.php 1 -
+/.env.example 1 -
+/an.php 1 -
+/wp-content/plugins/wp-google-map-gold/Licensing/README_License.txt 1 -
+/wpc.php 3 -
+/public/.env 1 -
+/wp-admin/index.php 2 -
+/wp-content/plugins/wp-multi-store-locator-pro/readme.txt 1 -
+/server/.env 1 -
+/member/.env 1 -
+/wp-content/uploads/index.php 5 -
+/.well-known/security.txt 1 -
+/wp-content/cache/index.php 1 -
+/wp-json/bm/v1/ 1 -
+/wp-content/index.php 5 -
+/ws.php 1 -
+/ws83.php 3 -
+/archive.php 3 -
+/wp-content/admin.php 4 -
+/backend/.env 1 -
+/.env.development 1 -
+/.env1 1 -
+/atex1.php 3 -
+/.env.dist 1 -
+/ioxi-o.php 4 -
+/term.php 3 -
+/wp-blink.php 3 -
+/chosen.php 5 -
+/class-t.api.php 4 -
+/wp-content/themes/admin.php 4 -
+/simple.php 4 -
+/ws54.php 3 -
+/images/ 1 binance.com
+/wk/index.php 4 -
+/.env.stage 1 -
+/x.php 3 -
+/wp-admin/css/ 1 binance.com
+/nw.php 3 -
+/.env_copy 1 -
+/abc.php 1 -
+/php8.php 3 -
+/robots.txt 20 -
+/.env.production 1 -
+/login.action 1 -
+/ncx.php 3 -
+/k.php 3 -
+/wp-conf.php 1 -
+/defaults.php 1 -
+/.well-known/ 5 -
+/cache.php 1 -
+/deepseek_d.php 3 -
+/api/.env 5 -
+/.DS_Store 1 -
+/app/.env 5 -
+/bank/.env 2 -
+/w1.php 3 -
+/core/.env 2 -
+/vx.php 3 -
+/a7.php 3 -
+/wp-content/languages/index.php 1 -
+/ms-edit.php 3 -
+/96i.php 3 -
+/as.php 4 -
+/wap.php 3 -
+/api/users/users/ 1 -
+/wp-content/ 3 -
+END_SIDER_404
+
+# Host - Pages - Hits - Bandwidth - Last visit date - [Start date of last visit] - [Last page of last visit]
+# [Start date of last visit] and [Last page of last visit] are saved only if session is not finished
+# The 25 first Hits must be first (order not required for others)
+BEGIN_VISITOR 53
+178.131.152.233 6387 7198 498220983 20260531164742
+2.147.164.130 230 252 20292921 20260531145252
+2.147.135.124 77 142 7933561 20260530023214
+52.16.245.145 15 68 3830874 20260531131734
+5.237.28.203 13 65 3509775 20260531145256
+209.50.160.79 4 4 223524 20260531055730
+85.137.57.233 3 3 167643 20260531112532
+104.164.173.150 2 9 554138 20260531104737
+107.172.195.142 2 2 111762 20260531113939
+160.119.76.58 2 2 55881 20260528134005
+46.51.124.111 2 14 774402 20260523072652
+103.196.9.238 2 9 554138 20260531152744
+51.77.82.63 2 2 111774 20260529074214
+66.244.74.70 2 12 670697 20260531145259
+103.196.9.174 2 9 554138 20260531102003
+23.105.145.14 1 1 55881 20260530103454
+193.32.248.243 1 2 145401 20260531101930
+65.21.124.77 1 8 498263 20260531113232
+104.164.173.50 1 1 55881 20260531104726
+52.0.245.198 1 1 55887 20260529205156
+103.196.9.215 1 1 55881 20260531140409
+74.50.84.235 1 1 55887 20260529064509
+185.223.82.8 1 1 55887 20260530032411
+104.164.173.9 1 1 55881 20260531140404
+5.133.192.87 1 2 265230 20260527182635
+172.80.163.236 0 1 13684 
+91.196.152.166 0 1 89514 
+104.28.196.78 0 2 256781 
+208.84.100.201 1 1 55887 20260531125730
+104.28.196.77 1 2 145404 20260526230649
+198.13.159.15 1 1 55881 20260531113414
+178.105.99.125 1 1 55884 20260531102018
+178.128.207.138 1 1 12451 20260531101730
+103.4.251.23 1 1 55881 20260531152737
+60.5.26.120 1 1 55879 20260527035749
+209.50.177.174 1 1 55881 20260531055804
+51.81.245.138 1 1 55887 20260531103430
+138.197.154.181 1 2 265230 20260528222445
+144.126.222.57 1 1 4244 20260528143901
+57.128.202.65 1 1 55881 20260530020012
+103.196.9.188 1 1 55881 20260531101814
+34.34.253.210 1 1 55887 20260531102730
+91.196.152.149 1 1 55881 20260531104935
+103.4.251.77 1 1 55881 20260531113925
+174.138.95.154 1 2 265230 20260526221623
+161.115.234.120 1 1 55881 20260529205850
+89.116.30.226 1 3 83249 20260531140300
+103.81.230.24 1 2 265230 20260531101713
+107.189.7.156 1 8 498263 20260531102256
+87.248.155.108 1 1 55887 20260526093844
+213.44.27.135 1 12 759353 20260530020024
+103.4.250.110 1 1 55881 20260531101810
+159.203.15.207 1 2 265230 20260528182936
+END_VISITOR
+
+# Date - Pages - Hits - Bandwidth - Visits
+BEGIN_DAY 7
+20260523 2 15 788086 1
+20260526 3 7 723302 3
+20260527 3 4 376996 3
+20260528 5 7 590585 4
+20260529 4 4 223542 4
+20260530 81 157 8860563 5
+20260531 6682 7670 531065319 32
+END_DAY
+
+# Session range - Number of visits
+BEGIN_SESSION 7
+30mn-1h 1
+15mn-30mn 1
+5mn-15mn 1
+30s-2mn 1
+2mn-5mn 1
+1h+ 1
+0s-30s 46
+END_SESSION
+
+# URL - Pages - Bandwidth - Entry - Exit
+# The 25 first Pages must be first (order not required for others)
+BEGIN_SIDER 40
+/ 987 51253221 1 0
+/jobs/ 687 134546674 0 0
+/inventory/ 495 25132770 0 0
+/reports/ 488 142969777 0 0
+/maintenance/ 483 36986742 0 0
+/production_line/ 482 25327348 0 0
+/orders/ 480 33956823 0 0
+/accounting/ 479 32090787 0 0
+/admin/login/ 457 1700278 1 2
+/inventory/parts/inline_update/ 408 37770 0 0
+/jobs/api/shortages/ 344 25600 0 0
+/production_line/api/product-requires-workpage/ 302 12038 0 0
+/jobs/add/ 199 14159227 0 0
+/production_line/api/products/ 197 206887 0 0
+/users/login/ 172 9556319 49 47
+/admin/ 34 442204 0 0
+/reports/api/metrics/ 22 69266 0 0
+/orders/api/live-orders/ 8 112 0 0
+/manifest.json 7 6006 0 2
+/inventory/parts/ 6 1327180 0 0
+/inventory/materials/ 4 240662 0 0
+/reports/api/user-insights/ 3 70585 0 0
+/static/fonts/Vazirmatn/Vazirmatn-Bold.ttf 3 369108 0 0
+/static/fonts/Vazirmatn/Vazirmatn-Regular.ttf 3 368256 0 0
+/static/fonts/Vazirmatn/Vazirmatn-Bold.woff2 3 153060 0 0
+/___proxy_subdomain_cpanel 1 12451 1 1
+/inventory/materials/edit/1/ 1 59688 0 0
+/production_line/packaging/ 1 53501 0 0
+/static/orders/css/persian-datepicker.min.css.map 3 42492 0 0
+/offline/ 3 148659 0 0
+/production_line/carpentry/cutting/ 3 160877 0 0
+/inventory/products/ 3 485289 0 0
+/reports/job-details/ 1 6654 0 0
+/reports/open-jobs-list/ 1 92047 0 0
+/static/fonts/Vazirmatn/Vazirmatn-Regular.woff2 3 152052 0 0
+/inventory/materials/add/ 1 59626 0 0
+/inventory/parts/edit/31/ 1 55351 0 0
+/maintenance/backup/ 1 3905556 0 0
+/static/manifest.json 3 1254 0 0
+/production_line/carpentry/ 1 51174 0 0
+END_SIDER
+
+# Payload Range - Payload Frequency
+BEGIN_FILESIZE 7
+44-100 410
+100-500 88
+2K-5K 1073
+1K-2K 215
+500-1K 7
+5K+ 6601
+0-44 1972
+END_FILESIZE
+
+# Request Time Range - Request Time Frequency
+BEGIN_REQUESTTIME 0
+END_REQUESTTIME

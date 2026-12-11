@@ -17,9 +17,11 @@ from django.db import transaction, IntegrityError
 from inventory.models import Product, Part
 from .models import ProductionLog, SectionChoices, today_jdate
 from jobs.models import ProductionJob
+from users.models import CustomUser
 from .forms import WorkEntryForm
 from .utils import (
     get_user_role,
+    is_daily_work_administrator,
     role_to_section,
     is_parts_based,
     is_products_based,
@@ -45,6 +47,12 @@ def is_manager_or_accountant(user) -> bool:
     """Allow only managers or accountants."""
     role = get_user_role(user)
     return role in ("manager", "accountant")
+
+
+def _work_entry_targets_for_section(section: str) -> list[CustomUser]:
+    """Return active production workers whose role maps to the chosen section."""
+    users = CustomUser.objects.filter(is_active=True).order_by('full_name', 'username')
+    return [user for user in users if role_to_section(get_user_role(user)) == section]
 
 
 def _count_open_jobs_for_section(section: str) -> int:
@@ -737,8 +745,9 @@ def delete_part_log_view(request, log_id: int):
 
 @login_required
 def work_entry_select_view(request):
-    """Section chooser for managers (reuses the same template)."""
-    if get_user_role(request.user) != "manager":
+    """Section chooser for managers and the dedicated Administrator account."""
+    is_admin = is_daily_work_administrator(request.user)
+    if get_user_role(request.user) != "manager" and not is_admin:
         return HttpResponseForbidden("فقط مدیر می‌تواند این بخش را مشاهده کند.")
 
     section_tiles = [
@@ -790,10 +799,13 @@ def work_entry_select_view(request):
         {"name": "ایجاد کار", "slug": "create", "icon": ""},
     ]
 
+    if is_admin:
+        section_tiles = [item for item in section_tiles if item['slug'] != 'create']
+
     if request.method == 'POST':
         selected_slug = (request.POST.get('section') or '').strip()
         valid_slugs = {item['slug'] for item in section_tiles}
-        if selected_slug == 'create':
+        if selected_slug == 'create' and not is_admin:
             return redirect('production_line:create_job')
         if selected_slug in valid_slugs:
             return redirect('production_line:work_entry_manager', section=selected_slug)
@@ -801,18 +813,41 @@ def work_entry_select_view(request):
 
     return render(request, "production_line/work_entry.html", {
         "sections": section_tiles,
-        "page_title": "ایجاد یا ویرایش کار",
-        "title": "انتخاب بخش برای ثبت کار روزانه",
-        "back_url": reverse('production_line:index'),
+        "page_title": "ثبت کار روزانه برای کاربر" if is_admin else "ایجاد یا ویرایش کار",
+        "title": "انتخاب بخش و کاربر" if is_admin else "انتخاب بخش برای ثبت کار روزانه",
+        "back_url": reverse('dashboard') if is_admin else reverse('production_line:index'),
     })
 
 @login_required
 def work_entry_manager_view(request, section: str):
-    """Manager version of daily work entry for any section."""
-    if get_user_role(request.user) != "manager":
+    """Manager/Admin entry for any section, with worker attribution for admins."""
+    is_admin = is_daily_work_administrator(request.user)
+    if get_user_role(request.user) != "manager" and not is_admin:
         return HttpResponseForbidden("فقط مدیر می‌تواند این بخش را مشاهده کند.")
 
     canonical_section = normalize_section_slug(section)
+    if is_admin and canonical_section not in {value for value, _label in SectionChoices.choices}:
+        raise Http404
+
+    target_users = _work_entry_targets_for_section(canonical_section) if is_admin else []
+    selected_target_id = (
+        request.POST.get('target_user') if request.method == 'POST'
+        else request.GET.get('target_user')
+    ) or ''
+    if request.method != 'POST' and len(target_users) == 1:
+        selected_target_id = str(target_users[0].pk)
+    selected_target_user = next(
+        (user for user in target_users if str(user.pk) == str(selected_target_id)),
+        None,
+    )
+    entry_user = selected_target_user if is_admin else request.user
+    if is_admin and entry_user:
+        entry_role = get_user_role(entry_user) or getattr(entry_user, 'role', '')
+    else:
+        entry_role = 'manager'
+    entry_url = reverse('production_line:work_entry_manager', kwargs={'section': canonical_section})
+    if is_admin and selected_target_user:
+        entry_url = f'{entry_url}?target_user={selected_target_user.pk}'
 
     default_job_number = None
     dj = ProductionJob.objects.filter(is_default=True).first()
@@ -833,6 +868,9 @@ def work_entry_manager_view(request, section: str):
             is_scrap = form.cleaned_data.get('is_scrap')
             is_external = form.cleaned_data.get('is_external')
 
+            if is_admin and not selected_target_user:
+                form.add_error(None, "ابتدا یک کاربر فعال و مجاز برای این بخش انتخاب کنید.")
+
             if is_parts_based(canonical_section) and not selected_part:
                 form.add_error('part', "انتخاب قطعه الزامی است.")
             elif is_products_based(canonical_section) and not selected_product:
@@ -844,7 +882,7 @@ def work_entry_manager_view(request, section: str):
             if not form.errors:
                 if is_parts_based(canonical_section):
                     ProductionLog.objects.create(
-                        user=request.user, role="manager", section=canonical_section,
+                        user=entry_user, role=entry_role, section=canonical_section,
                         model=form.cleaned_data['model'], part=selected_part,
                         produced_qty=form.cleaned_data.get('produced_qty') or 0,
                         scrap_qty=form.cleaned_data.get('scrap_qty') or 0,
@@ -921,7 +959,7 @@ def work_entry_manager_view(request, section: str):
                             unique_parts = sorted(set(missing_parts))
                             msg = "موجودی قطعات زیر کافی نیست: " + "، ".join(unique_parts)
                             messages.error(request, msg)
-                            return redirect('production_line:work_entry_manager', section=section)
+                            return redirect(entry_url)
                     # For assembly section also ensure sufficient raw materials (skip for external)
                     if not form.errors and canonical_section == SectionChoices.ASSEMBLY and selected_product and not bool(is_external):
                         try:
@@ -944,7 +982,7 @@ def work_entry_manager_view(request, section: str):
                             unique_mats = sorted(set(missing_materials))
                             msg = "موجودی مواد اولیه زیر کافی نیست: " + "، ".join(unique_mats)
                             messages.error(request, msg)
-                            return redirect('production_line:work_entry_manager', section=section)
+                            return redirect(entry_url)
 
                     if not form.errors:
                         # Update default job flags
@@ -957,7 +995,7 @@ def work_entry_manager_view(request, section: str):
                         # English: for deposit (امانی) jobs, external coils are not allowed
                         if getattr(job_obj, 'job_label', '') == 'deposit' and bool(is_external):
                             messages.error(request, "برای کار امانی امکان انتخاب کلاف بیرون وجود ندارد.")
-                            return redirect('production_line:work_entry_manager', section=section)
+                            return redirect(entry_url)
                         log_created = False
                         try:
                             # English: the atomic block is required so that a failed
@@ -965,8 +1003,8 @@ def work_entry_manager_view(request, section: str):
                             # (ProductionLog.save() inserts first, then applies stock).
                             with transaction.atomic():
                                 ProductionLog.objects.create(
-                                    user=request.user,
-                                    role="manager",
+                                    user=entry_user,
+                                    role=entry_role,
                                     section=canonical_section,
                                     model=form.cleaned_data['model'],
                                     part=selected_part,
@@ -979,10 +1017,10 @@ def work_entry_manager_view(request, section: str):
                                 log_created = True
                         except IntegrityError:
                             messages.error(request, "این شماره کار پیش‌تر در این بخش ثبت شده است.")
-                            return redirect('production_line:work_entry_manager', section=section)
+                            return redirect(entry_url)
                         except Exception:
                             messages.error(request, "موجودی محصول/قطعه کافی نیست")
-                            return redirect('production_line:work_entry_manager', section=section)
+                            return redirect(entry_url)
 
                         # English: close the job only when its scrap log was actually created.
                         if log_created and bool(is_scrap):
@@ -993,7 +1031,7 @@ def work_entry_manager_view(request, section: str):
 
                 if not form.errors and not inventory_failed:
                     messages.success(request, "ثبت با موفقیت انجام شد.")
-                    return redirect('production_line:work_entry_manager', section=section)
+                    return redirect(entry_url)
     else:
         initial = {'job_number': default_job_number} if default_job_number else None
         form = WorkEntryForm(user=request.user, section_override=canonical_section, initial=initial)
@@ -1168,11 +1206,14 @@ def work_entry_manager_view(request, section: str):
         "title": f"ثبت کار روزانه - {section_label}",
         "show_logout": True,
         "open_jobs": [],
-        "back_url": reverse('production_line:index'),
+        "back_url": reverse('dashboard') if is_admin else reverse('production_line:index'),
         "open_jobs_data": open_jobs_data,
         "label_colors": label_colors,
         "label_text_colors": label_text_colors,
         "selected_job_number": selected_job_number,
+        "is_admin_work_entry": is_admin,
+        "target_users": target_users,
+        "selected_target_user_id": selected_target_user.pk if selected_target_user else '',
         "is_products_based": is_products_based(canonical_section),
         "daily_logs": daily_logs,
         "allow_delete_logs": True,

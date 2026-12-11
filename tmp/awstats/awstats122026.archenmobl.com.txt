@@ -1,0 +1,915 @@
+AWSTATS DATA FILE 8.0 (build 20240604)
+# If you remove this file, all statistics for date 202612 will be lost/reset.
+# Last config file used to build this data file was /home/archenmo/tmp/awstats/awstats.archenmobl.com.conf.
+
+# Position (offset in bytes) in this file for beginning of each section for
+# direct I/O access. If you made changes somewhere in this file, you should
+# also remove completely the MAP section (AWStats will rewrite it at next
+# update).
+BEGIN_MAP 28
+POS_GENERAL 2082                
+POS_TIME 2760                
+POS_VISITOR 19048               
+POS_DAY 22783               
+POS_DOMAIN 3493                
+POS_LOGIN 3924                
+POS_ROBOT 4079                
+POS_WORMS 4371                
+POS_EMAILSENDER 4502                
+POS_EMAILRECEIVER 4645                
+POS_SESSION 23082               
+POS_FILESIZE 23395               
+POS_REQUESTTIME 23530               
+POS_SIDER 23251               
+POS_FILETYPES 4780                
+POS_DOWNLOADS 4930                
+POS_OS 4978                
+POS_BROWSER 5177                
+POS_SCREENSIZE 5711                
+POS_UNKNOWNREFERER 5785                
+POS_UNKNOWNREFERERBROWSER 5960                
+POS_ORIGIN 6103                
+POS_SEREFERRALS 6238                
+POS_PAGEREFS 6401                
+POS_SEARCHWORDS 6577                
+POS_KEYWORDS 6729                
+POS_MISC 2424                
+POS_ERRORS 6788                
+POS_CLUSTER 3780                
+POS_SIDER_404 6927                
+END_MAP
+
+# LastLine    = Date of last record processed - Last record line number in last log - Last record offset in last log - Last record signature value
+# FirstTime   = Date of first visit for history file
+# LastTime    = Date of last visit for history file
+# LastUpdate  = Date of last update - Nb of parsed records - Nb of parsed old records - Nb of parsed new records - Nb of parsed corrupted - Nb of parsed dropped
+# TotalVisits = Number of visits
+# TotalUnique = Number of unique visitors
+# MonthHostsKnown   = Number of hosts known
+# MonthHostsUnKnown = Number of hosts unknown
+BEGIN_GENERAL 8
+LastLine 20261210135259 84 20711 8055161608793
+FirstTime 20261201034415
+LastTime 20261210112853
+LastUpdate 20261210154228 84 0 84 0 0
+TotalVisits 104                 
+TotalUnique 93                  
+MonthHostsKnown 0                   
+MonthHostsUnknown 93                  
+END_GENERAL
+
+# Misc ID - Pages - Hits - Bandwidth
+BEGIN_MISC 10
+JavaEnabled 0 0 0
+AddToFavourites 0 7 0
+QuickTimeSupport 0 0 0
+PDFSupport 0 0 0
+DirectorSupport 0 0 0
+JavascriptDisabled 0 0 0
+TotalMisc 0 0 0
+WindowsMediaPlayerSupport 0 0 0
+FlashSupport 0 0 0
+RealPlayerSupport 0 0 0
+END_MISC
+
+# Hour - Pages - Hits - Bandwidth - Not viewed Pages - Not viewed Hits - Not viewed Bandwidth
+BEGIN_TIME 24
+0 4 4 66973 11 11 0
+1 10 10 152243 104 112 242098
+2 2 2 33485 55 56 187675
+3 8 8 150468 86 86 206431
+4 4 4 50226 10 12 1204
+5 5 5 83725 354 364 429051
+6 4 14 323062 14 15 12448
+7 5 5 83711 16 17 17942
+8 1 1 16744 35 35 48724
+9 8 9 343274 13 14 3009
+10 10 22 722425 25 29 7428
+11 6 15 308240 24 24 129229
+12 5 14 306685 15 20 45067
+13 5 5 123050 40 42 84443
+14 6 6 100441 14 27 157502
+15 2 2 18290 20 21 7210
+16 5 5 83729 33 33 81899
+17 4 4 66988 30 38 86129
+18 7 7 117155 21 22 9665
+19 3 3 89548 23 26 18390
+20 4 4 66983 32 50 138399
+21 4 4 66975 16 25 13368
+22 3 3 50230 16 17 0
+23 4 4 66976 15 39 760341
+END_TIME
+
+# Domain - Pages - Hits - Bandwidth
+# The 25 first Pages must be first (order not required for others)
+BEGIN_DOMAIN 16
+jp 38 38 636327
+cn 28 28 468826
+us 23 64 1804277
+in 5 5 38301
+ir 5 5 68527
+id 5 5 83669
+ru 3 3 50219
+zz 2 2 56072
+se 2 2 33475
+bg 2 2 112144
+gb 1 1 16734
+nl 1 1 16760
+mt 1 1 16734
+tr 1 1 16736
+de 1 1 56078
+no 1 1 16747
+END_DOMAIN
+
+# Cluster ID - Pages - Hits - Bandwidth
+BEGIN_CLUSTER 0
+END_CLUSTER
+
+# Login - Pages - Hits - Bandwidth - Last visit
+# The 10 first Pages must be first (order not required for others)
+BEGIN_LOGIN 0
+END_LOGIN
+
+# Robot ID - Hits - Bandwidth - Last visit - Hits on robots.txt
+# The 25 first Hits must be first (order not required for others)
+BEGIN_ROBOT 4
+bot[\s_+:,\.\;\/\\-] 24 831944 20261209234617 0
+Googlebot/ 17 168546 20261210015534 0
+bingbot/ 9 150204 20261208142929 0
+no_user_agent 1 56078 20261204113731 0
+END_ROBOT
+
+# Worm ID - Hits - Bandwidth - Last visit
+# The 5 first Hits must be first (order not required for others)
+BEGIN_WORMS 0
+END_WORMS
+
+# EMail - Hits - Bandwidth - Last visit
+# The 20 first Hits must be first (order not required for others)
+BEGIN_EMAILSENDER 0
+END_EMAILSENDER
+
+# EMail - Hits - Bandwidth - Last visit
+# The 20 first hits must be first (order not required for others)
+BEGIN_EMAILRECEIVER 0
+END_EMAILRECEIVER
+
+# Files type - Hits - Bandwidth - Bandwidth without compression - Bandwidth after compression
+BEGIN_FILETYPES 5
+css 4 26256 0 0
+js 28 507592 0 0
+html 117 1991766 0 0
+json 2 750 0 0
+png 9 965262 0 0
+END_FILETYPES
+
+# Downloads - Hits - Bandwidth
+BEGIN_DOWNLOADS 0
+END_DOWNLOADS
+
+# OS ID - Hits
+BEGIN_OS ID - Hits - Pages 10
+androidnougat 2 2
+linux 18 8
+android12 1 1
+Unknown 27 9
+macosx6 1 1
+ios_iphone 89 77
+win10 17 17
+android13 1 1
+win7 1 1
+macosx15 3 2
+END_OS
+
+# Browser ID - Hits - Pages
+BEGIN_BROWSER 25
+chrome133.0.0.0 1 1
+chrome60.0.3112.107 2 2
+chrome112.0.5615.136 1 1
+chrome136.0.0.0 1 1
+chrome90.0.4430.85 2 2
+chrome156.0.0.0 14 4
+Unknown 26 8
+mozilla 1 1
+chrome115.0.0.0 1 1
+netscape5.0 1 1
+safari17.1.2 1 1
+chrome126.0.0.0 3 3
+chrome150.0.0.0 1 1
+chrome154.0.0.0 1 1
+chrome142.0.0.0 1 1
+chrome19.0.1084.9 1 1
+safari 1 1
+chrome140.0.0.0 2 2
+chrome120.0.0.0 1 1
+safari26.2 14 2
+safari13.0.3 73 73
+chrome132.0.0.0 4 4
+chrome152.0.0.0 2 1
+chrome131.0.0.0 4 4
+chrome74.0.3729.169 1 1
+END_BROWSER
+
+# Screen size - Hits
+BEGIN_SCREENSIZE 0
+END_SCREENSIZE
+
+# Unknown referer OS - Last visit date
+BEGIN_UNKNOWNREFERER 3
+panscient.com 20261210012233
+RootEvidence/1.0 20261202125629
+Mozilla/5.0 20261201034415
+END_UNKNOWNREFERER
+
+# Unknown referer Browser - Last visit date
+BEGIN_UNKNOWNREFERERBROWSER 2
+panscient.com 20261210012233
+RootEvidence/1.0 20261202125629
+END_UNKNOWNREFERERBROWSER
+
+# Origin - Pages - Hits 
+BEGIN_ORIGIN 6
+From0 21 24
+From1 2 2
+From2 1 1
+From3 1 1
+From4 94 132
+From5 0 0
+END_ORIGIN
+
+# Search engine referers ID - Pages - Hits
+BEGIN_SEREFERRALS 1
+www_google_com 1 1
+END_SEREFERRALS
+
+# External page referers - Pages - Hits
+# The 25 first Pages must be first (order not required for others)
+BEGIN_PAGEREFS 1
+https://www.binance.com 1 1
+END_PAGEREFS
+
+# Search keyphrases - Number of search
+# The 10 first number of search must be first (order not required for others)
+BEGIN_SEARCHWORDS 0
+END_SEARCHWORDS
+
+# Search keywords - Number of search
+# The 25 first number of search must be first (order not required for others)
+BEGIN_KEYWORDS 0
+END_KEYWORDS
+
+# Errors - Hits - Bandwidth
+BEGIN_ERRORS 6
+404 820 1477567
+499 12 0
+302 231 0
+000 2 0
+301 1 5
+403 11 3308
+END_ERRORS
+
+# URL with 404 errors - Hits - Last URL referrer
+BEGIN_SIDER_404 500
+/register 2 -
+/wp-includes/images/media/ 1 https://www.binance.com
+/text.php 1 -
+/x_.php 1 -
+/baxa1.phP8 1 -
+/f35.php 1 -
+/f.php 1 -
+/1.php 1 -
+/wp-blog.php 1 -
+/webadmin.php 1 -
+/wp-includes/PHPMailer/ 1 https://www.binance.com
+/user-edit.php 1 -
+/wp-includes/js/codemirror/ 1 https://www.binance.com
+/old.php 1 -
+/wp-admin.php 1 -
+/website/wp-includes/wlwmanifest.xml 8 -
+/wp-json/ 2 -
+/moderation.php 1 -
+/item.php 1 -
+/revision.php 1 -
+/wp-admin/user/ 1 https://www.binance.com
+/uploads/ 3 https://www.binance.com
+/xpw.php 1 -
+/epinyins.php 1 -
+/wp-admin/network/network/cache.php 1 -
+/wp-index.php 1 -
+/class-wp-cache.php 1 -
+/users.php 1 -
+/wp-admin/network/ 1 https://www.binance.com
+/login 3 -
+/baja.php 1 -
+/alfa-rex.PhP7 1 -
+/ioxi-o.php 1 -
+/aged.php 1 -
+/qw.php 1 -
+/comfunctions.php 1 -
+/wss.php 1 -
+/edit.php 1 -
+/tinyimg.php 1 -
+/myglu.php 1 -
+/mart.php 1 -
+/uslipjzt.php 1 -
+/123.php 1 -
+/wp-includes/css/ 1 https://www.binance.com
+/fi2.php 1 -
+/shell20211028.php 1 -
+/wp-links.php 1 -
+/01.php 1 -
+/help.php 1 -
+/defaults.php 1 -
+/pages.php 1 -
+/ebs.php 1 -
+/livewire/update 2 -
+/network.php 1 -
+/lang-load-role.php 1 -
+/phpinfo.php 1 -
+/.git/config 2 -
+/module.tag.id3v3.php 1 -
+/checkbox.php 1 -
+/as.php 1 -
+/assets/images/images/cache.php 1 -
+/aa.php 1 -
+/fm1.php 1 -
+/include.php 1 -
+/images/server.php 1 -
+/13.php 1 -
+/wp-includes/fonts/ 1 https://www.binance.com
+/wp-includes/sitemaps/providers/ 1 https://www.binance.com
+/alfa-rex2.php7 1 -
+/wordpress/wp-includes/js/json2.js 4 -
+/wp-admin/images/ 1 https://www.binance.com
+/wp-scripts.php 1 -
+/llw.php 1 -
+/11index.php 1 -
+/blkcdojh.php 1 -
+/lv.php 1 -
+/file.php 1 -
+/gawean.PhP7 1 -
+/load.php 1 -
+/joomla-templates.php 1 -
+/wp-content/plugins/hellopress/wp_filemanager.php 7 -
+/perl.alfa 1 -
+/wp-includes/Text/Diff/ 1 https://www.binance.com
+/used.php 1 -
+/.env.backup 1 -
+/NewFile.php 1 -
+/xml.php/log403.php 1 -
+/lock.php 1 -
+/alfanew.php7 1 -
+/mah.php 1 -
+/2.php 1 -
+/admin-footer.php 1 -
+/old/wp-includes/js/json2.js 4 -
+/wp-includes/images/ 1 https://www.binance.com
+/.env.bak 1 -
+/gh.php 1 -
+/iR7SzrsOUEP.php 1 -
+/new/transjule.php 1 -
+/cloud.php 1 -
+/password/reset 1 -
+/assets/app.php 1 -
+/xt/smaxx.php 1 -
+/wp-content/plugins/backup-backup/includes/x 1 http://archenmobl.com/wp-content/plugins/backup-backup/includes/x
+/simple.php 2 -
+/administrator/components/com_jce/jce.xml 1 -
+/TNT.php 1 -
+/wp-admin/css/colors/sunrise/ 1 https://www.binance.com
+/js/autoload_classmap.php 1 -
+/files/ 3 https://www.binance.com
+/PHP-Shells.php 1 -
+/class.api.php 1 -
+/cwianpri.php 1 -
+/backup.php 1 -
+/cong.php 1 -
+/wp-includes/wlwmanifest.xml 8 -
+/ssl.php 1 -
+/twenty/twenty.php 1 -
+/wp-includes/js/ 1 https://www.binance.com
+/fond.php 1 -
+/wp-includes/js/plupload/ 1 https://www.binance.com
+/archenmobl.com.sql 1 -
+/wp-admin/css/css/cache.php 1 -
+/wp-admin/maint/ 1 https://www.binance.com
+/menu.php 1 -
+/test.php 1 -
+/term.php 1 -
+/gecko-litespeed.php 1 -
+/stories-post.php 1 -
+/link.php 1 -
+/plugins.php 1 -
+/chtmlfuns.php 1 -
+/upfile.php 1 -
+/ups.php 1 -
+/gecko.phpa 1 -
+/nomox.php.suspected 1 -
+/click.php 1 -
+/about/sxo.php 1 -
+/admin-ajax.php 1 -
+/class-wp-sitemaps-admin.php 1 -
+/feedback.php 1 -
+/docs/ 1 https://www.binance.com
+/gawean.php 1 -
+/credits.php 1 -
+/ALFA_DATA/alfacgiapi/perl.alfa 2 www.google.com
+/.git/HEAD 1 -
+/wp-admin/index.php 1 -
+/todo.php 1 -
+/plugins/xt.php 1 -
+/wp-admin/ 1 https://www.binance.com
+/wp-includes/PHPMailer/VNSR.php 1 -
+/chosen.php 1 -
+/favicon.png 1 -
+/wp-json/gravitysmtp/v1/tests/mock-data 2 -
+/wp-admin/css/colors/blue/ 1 https://www.binance.com
+/wp-includes/images/smilies/ 1 https://www.binance.com
+/css.php 1 -
+/rendixd.php 1 -
+/alfa.php 1 -
+/tpg-contato.php 1 -
+/sito/wp-includes/wlwmanifest.xml 8 -
+/wp1/wp-includes/wlwmanifest.xml 8 -
+/wp-22.php 2 -
+/xwpg.php 1 -
+/Admin-Author.php 1 -
+/motu.php 1 -
+/blog/wp-includes/wlwmanifest.xml 8 -
+/wp-includes/Text/Diff/Renderer/ 1 https://www.binance.com
+/administrator/components/com_jce/manifest.xml 1 -
+/class-flitert.php 1 -
+/sets.php 1 -
+/wp-admin/css/colors/ 1 https://www.binance.com
+/bmlfvgdl.php 1 -
+/class-wp-widget-tag.php 1 -
+/wp-admin/includes/includes/includes/cache.php 1 -
+/wp-includes/sts.php 1 -
+/two-factor-challenge 1 -
+/acp.php 1 -
+/profile.php 1 -
+/wp-admin/css/colors/coffee/ 1 https://www.binance.com
+/unix.php 1 -
+/authorize.php 1 -
+/wp-admin/css/colors/midnight/ 1 https://www.binance.com
+/wp-apxupx.php 1 -
+/wp-includes/Text/ 1 https://www.binance.com
+/register/livewire/update 1 -
+/fix.php 1 -
+/ultra.php 1 -
+/locale.php 1 -
+/pi.php 1 -
+/st.php 1 -
+/b374k.php 1 -
+/wp-content/ 1 https://www.binance.com
+/core.php 1 -
+/core/403.php 1 -
+/new.php 1 -
+/sftp-config.json 1 -
+/libcore.php 1 -
+/uploader.php 1 -
+/wp-login.php 4 -
+/2P.php 1 -
+/new/wp-includes/js/json2.js 4 -
+/gecko-new.php 1 -
+/this_is_a_new_hello_world.php 1 -
+/wp-includes/css/dist/ 1 https://www.binance.com
+/internet.php 1 -
+/log404.php 1 -
+/cc.php 1 -
+/themes.php 1 -
+/users/login/%23n 1 http://archenmobl.com/users/login/
+/wp-includes/core.php 2 -
+/wp-content/plugins/wp-0xfans/index.php 1 -
+/wp/wp-includes/js/json2.js 4 -
+/x.php 1 -
+/strenms.php 1 -
+/alfanew.PhP7 1 -
+/hinfofuns.php 1 -
+/wp-admin/css/colors/ocean/ 1 https://www.binance.com
+/customize.php 1 -
+/7ayddz.php 1 -
+/filefuns.php 2 -
+/radio.php 1 -
+/qvbgifxl.php 1 -
+/wp-content/upgrade/ 1 https://www.binance.com
+/ae.php 1 -
+/dropdown.php 1 -
+/0x.php 1 -
+/wp-content/uploads/ 2 https://www.binance.com
+/SEEP77.php 1 -
+/baxa1.php 1 -
+/default.php 1 -
+/site/wp-includes/wlwmanifest.xml 8 -
+/fm.php 1 -
+/sites/default/files/ 2 binance.com
+/ebkid.php 1 -
+/wp-admin/includes/ 1 https://www.binance.com
+/xx.php 1 -
+/options.php 1 -
+/0z.php 1 -
+/shell.php 1 -
+/jasmine.php 1 -
+/2018/wp-includes/wlwmanifest.xml 8 -
+/wp-fmfile.php 1 -
+/kgb.php 1 -
+/shop/wp-includes/wlwmanifest.xml 8 -
+/wp-editor.php 1 -
+/nqfvanbd.php 1 -
+/post.php 1 -
+/access.php 1 -
+/ioxi02.php 1 -
+/install.php 1 -
+/kwggvpup.php 1 -
+/function.php 1 -
+/wp-files.php 1 -
+/robots.txt 13 -
+/wp-settings.phtml 1 -
+/adminer.php 1 -
+/browse.php 1 -
+/vv.php 1 -
+/wp-includes/pomo/ 1 https://www.binance.com
+/info.php 1 -
+/zxhfwqyt.php 1 -
+/index.php 77 -
+/wp-conflg.php 1 -
+/classwithtostring.php 1 -
+/gkiliuew.php 1 -
+/hehe.php 1 -
+/class-wp-filesystem-base.php 1 -
+/classsmtps.php 1 -
+/bussubmit.php 1 -
+/byp.php 1 -
+/xmrlpc.php 2 -
+/wp_blog.php 1 -
+/border.php 1 -
+/file-manager.php 1 -
+/allez.php 1 -
+/input.php 1 -
+/wp-admin/verindex.php 1 -
+/wp-includes/style-engine/class-wp-style-engine-recycles.php 1 -
+/wp-init.php 1 -
+/YP1cuvy6WrD.php 1 -
+/wp-admin/css/colors/modern/ 1 https://www.binance.com
+/class-t.api.php 1 -
+/r3x.php 1 -
+/adminfuns.php 1 -
+/asx.php 1 -
+/.env 3 -
+/yrfjzewo.php 1 -
+/defaul1.php 1 -
+/pu9.php 1 -
+/script-loader.php 1 -
+/fgertreyersd.php.suspected 1 -
+/php.php 1 -
+/makeasmtp.php 1 -
+/wp/wp-includes/wlwmanifest.xml 8 -
+/sxo.php 1 -
+/LA.php 1 -
+/wp-content/themes/ 1 https://www.binance.com
+/sitemaps.xml 2 -
+/lock360.php 1 -
+/up.php 1 -
+/.tmb/LA.php 1 -
+/autoload_classmap.php 1 -
+/mini.php 1 -
+/fileman.php 1 -
+/lufix.php 1 -
+/moded.php 1 -
+/news/wp-includes/wlwmanifest.xml 8 -
+/batm.php 1 -
+/web/wp-includes/wlwmanifest.xml 8 -
+/wp-includes/IXR/ 1 https://www.binance.com
+/alpha.php 1 -
+/.env.old 1 -
+/jindex.php 1 -
+/.well-known/ 3 https://www.binance.com
+/dd.php 1 -
+/css/sgd.php 1 -
+/log.php 1 -
+/media-new.php 1 -
+/wp-admin/sx.php 1 -
+/content.php 1 -
+/atomlib.php 1 -
+/gel4y.php 1 -
+/odd.php 1 -
+/tiny.php 1 -
+/sm.php 1 -
+/wp-admin/css/colors/light/ 1 https://www.binance.com
+/class_api.php 1 -
+/ern1.PhP7 1 -
+/gettest.php 1 -
+/top.php 1 -
+/bek.php 1 -
+/wp-admin/js/widgets/ 1 https://www.binance.com
+/wp-includes/qw.php 1 -
+/wp-cron.php 1 -
+/menu-header.php 1 -
+/ty.php 2 -
+/404.php 1 -
+/wp-includes/js/json2.js 8 -
+/bypass.php 1 -
+/wp-includes/sitemaps/ 1 https://www.binance.com
+/moddofuns.php 2 -
+/ioxi001.PhP7 1 -
+/php8.php 1 -
+/com_search.php 1 -
+/cache.php 1 -
+/blkdimxx.php 1 -
+/CasperExV1.php 1 -
+/wp-content/languages/ 1 https://www.binance.com
+/ok.php 1 -
+/settings.php 1 -
+/wp-admin/user/user/cache.php 4 -
+/wp-cli.php 1 -
+/403.php 1 -
+/wp-content/themes/Nuance/functions/jwpanel/scripts/valums_uploader/php.php 1 -
+/1p.php 1 -
+/wp-configs.php 1 -
+/init.php 1 -
+/wp-admin/js/ 1 https://www.binance.com
+/class-wp-page-mvb2yr.php 1 -
+/assets/bypass.php 1 -
+/wp-content/themes/seotheme/db.php 6 www.google.com
+/shellv3.php 1 -
+/class-controller-theme-comment.php 1 -
+/pdf/ 1 https://www.binance.com
+/2019/wp-includes/wlwmanifest.xml 8 -
+/alfanew.php 1 -
+/wp.php 1 -
+/bs1.php 1 -
+/css/css/cache.php 3 -
+/worm0.PhP7 1 -
+/error_exception.php 1 -
+/images/ 3 https://www.binance.com
+/worksec.php 1 -
+/home.php 1 -
+/.vscode/sftp.json 1 -
+/wp-includes/widgets/ 1 https://www.binance.com
+/style.php 1 -
+/gzdecodes.php.suspected 1 -
+/alfacgiapi/perl.alfa 2 www.google.com
+/hosty.php 1 -
+/ws.php 2 -
+/wp-ainefgskk.php 1 -
+/jquery.js 1 -
+/admin.php 1 -
+/wp-load.php 1 -
+/wso112233.php 1 -
+/crop.php 1 -
+/filter.php 1 -
+/wi.php 1 -
+/vcard.php 1 -
+/thumbs.php 1 -
+/buy.php 1 -
+/wp-head.php 1 -
+/edit-tags.php 1 -
+/file/ 1 https://www.binance.com
+/elFinderConnector.class.php 1 -
+/dialog.php 1 -
+/upfile_(2).php 1 -
+/alfa-rex.php 1 -
+/marijuana.php 1 -
+/wp-includes/ID3/ 1 https://www.binance.com
+/llms.txt 2 -
+/test/wp-includes/wlwmanifest.xml 8 -
+/wp-admin/includes/includes/cache.php 4 -
+/wp-crons.php 1 -
+/wp-includes/Text/Diff/Engine/ 1 https://www.binance.com
+/bak.php 1 -
+/wordpress/wp-includes/wlwmanifest.xml 8 -
+/mp4.php 1 -
+/ern1.php 1 -
+/js/js//cache.php 1 -
+/sf.php 1 -
+/cpabpkyk.php 1 -
+/.well-known/upfile.php 1 -
+/sx.php 1 -
+/wp-mail.php 1 -
+/edit-comments.php 1 -
+/wp-includes/images/crystal/ 1 https://www.binance.com
+/xmlrpc.php 9 -
+/tes.php 1 -
+/udd.php 1 -
+/wp-includes/ 1 https://www.binance.com
+/cgi-bin/cgi-bin/cgi-bin/cgi-bin/cache.php 4 -
+/goods.php 1 -
+/f0x.php 1 -
+/a.php 1 -
+/system.php 1 -
+/gif.php 1 -
+/owlmailer.php 1 -
+/s.php 2 -
+/login/livewire/update 1 -
+/wp-content/plugins/backup-backup/includes/backup-heart.php 1 http://archenmobl.com/wp-content/plugins/backup-backup/includes/backup-heart.php
+/footer.php 1 -
+/cms/wp-includes/wlwmanifest.xml 8 -
+/media/wp-includes/wlwmanifest.xml 8 -
+/cqhnpmqs.php 1 -
+/engine.php 1 -
+/1975.php 1 -
+/wp-admin/css/ 3 https://www.binance.com
+/wp-blog-header.php 1 -
+/class.php 1 -
+/config.php 1 -
+/forgot-password 1 -
+/xp.php 1 -
+/ibkejxnu.php 1 -
+/onboarding 1 -
+/db.php 1 -
+/plugin.php 1 -
+/wp-content/plugins/fix/up.php 6 -
+/funs.php 1 -
+/flower.php 1 -
+/pri.php 1 -
+/king.php 1 -
+/(X(A))/:%E2%80%9D,1)%E2%80%A8%23If%20P=0%E2%80%A8End%20Sub%E2%80%A8Shared%20Sub%20New%E2%80%A8Dim%20r=HttpContext.Current.Response%E2%80%A8r.Write(%E2%80%9CNEMESIIS-RCE:%E2%80%9D%20&%20HttpContext.Current.Request.Headers(%E2%80%9CX-NT%E2%80%9D)%20&%20%E2% 6 -
+/json.php 1 -
+/images/images/images/cache.php 4 -
+/dot.php 1 -
+/blog/wp-includes/js/json2.js 4 -
+/ckyocyyp.php 1 -
+/manager.php 1 -
+/inputs.php 1 -
+/auth/login 1 -
+/wp_blog_foo.php 1 -
+/wp-content/themes/photocrati-theme/admin/scripts/scripts-update.php 1 -
+/dehnl.php 1 -
+/wp-includes/blocks/ 1 https://www.binance.com
+/wp-signup.php 1 -
+/wp-file.php 1 -
+/cms.php 1 -
+/wp-admin/css/colors/ectoplasm/ 1 https://www.binance.com
+/sitemap-news.xml.gz 1 -
+/.well-known.php 1 -
+/class-ftps.php 1 -
+/us.php 1 -
+/smaxx.php 1 -
+/upload.php 1 -
+/amaxx.php 1 -
+/administrator/components/com_jce/com_jce.xml 1 -
+/email/verify 1 -
+/k.php 1 -
+/main.php 1 -
+/images/images/cache.php 7 www.google.com
+/wp2/wp-includes/wlwmanifest.xml 8 -
+/privacy.php 1 -
+/contact.php 1 -
+/don.php 1 -
+/sidwsi.php 1 -
+/nf_tracking.php 1 -
+/ads.txt 2 -
+/auth/register 1 -
+/images/xmrlpc.php 1 -
+/ayk.php 1 -
+/login.php 1 -
+/Newsupway.php 1 -
+/wp-includes/block-bindings/term-meta.php 1 -
+/test/wp-includes/js/json2.js 4 -
+/contact 1 -
+/doc.php 1 -
+/xzrex.php 1 -
+/wp-content/plugins/ 2 https://www.binance.com
+END_SIDER_404
+
+# Host - Pages - Hits - Bandwidth - Last visit date - [Start date of last visit] - [Last page of last visit]
+# [Start date of last visit] and [Last page of last visit] are saved only if session is not finished
+# The 25 first Hits must be first (order not required for others)
+BEGIN_VISITOR 93
+102.129.223.92 5 5 83669 20261207011138
+45.138.12.40 4 4 21565 20261201034418
+151.240.44.138 4 4 67000 20261210012233
+123.207.65.62 3 3 50229 20261208172901
+100.55.26.165 2 14 588443 20261201104708
+69.164.214.76 2 11 256454 20261202125621
+20.214.228.16 2 2 33471 20261202103946
+173.255.237.39 2 11 256450 20261202115616
+119.45.127.106 2 2 33486 20261204132746
+42.193.15.224 2 2 33488 20261206142908
+163.123.236.216 2 2 56072 20261208035619
+101.33.237.108 2 2 33480 20261206231020
+35.94.244.140 2 12 289583 20261209061907
+146.56.197.150 2 2 33485 20261208004330
+175.27.171.245 2 2 33486 20261205220753
+106.53.197.44 2 2 33487 20261208084631
+91.92.47.112 2 2 112144 20261205030515
+175.27.163.171 2 2 33523 20261209202838
+43.159.35.188 1 1 16740 20261207161013
+141.138.215.85 1 1 16734 20261208142121
+49.235.136.28 1 1 16742 20261207072906
+43.157.46.118 1 1 16743 20261202180159
+43.130.16.212 1 1 16742 20261208075600
+42.83.147.56 1 1 16743 20261201091401
+43.135.130.202 1 1 16742 20261206094303
+43.163.80.48 1 1 16743 20261208150142
+170.106.192.3 1 1 16744 20261206222242
+43.157.180.116 1 1 16743 20261203205040
+43.153.76.247 1 1 16742 20261206003014
+43.165.198.224 1 1 16743 20261201231450
+193.160.32.89 1 1 16747 20261204211100
+81.71.68.89 1 1 16760 20261210052720
+43.134.56.214 1 1 16760 20261210102517
+212.156.70.154 1 1 16736 20261209045424
+43.130.154.56 1 1 16740 20261206015140
+43.133.139.6 1 1 16761 20261209161605
+43.134.93.164 1 1 16742 20261202024902
+104.236.240.232 1 1 0 20261208042346
+185.122.114.63 1 1 16735 20261206184246
+43.131.26.226 1 1 16744 20261202102348
+43.157.53.115 1 1 16739 20261206075758
+43.159.145.153 1 1 16761 20261209105239
+43.163.112.239 1 1 16744 20261201054850
+43.134.15.174 1 1 16746 20261203042637
+49.51.195.195 1 1 16740 20261205094856
+43.166.247.155 1 1 16743 20261208093755
+185.150.114.218 1 1 16734 20261203202623
+43.165.186.188 1 1 16743 20261203230611
+109.172.93.102 1 1 16750 20261210104809
+43.157.147.3 1 1 16741 20261205181058
+170.106.197.109 1 1 16740 20261202194423
+43.135.185.59 1 1 16745 20261202121135
+43.157.172.39 1 1 16741 20261207093015
+43.157.153.236 1 1 16742 20261204093018
+124.156.226.179 1 1 16743 20261207144742
+43.160.240.216 1 1 16759 20261210012916
+43.159.128.155 1 1 16746 20261207005020
+43.166.132.142 1 1 16745 20261204075739
+43.158.91.71 1 1 16759 20261210030459
+43.162.95.192 1 1 16742 20261206161706
+170.106.35.153 1 1 16743 20261207075026
+170.106.180.246 1 1 16760 20261210112853
+139.155.159.86 1 1 16745 20261201202335
+43.160.225.169 1 1 16744 20261209015750
+101.32.49.171 1 1 16741 20261208005500
+54.149.9.127 1 2 226081 20261206093809
+122.51.236.174 1 1 16740 20261209015426
+5.198.254.244 1 1 16734 20261203104505
+80.248.235.56 1 1 16735 20261202141928
+103.111.79.40 1 1 16736 20261206191929
+43.135.145.73 1 1 16742 20261209094010
+43.157.98.187 1 1 16743 20261205024337
+101.42.46.71 1 1 16744 20261203134725
+130.210.13.168 1 1 1547 20261204113333
+43.154.140.188 1 1 16740 20261205110809
+192.9.239.61 1 1 1547 20261209154116
+170.106.11.141 1 1 16743 20261201142955
+171.25.193.40 1 1 16740 20261207120338
+43.155.27.244 1 1 16744 20261207224304
+43.157.175.122 1 1 16759 20261209174440
+162.62.132.25 1 1 16742 20261204171349
+49.51.52.250 1 1 16742 20261203143949
+64.23.151.3 1 1 16734 20261208060040
+129.226.174.80 1 1 16745 20261203062953
+165.232.134.240 1 1 16750 20261209233534
+124.221.142.205 1 1 16740 20261205053935
+43.128.156.124 1 1 16746 20261203125921
+101.32.15.141 1 1 16743 20261208161821
+77.90.185.5 1 1 56078 20261201135256
+119.45.238.147 1 1 16743 20261204215112
+49.233.45.47 1 1 16741 20261202213556
+43.132.214.228 1 1 16743 20261205170333
+62.60.130.58 1 1 1527 20261203012159
+END_VISITOR
+
+# Date - Pages - Hits - Bandwidth - Visits
+BEGIN_DAY 10
+20261201 13 25 766547 9
+20261202 19 37 763989 13
+20261203 13 13 241760 13
+20261204 7 7 102008 7
+20261205 9 9 190003 9
+20261206 12 13 410226 12
+20261207 10 10 167415 10
+20261208 13 13 223484 12
+20261209 13 23 458646 12
+20261210 10 10 167548 7
+END_DAY
+
+# Session range - Number of visits
+BEGIN_SESSION 3
+30s-2mn 1
+5mn-15mn 1
+0s-30s 102
+END_SESSION
+
+# URL - Pages - Bandwidth - Entry - Exit
+# The 25 first Pages must be first (order not required for others)
+BEGIN_SIDER 3
+/users/login/ 111 1982324 100 98
+/admin/login/ 6 9442 4 4
+/manifest.json 2 750 0 2
+END_SIDER
+
+# Payload Range - Payload Frequency
+BEGIN_FILESIZE 6
+100-500 13
+5K+ 176
+500-1K 16
+2K-5K 200
+0-44 365
+1K-2K 525
+END_FILESIZE
+
+# Request Time Range - Request Time Frequency
+BEGIN_REQUESTTIME 0
+END_REQUESTTIME

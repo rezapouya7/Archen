@@ -1,0 +1,681 @@
+AWSTATS DATA FILE 8.0 (build 20240604)
+# If you remove this file, all statistics for date 202603 will be lost/reset.
+# Last config file used to build this data file was /home/archenmo/tmp/awstats/ssl/awstats.archenmobl.com.conf.
+
+# Position (offset in bytes) in this file for beginning of each section for
+# direct I/O access. If you made changes somewhere in this file, you should
+# also remove completely the MAP section (AWStats will rewrite it at next
+# update).
+BEGIN_MAP 28
+POS_GENERAL 2086                
+POS_TIME 2759                
+POS_VISITOR 6729                
+POS_DAY 10541               
+POS_DOMAIN 3610                
+POS_LOGIN 3904                
+POS_ROBOT 4059                
+POS_WORMS 4191                
+POS_EMAILSENDER 4322                
+POS_EMAILRECEIVER 4465                
+POS_SESSION 11267               
+POS_FILESIZE 21083               
+POS_REQUESTTIME 21236               
+POS_SIDER 11477               
+POS_FILETYPES 4600                
+POS_DOWNLOADS 4870                
+POS_OS 4918                
+POS_BROWSER 5058                
+POS_SCREENSIZE 5344                
+POS_UNKNOWNREFERER 5418                
+POS_UNKNOWNREFERERBROWSER 5505                
+POS_ORIGIN 5587                
+POS_SEREFERRALS 5727                
+POS_PAGEREFS 5871                
+POS_SEARCHWORDS 6019                
+POS_KEYWORDS 6171                
+POS_MISC 2422                
+POS_ERRORS 6230                
+POS_CLUSTER 3760                
+POS_SIDER_404 6351                
+END_MAP
+
+# LastLine    = Date of last record processed - Last record line number in last log - Last record offset in last log - Last record signature value
+# FirstTime   = Date of first visit for history file
+# LastTime    = Date of last visit for history file
+# LastUpdate  = Date of last update - Nb of parsed records - Nb of parsed old records - Nb of parsed new records - Nb of parsed corrupted - Nb of parsed dropped
+# TotalVisits = Number of visits
+# TotalUnique = Number of unique visitors
+# MonthHostsKnown   = Number of hosts known
+# MonthHostsUnKnown = Number of hosts unknown
+BEGIN_GENERAL 8
+LastLine 20260412004253 1 0 17285361350876
+FirstTime 20260301092014
+LastTime 20260327140636
+LastUpdate 20260412154154 1 0 0 0 0
+TotalVisits 122                 
+TotalUnique 85                  
+MonthHostsKnown 0                   
+MonthHostsUnknown 86                  
+END_GENERAL
+
+# Misc ID - Pages - Hits - Bandwidth
+BEGIN_MISC 10
+TotalMisc 0 0 0
+DirectorSupport 0 0 0
+PDFSupport 0 0 0
+QuickTimeSupport 0 0 0
+FlashSupport 0 0 0
+JavaEnabled 0 0 0
+AddToFavourites 0 35 0
+WindowsMediaPlayerSupport 0 0 0
+RealPlayerSupport 0 0 0
+JavascriptDisabled 0 0 0
+END_MISC
+
+# Hour - Pages - Hits - Bandwidth - Not viewed Pages - Not viewed Hits - Not viewed Bandwidth
+BEGIN_TIME 24
+0 200 279 28657258 123 124 99564
+1 11 13 595648 20 20 23303
+2 0 0 0 0 0 0
+3 0 0 0 0 0 0
+4 0 0 0 0 0 0
+5 0 0 0 0 0 0
+6 0 0 0 0 0 0
+7 11 13 595430 13 13 5590
+8 1525 1644 226773106 531 531 753824
+9 3254 3495 218185644 756 761 534170
+10 1654 1842 235495580 458 462 603638
+11 3183 3388 491210061 772 774 978218
+12 5209 5668 523221003 1285 1291 1435492
+13 338 389 44054342 318 320 381246
+14 2082 2539 258492139 516 523 568208
+15 4440 4775 567570499 1228 1229 1533239
+16 1304 1457 161949005 313 316 399294
+17 985 1082 123604051 338 340 433136
+18 304 328 40447465 96 96 83794
+19 317 331 15728632 125 125 62908
+20 47 155 8213584 38 40 16242
+21 102 160 9637774 69 70 45415
+22 3516 3643 306805594 1779 1779 1623985
+23 3 4 366673 2 2 0
+END_TIME
+
+# Domain - Pages - Hits - Bandwidth
+# The 25 first Pages must be first (order not required for others)
+BEGIN_DOMAIN 4
+ir 24777 26775 2860152826
+ro 3660 4271 392968347
+de 35 94 4970536
+us 13 65 3511779
+END_DOMAIN
+
+# Cluster ID - Pages - Hits - Bandwidth
+BEGIN_CLUSTER 0
+END_CLUSTER
+
+# Login - Pages - Hits - Bandwidth - Last visit
+# The 10 first Pages must be first (order not required for others)
+BEGIN_LOGIN 0
+END_LOGIN
+
+# Robot ID - Hits - Bandwidth - Last visit - Hits on robots.txt
+# The 25 first Hits must be first (order not required for others)
+BEGIN_ROBOT 0
+END_ROBOT
+
+# Worm ID - Hits - Bandwidth - Last visit
+# The 5 first Hits must be first (order not required for others)
+BEGIN_WORMS 0
+END_WORMS
+
+# EMail - Hits - Bandwidth - Last visit
+# The 20 first Hits must be first (order not required for others)
+BEGIN_EMAILSENDER 0
+END_EMAILSENDER
+
+# EMail - Hits - Bandwidth - Last visit
+# The 20 first hits must be first (order not required for others)
+BEGIN_EMAILRECEIVER 0
+END_EMAILRECEIVER
+
+# Files type - Hits - Bandwidth - Bandwidth without compression - Bandwidth after compression
+BEGIN_FILETYPES 10
+map 17 226624 0 0
+woff2 34 1627264 0 0
+js 2101 35189143 0 0
+css 69 895098 0 0
+png 516 35836099 0 0
+jpg 34 954198 0 0
+ttf 34 3932608 0 0
+json 56 40150 0 0
+Unknown 5175 7216316 0 0
+html 23169 3175685988 0 0
+END_FILETYPES
+
+# Downloads - Hits - Bandwidth
+BEGIN_DOWNLOADS 0
+END_DOWNLOADS
+
+# OS ID - Hits
+BEGIN_OS ID - Hits - Pages 4
+android10 7706 6663
+androidoreo 27 22
+win10 23131 21663
+ios_iphone 341 137
+END_OS
+
+# Browser ID - Hits - Pages
+BEGIN_BROWSER 11
+chrome145.0.0.0 26056 23866
+chrome142.0.0.0 81 26
+safari26.1 35 18
+chrome136.0.0.0 177 156
+safari18.6 74 20
+safari26.0.1 57 41
+chrome70.0.3538.110 27 22
+safari 95 34
+safari17.3.1 80 24
+chrome140.0.0.0 3696 3571
+chrome144.0.0.0 827 707
+END_BROWSER
+
+# Screen size - Hits
+BEGIN_SCREENSIZE 0
+END_SCREENSIZE
+
+# Unknown referer OS - Last visit date
+BEGIN_UNKNOWNREFERER 0
+END_UNKNOWNREFERER
+
+# Unknown referer Browser - Last visit date
+BEGIN_UNKNOWNREFERERBROWSER 0
+END_UNKNOWNREFERERBROWSER
+
+# Origin - Pages - Hits 
+BEGIN_ORIGIN 6
+From0 15 17
+From1 0 6
+From2 0 0
+From3 0 0
+From4 28470 31182
+From5 0 0
+END_ORIGIN
+
+# Search engine referers ID - Pages - Hits
+BEGIN_SEREFERRALS 0
+END_SEREFERRALS
+
+# External page referers - Pages - Hits
+# The 25 first Pages must be first (order not required for others)
+BEGIN_PAGEREFS 0
+END_PAGEREFS
+
+# Search keyphrases - Number of search
+# The 10 first number of search must be first (order not required for others)
+BEGIN_SEARCHWORDS 0
+END_SEARCHWORDS
+
+# Search keywords - Number of search
+# The 25 first number of search must be first (order not required for others)
+BEGIN_KEYWORDS 0
+END_KEYWORDS
+
+# Errors - Hits - Bandwidth
+BEGIN_ERRORS 3
+403 1160 1828996
+302 6233 0
+404 1388 7752270
+END_ERRORS
+
+# URL with 404 errors - Hits - Last URL referrer
+BEGIN_SIDER_404 2
+/users/ 1387 https://archenmobl.com/serviceworker.js
+/robots.txt 1 -
+END_SIDER_404
+
+# Host - Pages - Hits - Bandwidth - Last visit date - [Start date of last visit] - [Last page of last visit]
+# [Start date of last visit] and [Last page of last visit] are saved only if session is not finished
+# The 25 first Hits must be first (order not required for others)
+BEGIN_VISITOR 86
+178.131.144.216 3619 3840 572438077 20260309185557
+5.212.133.188 3569 3693 310893019 20260309225354
+178.131.170.209 3216 3450 507307339 20260312155440
+93.119.208.143 2536 2707 307942411 20260302142625
+178.131.154.177 2345 2547 234727786 20260304130141
+178.131.26.198 2134 2247 214581313 20260307164242
+178.131.154.129 1270 1298 52188022 20260311095548
+178.131.170.102 1153 1267 125728984 20260301175804
+178.131.96.121 891 928 70344816 20260303122532
+178.131.144.220 826 876 106134091 20260308181041
+178.131.154.52 701 755 100024618 20260315174152
+178.131.170.18 624 662 64137870 20260303161216
+178.131.176.9 623 651 50705802 20260304164433
+178.131.144.192 595 629 72261993 20260310181818
+178.131.168.156 329 366 50424926 20260311123934
+2.147.176.160 328 436 11127583 20260305125718
+37.202.150.147 323 428 16629428 20260304100037
+37.202.160.211 246 355 12551496 20260309143657
+5.208.228.247 207 212 5427451 20260302190255
+2.147.159.215 195 224 49138967 20260320104837
+178.131.136.116 178 183 13791424 20260307121308
+37.202.146.216 170 222 7905650 20260305153710
+89.198.33.2 169 191 24099689 20260312174009
+5.217.147.162 166 185 26549211 20260305155702
+93.119.216.140 159 170 23112007 20260307102515
+2.147.159.76 22 26 1190860 20260303215732
+5.215.39.182 26 31 2417085 20260311211620
+5.52.145.229 1 2 70072 20260315192924
+89.198.130.118 1 2 70072 20260318192209
+5.201.198.230 34 95 5161348 20260303163817
+178.131.146.176 96 104 12992800 20260304172457
+37.148.79.176 42 94 4298560 20260309141742
+5.208.240.63 12 64 3510945 20260315105559
+89.199.243.147 54 64 4746689 20260304175236
+178.131.168.219 60 66 9319103 20260302182438
+5.217.160.86 0 1 13684 
+5.217.72.26 20 74 1314085 20260311122506
+5.215.12.162 1 2 70072 20260314183237
+89.198.127.21 3 6 394045 20260305091521
+178.131.26.31 12 13 1726913 20260304141433
+2.147.59.218 89 103 12349448 20260318005455
+109.225.145.144 145 163 20354096 20260326130606
+5.52.107.153 6 8 540759 20260316134328
+5.208.3.218 41 48 4861703 20260301152106
+83.122.15.73 24 80 4374888 20260310145032
+89.198.90.66 32 37 2575986 20260311155431
+5.212.6.82 1 1 56388 20260316091241
+2.147.55.85 11 13 595430 20260327140636
+89.199.81.44 1 2 70072 20260302123336
+178.131.162.145 52 56 8221433 20260312091759
+188.212.240.138 13 14 1972193 20260303091016
+93.119.212.20 71 78 11152415 20260314130208
+5.201.203.217 68 76 9065838 20260304125953
+5.201.231.111 3 4 366673 20260306230312
+2.147.43.227 104 118 18137415 20260307122018
+192.15.102.101 13 65 3511779 20260309200649
+89.198.136.111 11 13 595648 20260303010759
+5.212.113.131 5 6 905761 20260326185550
+83.120.65.79 11 14 595648 20260320222825
+5.212.125.226 8 9 402423 20260304112739
+188.213.192.114 40 42 5163610 20260307174817
+2.147.211.45 97 102 9565607 20260302190428
+2.147.9.249 36 41 4735431 20260301103819
+37.148.73.9 27 79 4508908 20260309141343
+89.198.40.246 6 8 289647 20260308154311
+2.147.104.183 12 64 3510945 20260317205100
+37.98.58.174 105 127 14664855 20260309130954
+5.215.109.77 7 13 855100 20260301175049
+89.198.110.46 12 64 3510921 20260301210810
+89.199.11.215 101 114 12386421 20260304081425
+5.106.141.230 1 2 70072 20260305143601
+37.202.144.168 86 138 4867472 20260309141236
+89.198.57.60 9 18 977717 20260301181053
+2.147.240.17 74 75 1578342 20260304093923
+178.131.168.141 31 35 4935003 20260316171651
+2.147.106.239 32 38 2819683 20260302181319
+2.147.67.220 1 2 68781 20260305131629
+185.12.62.139 33 39 1786290 20260308140513
+2.147.31.200 22 26 1190860 20260322224748
+86.55.133.59 6 6 517797 20260315133410
+5.208.105.154 17 20 1137174 20260303214734
+2.147.63.143 22 27 1281136 20260305003211
+2.147.71.138 11 13 595430 20260321121940
+89.198.31.0 8 9 1092341 20260314162321
+2.147.122.243 22 26 1190860 20260309152446
+89.199.27.8 2 3 126783 20260307155640
+END_VISITOR
+
+# Date - Pages - Hits - Bandwidth - Visits
+BEGIN_DAY 24
+20260301 1258 1451 140669856 8
+20260302 2944 3140 335739757 8
+20260303 1601 1745 143944479 8
+20260304 3704 4081 344962442 11
+20260305 713 906 48587338 12
+20260306 3 4 366673 1
+20260307 2617 2763 274912552 8
+20260308 843 897 107019168 6
+20260309 7729 8417 928925026 13
+20260310 619 709 76636881 4
+20260311 1688 1819 109515534 8
+20260312 3426 3684 539033031 6
+20260313 11 13 595430 1
+20260314 80 89 12314828 5
+20260315 720 827 104123432 6
+20260316 105 121 16690738 5
+20260317 12 64 3510945 1
+20260318 12 15 665502 2
+20260319 82 94 14747306 1
+20260320 124 144 34987309 2
+20260321 11 13 595430 1
+20260322 22 26 1190860 2
+20260326 150 170 21273541 2
+20260327 11 13 595430 1
+END_DAY
+
+# Session range - Number of visits
+BEGIN_SESSION 7
+30mn-1h 11
+5mn-15mn 9
+15mn-30mn 10
+2mn-5mn 9
+1h+ 21
+0s-30s 41
+30s-2mn 21
+END_SESSION
+
+# URL - Pages - Bandwidth - Entry - Exit
+# The 25 first Pages must be first (order not required for others)
+BEGIN_SIDER 296
+/production_line/api/jobs/search 3885 7043087 0 3
+/orders/ 2445 495293676 12 12
+/jobs/ 2440 820351581 0 0
+/ 2390 124115017 5 1
+/users/login/ 1708 96298160 99 63
+/jobs/api/shortages/ 1501 71040 0 0
+/admin/login/ 1350 5089491 0 29
+/reports/ 1319 944284420 0 1
+/production_line/api/job-info/ 1290 161619 0 2
+/production_line/api/job-details 1290 173229 0 0
+/production_line/work/ 1109 249954546 3 5
+/inventory/ 1093 55498366 0 0
+/maintenance/ 1090 83499607 0 0
+/production_line/ 1089 57226059 1 0
+/accounting/ 1083 72559044 0 0
+/production_line/api/product-requires-workpage/ 1016 40386 0 0
+/jobs/add/ 580 41650119 0 1
+/production_line/api/products/ 485 482792 0 0
+/orders/jobs-by-selection/ 384 20106277 0 1
+/orders/products-by-models/ 199 285491 0 0
+/orders/create/ 42 7602001 0 0
+/manifest.json 39 33462 0 0
+/admin/ 35 447085 0 0
+/offline/ 25 1239218 0 0
+/static/fonts/Vazirmatn/Vazirmatn-Bold.woff2 17 816320 0 0
+/jobs/edit/5416/ 1 74787 0 0
+/orders/edit/451/ 1 141495 0 0
+/jobs/edit/5494/ 1 74814 0 0
+/orders/edit/515/ 2 313126 0 0
+/jobs/edit/5552/ 1 75267 0 0
+/orders/edit/453/ 1 201812 0 0
+/orders/edit/528/ 2 329499 0 0
+/orders/edit/209/ 2 262283 0 0
+/jobs/edit/5422/ 1 75880 0 0
+/jobs/edit/5398/ 1 74814 0 0
+/jobs/edit/5381/ 1 74584 0 0
+/reports/logs-list/ 1 19584438 0 0
+/production_line/carpentry/ 5 255915 0 0
+/jobs/edit/5362/ 1 75059 0 0
+/orders/edit/531/ 2 340370 0 0
+/orders/edit/509/ 1 159073 0 0
+/jobs/edit/5397/ 1 74814 0 0
+/orders/edit/496/ 4 669473 0 0
+/orders/edit/533/ 4 672491 0 0
+/jobs/edit/5470/ 1 74814 0 0
+/orders/edit/3/ 2 387184 0 0
+/jobs/edit/5462/ 1 74814 0 0
+/inventory/parts/ 9 1904345 0 0
+/jobs/edit/5734/ 1 74787 0 0
+/jobs/edit/4855/ 1 75293 0 0
+/production_line/api/parts/ 16 71414 0 1
+/jobs/edit/5352/ 1 75756 0 0
+/jobs/edit/5430/ 1 74814 0 0
+/jobs/edit/5441/ 1 75880 0 0
+/jobs/edit/5504/ 9 677637 0 0
+/orders/edit/482/ 7 915024 0 0
+/jobs/edit/5438/ 1 74814 0 0
+/jobs/edit/5353/ 1 74814 0 0
+/orders/edit/487/ 1 137243 0 0
+/jobs/edit/5334/ 1 75293 0 0
+/jobs/edit/5459/ 1 75293 0 0
+/jobs/edit/5490/ 1 75293 0 0
+/jobs/edit/5437/ 1 74814 0 0
+/jobs/edit/5385/ 1 75063 0 0
+/jobs/edit/5478/ 1 74797 0 0
+/orders/edit/549/ 1 215318 0 0
+/orders/edit/301/ 2 380792 0 0
+/orders/edit/544/ 3 525568 0 0
+/jobs/edit/5429/ 1 74814 0 0
+/orders/edit/555/ 1 213825 0 0
+/jobs/edit/5378/ 1 74787 0 0
+/jobs/edit/5423/ 1 75880 0 0
+/orders/edit/584/ 3 496030 0 0
+/jobs/edit/5400/ 1 75907 0 0
+/jobs/edit/5485/ 1 75293 0 0
+/jobs/edit/5445/ 1 75320 0 0
+/orders/edit/538/ 3 626867 0 0
+/jobs/edit/5474/ 2 150079 0 0
+/orders/edit/589/ 4 1011995 0 0
+/orders/edit/447/ 1 132309 0 0
+/inventory/parts/inline_update/ 8 760 0 0
+/jobs/edit/5469/ 1 75293 0 0
+/orders/edit/523/ 1 172810 0 0
+/orders/edit/574/ 1 118499 0 0
+/jobs/edit/5377/ 1 74787 0 0
+/orders/edit/579/ 4 710529 0 0
+/jobs/edit/5500/ 1 74814 0 0
+/jobs/edit/5434/ 1 74814 0 0
+/jobs/edit/4786/ 1 74814 0 0
+/orders/edit/582/ 4 574187 0 0
+/orders/public/5db74f10ae9f4ed18cdee974bfc8f342/ 1 77824 0 0
+/orders/edit/60/ 2 436147 0 0
+/orders/edit/456/ 4 647723 0 0
+/jobs/edit/5620/ 1 74797 0 0
+/jobs/edit/5755/ 1 75284 0 0
+/orders/edit/572/ 5 739027 0 0
+/jobs/edit/5382/ 1 75063 0 0
+/orders/api/live-orders/ 12 718133 0 0
+/orders/edit/491/ 4 667772 0 0
+/orders/edit/536/ 3 796854 0 0
+/orders/edit/493/ 2 338431 0 0
+/jobs/edit/5421/ 1 75853 0 0
+/jobs/edit/5551/ 2 150534 0 0
+/production_line/carpentry/cnc_tools/ 3 246528 0 0
+/jobs/edit/5436/ 1 74841 0 0
+/orders/edit/525/ 2 341477 0 0
+/jobs/edit/5188/ 1 75293 0 0
+/orders/edit/460/ 1 216548 0 0
+/orders/edit/404/ 1 163841 0 0
+/jobs/edit/5442/ 1 75853 0 0
+/jobs/edit/5410/ 1 75293 0 0
+/jobs/edit/5510/ 1 74584 0 0
+/jobs/edit/5351/ 1 75783 0 0
+/reports/job-details/ 1 6659 0 0
+/orders/edit/551/ 4 655728 1 1
+/static/fonts/Vazirmatn/Vazirmatn-Regular.ttf 17 1964032 0 0
+/orders/edit/553/ 3 564494 0 0
+/orders/edit/569/ 1 221154 0 0
+/static/manifest.json 17 6688 0 0
+/jobs/edit/5376/ 1 74787 0 0
+/jobs/edit/5461/ 1 74814 0 0
+/orders/edit/542/ 3 680424 0 0
+/jobs/edit/5443/ 1 75853 0 0
+/orders/public/6d7e20e8779b4f2589921dadceb9b646/ 1 77646 0 0
+/orders/edit/547/ 2 323763 0 0
+/orders/edit/474/ 5 681641 0 0
+/orders/edit/558/ 1 230206 0 0
+/jobs/edit/5518/ 1 74584 0 0
+/production_line/upholstery/ 3 152133 0 0
+/jobs/edit/5425/ 1 75880 0 0
+/static/orders/css/persian-datepicker.min.css.map 17 226624 0 0
+/jobs/edit/5417/ 1 74787 0 0
+/jobs/edit/5349/ 1 75293 0 0
+/jobs/edit/5396/ 2 149594 0 0
+/jobs/edit/5506/ 1 74814 0 0
+/jobs/edit/5418/ 1 74841 0 0
+/inventory/products/ 2 244073 0 0
+/orders/edit/489/ 3 491129 0 0
+/jobs/edit/4897/ 1 75293 0 0
+/jobs/edit/5414/ 1 74841 0 0
+/jobs/edit/5496/ 1 74797 0 0
+/jobs/edit/5465/ 1 75293 0 0
+/orders/edit/498/ 1 118211 0 0
+/orders/edit/444/ 1 118303 0 0
+/orders/edit/513/ 5 658176 0 0
+/orders/edit/511/ 2 347774 0 0
+/orders/edit/577/ 4 901592 0 0
+/jobs/edit/5355/ 1 74814 0 0
+/orders/public/dc535c67ebce465ab851b3df7167699a/ 1 45575 0 0
+/orders/edit/540/ 2 301194 0 0
+/orders/edit/363/ 1 216249 0 0
+/orders/edit/502/ 2 321861 0 0
+/jobs/edit/5489/ 1 75880 0 0
+/orders/edit/535/ 4 858425 0 0
+/jobs/edit/5343/ 1 75783 0 0
+/orders/edit/526/ 1 221798 0 0
+/jobs/edit/5449/ 1 75320 0 0
+/jobs/edit/5383/ 1 75063 0 0
+/orders/edit/587/ 2 332554 0 0
+/jobs/edit/5514/ 1 74584 0 0
+/jobs/edit/5325/ 1 75293 0 0
+/jobs/edit/5484/ 1 75880 0 0
+/inventory/parts/edit/52/ 1 55344 0 0
+/orders/edit/206/ 2 313509 0 0
+/orders/edit/585/ 2 309305 0 0
+/production_line/upholstery/upholstery/ 4 324279 0 0
+/inventory/parts/edit/24/ 1 55336 0 0
+/jobs/edit/5475/ 2 150079 0 0
+/jobs/edit/5501/ 1 74787 0 0
+/orders/edit/466/ 1 116587 0 0
+/jobs/edit/5444/ 1 75880 0 0
+/orders/edit/395/ 1 212152 0 0
+/orders/edit/537/ 4 832977 0 0
+/jobs/edit/5388/ 1 75063 0 0
+/orders/edit/499/ 1 213810 0 0
+/reports/open-jobs-list/ 1 181066 0 0
+/jobs/edit/5401/ 1 74841 0 0
+/jobs/edit/5419/ 1 74814 0 0
+/orders/edit/575/ 1 194663 0 0
+/jobs/edit/5347/ 1 75783 0 0
+/production_line/carpentry/assembly/ 2 160550 0 0
+/jobs/edit/5387/ 1 75063 0 0
+/jobs/edit/5435/ 1 74787 0 0
+/orders/edit/494/ 1 267845 0 0
+/jobs/edit/5447/ 1 75320 0 0
+/orders/edit/297/ 2 537386 0 1
+/orders/public/4bf6fcdae1784a848c81b2eaf5b0468a/ 2 89958 0 0
+/orders/edit/401/ 2 397092 0 0
+/orders/edit/488/ 1 134954 0 0
+/jobs/edit/5487/ 2 149628 0 0
+/jobs/edit/5413/ 1 74814 0 0
+/jobs/edit/5335/ 1 74814 0 0
+/orders/edit/559/ 1 170474 0 0
+/jobs/edit/5448/ 1 75320 0 0
+/jobs/edit/5384/ 1 75063 0 0
+/jobs/edit/5488/ 1 74814 0 0
+/orders/edit/545/ 4 676758 1 0
+/jobs/edit/5491/ 1 75293 0 0
+/jobs/edit/5375/ 1 74814 0 0
+/orders/edit/554/ 1 190088 0 0
+/orders/edit/530/ 1 159527 0 0
+/jobs/edit/5440/ 1 75853 0 0
+/jobs/edit/5431/ 1 74841 0 0
+/jobs/edit/5412/ 1 74814 0 0
+/orders/edit/471/ 1 227711 0 0
+/jobs/edit/5405/ 1 74797 0 0
+/jobs/edit/5426/ 1 74814 0 0
+/jobs/edit/5505/ 1 75290 0 0
+/jobs/edit/5471/ 1 74814 0 0
+/orders/edit/520/ 1 118952 0 0
+/orders/public/4615aad194fc4d2991fbeba44f80e500/ 1 48300 0 0
+/orders/edit/483/ 1 159467 0 0
+/orders/edit/318/ 1 116574 0 0
+/orders/edit/408/ 1 168427 0 0
+/jobs/edit/4900/ 1 75293 0 0
+/orders/edit/546/ 3 515571 0 0
+/orders/edit/481/ 3 449203 0 0
+/orders/edit/514/ 2 262881 0 0
+/orders/edit/527/ 2 330107 0 0
+/jobs/edit/5622/ 1 74797 0 0
+/orders/public/3a7334490aa3466587e21e02162db8f9/ 2 142556 0 0
+/jobs/edit/5466/ 1 75293 0 0
+/orders/edit/586/ 3 574757 0 0
+/jobs/edit/3845/ 1 74814 0 0
+/jobs/edit/3992/ 1 74841 0 0
+/orders/edit/576/ 2 474129 0 0
+/jobs/edit/5380/ 1 74584 0 0
+/jobs/edit/5165/ 1 75293 0 0
+/orders/edit/300/ 1 197367 0 0
+/static/fonts/Vazirmatn/Vazirmatn-Bold.ttf 17 1968576 0 0
+/orders/edit/43/ 1 143328 0 0
+/jobs/edit/5427/ 1 74814 0 0
+/production_line/upholstery/sewing/ 1 53627 0 0
+/orders/edit/512/ 9 1538219 0 0
+/jobs/edit/5415/ 1 74814 0 0
+/jobs/edit/5458/ 1 75293 0 0
+/jobs/edit/5579/ 1 75293 0 0
+/jobs/edit/5439/ 1 75853 0 0
+/jobs/edit/5354/ 1 74814 0 0
+/users/list/ 2 184823 0 0
+/jobs/edit/5402/ 1 74841 0 0
+/jobs/edit/5502/ 2 151706 0 0
+/jobs/edit/5428/ 1 74814 0 0
+/orders/edit/550/ 4 671587 0 0
+/orders/edit/588/ 2 455079 0 0
+/jobs/edit/5515/ 1 75853 0 0
+/orders/edit/539/ 1 172939 0 0
+/orders/edit/501/ 2 282794 0 0
+/jobs/edit/5473/ 1 75880 0 0
+/maintenance/backup/ 5 21056511 0 0
+/orders/edit/406/ 1 114888 0 0
+/orders/edit/557/ 4 627033 0 0
+/jobs/edit/5357/ 1 75293 0 0
+/static/fonts/Vazirmatn/Vazirmatn-Regular.woff2 17 810944 0 0
+/jobs/edit/5467/ 1 74814 0 0
+/reports/api/metrics/ 14 44924 0 1
+/jobs/edit/3218/ 1 74906 0 0
+/orders/edit/338/ 4 906348 0 0
+/jobs/edit/5379/ 1 74584 0 0
+/jobs/edit/5424/ 1 75907 0 0
+/jobs/edit/5433/ 1 74814 0 0
+/production_line/packaging/ 4 321510 0 0
+/jobs/edit/5327/ 1 75293 0 0
+/inventory/materials/ 1 64119 0 0
+/jobs/edit/5468/ 1 74814 0 0
+/jobs/edit/5399/ 3 224442 0 0
+/orders/edit/476/ 1 170514 0 0
+/orders/edit/405/ 2 256848 0 0
+/jobs/edit/5460/ 1 74814 0 0
+/jobs/edit/5472/ 1 74814 0 0
+/jobs/edit/5493/ 1 74814 0 0
+/orders/edit/543/ 1 276191 0 0
+/orders/edit/541/ 4 661489 0 0
+/orders/edit/486/ 2 414180 0 0
+/jobs/edit/5386/ 1 75063 0 0
+/jobs/edit/5411/ 1 75293 0 0
+/jobs/edit/5432/ 1 74787 0 0
+/orders/edit/552/ 2 453715 0 0
+/jobs/edit/5409/ 1 75880 0 0
+/reports/api/user-insights/ 5 86469 0 0
+/jobs/edit/5486/ 1 75293 0 0
+/jobs/edit/5420/ 1 74787 0 0
+/orders/edit/393/ 1 201800 0 0
+/jobs/edit/5084/ 1 74814 0 0
+/orders/edit/583/ 2 476286 0 0
+/orders/edit/581/ 2 365251 0 0
+/jobs/edit/5446/ 1 75293 0 0
+/jobs/edit/5550/ 1 75063 0 0
+/orders/edit/508/ 5 814015 0 0
+/orders/edit/529/ 2 329929 0 0
+/orders/edit/571/ 4 677218 0 0
+/jobs/edit/5503/ 1 75293 0 0
+/orders/edit/492/ 2 336408 0 0
+/orders/edit/524/ 3 636804 0 0
+/orders/edit/281/ 1 131458 0 0
+/orders/edit/573/ 1 170458 0 0
+END_SIDER
+
+# Payload Range - Payload Frequency
+BEGIN_FILESIZE 7
+1K-2K 974
+500-1K 540
+44-100 459
+100-500 3721
+0-44 9570
+2K-5K 2758
+5K+ 21999
+END_FILESIZE
+
+# Request Time Range - Request Time Frequency
+BEGIN_REQUESTTIME 0
+END_REQUESTTIME

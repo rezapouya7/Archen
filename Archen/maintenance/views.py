@@ -25,11 +25,16 @@ import tempfile
 import os
 import json
 import subprocess
+import logging
 from pathlib import Path
 
 from production_line.utils import get_user_role
 from production_line.models import ProductionLog, ProductStock
 from inventory.models import Part, Material, Product
+
+
+logger = logging.getLogger(__name__)
+MAX_BACKUP_UPLOAD_BYTES = 512 * 1024 * 1024
 
 
 # Shared model sets for per-app backup/restore
@@ -87,7 +92,7 @@ def maintenance_action(request):
         for product in Product.objects.all():
             ProductStock.objects.get_or_create(product=product)
         ProductStock.objects.update(
-            stock_workpage=0, stock_undercoating=0, stock_painting=0, 
+            stock_workpage=0, stock_undercoating=0, stock_painting=0,
             stock_sewing=0, stock_upholstery=0, stock_assembly=0, stock_packaging=0
         )
         # Also zero warehouse raw materials quantities so the inventory list shows zeros
@@ -151,25 +156,12 @@ def maintenance_backup(request):
         return HttpResponseForbidden("فقط مدیر یا ادمین می‌تواند این بخش را مشاهده کند.")
 
     try:
-        from django.conf import settings
-
-        # English: read the connection parameters from the active DATABASES
-        # configuration so the backup always targets the same database the
-        # application uses.  Environment variables (DB_*) take precedence,
-        # mirroring settings.py.  No credentials are hard-coded here.
-        db_conf = getattr(settings, "DATABASES", {}).get("default", {})
-        db_name = os.environ.get("DB_NAME") or db_conf.get("NAME") or ""
-        db_user = os.environ.get("DB_USER") or db_conf.get("USER") or ""
-        db_host = os.environ.get("DB_HOST") or db_conf.get("HOST") or "127.0.0.1"
-        db_port = os.environ.get("DB_PORT") or str(db_conf.get("PORT") or "5432")
-        db_password = os.environ.get("DB_PASSWORD") or db_conf.get("PASSWORD") or ""
-
-        if not db_name:
-            return HttpResponse(
-                "تنظیمات اتصال به پایگاه‌داده یافت نشد؛ ابتدا DB_NAME را تنظیم کنید.",
-                status=500,
-                content_type="text/plain; charset=utf-8",
-            )
+        db_config = connection.settings_dict
+        db_name = db_config['NAME']
+        db_user = db_config.get('USER', '')
+        db_host = db_config.get('HOST', '')
+        db_password = db_config.get('PASSWORD', '')
+        db_port = str(db_config.get('PORT') or '5432')
 
         env = os.environ.copy()
         if db_password:
@@ -195,14 +187,14 @@ def maintenance_backup(request):
             stdout=subprocess.PIPE,
             stderr=subprocess.PIPE,
             env=env,
+            timeout=300,
         )
         if result.returncode != 0:
-            err = result.stderr.decode("utf-8", errors="ignore")
-            return HttpResponse(
-                f"خطا در تولید پشتیبان پایگاه‌داده:\n{err}",
-                status=500,
-                content_type="text/plain; charset=utf-8",
+            logger.error(
+                "Database backup failed: %s",
+                result.stderr.decode("utf-8", errors="replace"),
             )
+            return HttpResponse("خطا در تولید پشتیبان پایگاه‌داده.", status=500)
 
         # Build a dated filename similar to: archenmo_db_backup_1403-07-10_12-30-45.dump
         try:
@@ -222,12 +214,9 @@ def maintenance_backup(request):
         response["Content-Length"] = str(len(data))
         response["Content-Disposition"] = f'attachment; filename="{filename}"'
         return response
-    except Exception as exc:
-        return HttpResponse(
-            f"خطا در تولید پشتیبان پایگاه‌داده: {exc}",
-            status=500,
-            content_type="text/plain; charset=utf-8",
-        )
+    except Exception:
+        logger.exception("Database backup failed")
+        return HttpResponse("خطا در تولید پشتیبان پایگاه‌داده.", status=500)
 
 
 @login_required
@@ -256,6 +245,9 @@ def maintenance_restore(request):
             "هیچ فایلی برای بارگذاری انتخاب نشده است.",
         )
         return redirect('maintenance:maintenance')
+    if uploaded_file.size > MAX_BACKUP_UPLOAD_BYTES:
+        messages.error(request, "حجم فایل پشتیبان از حد مجاز بیشتر است.")
+        return redirect('maintenance:maintenance')
 
     try:
         # Persist uploaded dump to a temporary file
@@ -265,27 +257,16 @@ def maintenance_restore(request):
             tmp_path = tmp.name
 
         try:
-            from django.conf import settings
-
-            # English: same DATABASES-driven configuration as the backup view.
-            db_conf = getattr(settings, "DATABASES", {}).get("default", {})
-            db_name = os.environ.get("DB_NAME") or db_conf.get("NAME") or ""
-            db_user = os.environ.get("DB_USER") or db_conf.get("USER") or ""
-            db_host = os.environ.get("DB_HOST") or db_conf.get("HOST") or "127.0.0.1"
-            db_port = os.environ.get("DB_PORT") or str(db_conf.get("PORT") or "5432")
-            db_password = os.environ.get("DB_PASSWORD") or db_conf.get("PASSWORD") or ""
+            db_config = connection.settings_dict
+            db_name = db_config['NAME']
+            db_user = db_config.get('USER', '')
+            db_host = db_config.get('HOST', '')
+            db_password = db_config.get('PASSWORD', '')
+            db_port = str(db_config.get('PORT') or '5432')
 
             env = os.environ.copy()
             if db_password:
                 env["PGPASSWORD"] = db_password
-
-            # Simple text status file next to the uploaded dump for operators.
-            status_path = f"{tmp_path}.status.txt"
-            try:
-                with open(status_path, "a", encoding="utf-8") as sf:
-                    sf.write("شروع بازگردانی پشتیبان پایگاه‌داده...\n")
-            except Exception:
-                status_path = None
 
             # Run pg_restore against the target database.
             # Use --clean so existing objects from the backup are dropped
@@ -303,6 +284,7 @@ def maintenance_restore(request):
                 db_name,
                 "--clean",
                 "--if-exists",
+                "--single-transaction",
                 "--no-owner",
                 "--no-privileges",
                 "-v",
@@ -313,6 +295,7 @@ def maintenance_restore(request):
                 stdout=subprocess.PIPE,
                 stderr=subprocess.PIPE,
                 env=env,
+                timeout=1800,
             )
             # IMPORTANT:
             # Do NOT touch the Django session (messages framework) after pg_restore,
@@ -320,37 +303,16 @@ def maintenance_restore(request):
             # Any attempt to save the current session would then raise
             # SessionInterrupted. We intentionally avoid setting messages here.
             err_text = result.stderr.decode("utf-8", errors="ignore")
-            # Append final status to the sidecar text file (if we could open it)
-            if status_path is not None:
-                try:
-                    with open(status_path, "a", encoding="utf-8") as sf:
-                        if result.returncode == 0:
-                            sf.write("بازگردانی با موفقیت انجام شد.\n")
-                        else:
-                            sf.write("خطا در بازگردانی پشتیبان پایگاه‌داده:\n")
-                            if err_text:
-                                sf.write(err_text)
-                                if not err_text.endswith("\n"):
-                                    sf.write("\n")
-                except Exception:
-                    pass
-
             if result.returncode != 0:
-                # Surface the error via server logs; user will see a generic failure.
-                try:
-                    import logging
-                    logging.getLogger(__name__).error(
-                        "PostgreSQL restore failed: %s", err_text
-                    )
-                except Exception:
-                    pass
+                logger.error("PostgreSQL restore failed: %s", err_text)
         finally:
             try:
                 os.unlink(tmp_path)
             except Exception:
                 pass
-    except Exception as exc:
-        messages.error(request, f"خطا در ذخیره فایل پشتیبان: {exc}")
+    except Exception:
+        logger.exception("Database restore failed")
+        messages.error(request, "خطا در بازگردانی پایگاه‌داده.")
     return redirect('maintenance:maintenance')
 
 
@@ -389,8 +351,9 @@ def _dump_models_as_response(models: list[str], filename_prefix: str) -> HttpRes
             use_natural_foreign_keys=True,
             use_natural_primary_keys=True,
         )
-    except Exception as e:
-        return HttpResponse(f"خطا در تولید پشتیبان: {e}", status=500)
+    except Exception:
+        logger.exception("App backup failed for models %s", models)
+        return HttpResponse("خطا در تولید پشتیبان.", status=500)
     filename = _dated_filename(filename_prefix)
     data = out.getvalue()
     # Serve JSON with UTF-8 charset and provide RFC5987 filename* header
@@ -450,6 +413,8 @@ def _restore_from_upload(
     uploaded_file = request.FILES.get('file') or request.FILES.get('backup_file')
     if not uploaded_file:
         return False, "هیچ فایلی برای بارگذاری انتخاب نشده است."
+    if uploaded_file.size > MAX_BACKUP_UPLOAD_BYTES:
+        return False, "حجم فایل پشتیبان از حد مجاز بیشتر است."
     if not request.user.is_superuser:
         return False, "فقط ادمین می‌تواند این عملیات را انجام دهد."
     model_labels = models or []
@@ -467,15 +432,17 @@ def _restore_from_upload(
                 _reset_sequences_for_models(model_labels)
             messages.success(request, success_message)
             return True, None
-        except Exception as e:
-            return False, f"خطا در بارگذاری پشتیبان: {e}"
+        except Exception:
+            logger.exception("App restore failed for models %s", model_labels)
+            return False, "خطا در بارگذاری پشتیبان."
         finally:
             try:
                 os.unlink(tmp_path)
             except Exception:
                 pass
-    except Exception as exc:
-        return False, f"خطا در ذخیره فایل پشتیبان: {exc}"
+    except Exception:
+        logger.exception("Failed to save uploaded backup for models %s", model_labels)
+        return False, "خطا در ذخیره فایل پشتیبان."
 
 
 # Inventory: ProductModel, Product, Part, Material, ProductComponent, ProductMaterial

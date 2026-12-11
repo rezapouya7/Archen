@@ -10,8 +10,12 @@
 # زبان: فارسی (fa), منطقه: Asia/Tehran
 ###############################################
 
-# Django core (LTS)
-Django==4.2.23
+# IMPORTANT: This virtualenv uses Python 3.14.4.
+# Django 4.2 does NOT support Python 3.14 (supported up to 3.13 only).
+# Python 3.14 requires Django 5.1+; we use Django 5.2 LTS here.
+#
+# Django core (LTS) — Python 3.14 compatible
+Django>=5.2,<5.3
 
 # Installed apps used in settings.py
 django-csp==4.0            # Content Security Policy middleware
@@ -34,7 +38,8 @@ qrcode==7.4.2
 whitenoise==6.6.0          # Static files in production
 gunicorn==21.2.0           # WSGI server (scripts/serve_gunicorn*.sh)
 
-psycopg2-binary==2.9.11
+psycopg2-binary==2.9.11; python_version < "3.14"
+psycopg[binary]>=3.2,<4; python_version >= "3.14"
 
 # Excel export helper (used for jobs list XLSX)
 openpyxl==3.1.5
@@ -46,6 +51,9 @@ openpyxl==3.1.5
 #   static/fonts/Vazirmatn/ and run collectstatic on deploy.
 # - Dev tools like mypy/django-stubs can live in a separate
 #   requirements-dev.txt if needed.
+# - django-jalali==7.4.0 and django-pwa==2.0.1 predate Django 5.x.
+#   Test them after upgrading to Django 5.2; bump them if any
+#   incompatibility appears (e.g. django-jalali requiring Django<5).
 
 
 

@@ -82,5 +82,3 @@ def _localise_core_validators() -> None:
         validator_cls.__init__ = wrapped_init
 
 
-_localise_default_error_messages()
-_localise_core_validators()

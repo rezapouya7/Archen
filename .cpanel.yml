@@ -1,0 +1,4 @@
+---
+deployment:
+  tasks:
+    - /bin/touch /home/archenmo/Archen-git/Archen/tmp/restart.txt

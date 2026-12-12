@@ -36,7 +36,7 @@ qrcode==7.4.2
 
 # Production serving utilities
 whitenoise==6.6.0          # Static files in production
-gunicorn==21.2.0           # WSGI server (scripts/serve_gunicorn*.sh)
+gunicorn==27.0.1           # WSGI server (scripts/serve_gunicorn*.sh); fixes request-smuggling advisories
 
 psycopg2-binary==2.9.11; python_version < "3.14"
 psycopg[binary]>=3.2,<4; python_version >= "3.14"

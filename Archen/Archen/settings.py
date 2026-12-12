@@ -66,7 +66,7 @@ if not DEBUG:
     if SECRET_KEY.startswith('django-insecure-') or len(SECRET_KEY) < 50:
         raise ImproperlyConfigured(
             "SECRET_KEY is missing or insecure. Set a strong SECRET_KEY "
-            "environment variable (or .env entry) in production."
+            "environment variable in production."
         )
 
     # English: Force HTTPS in production. The site sits behind a proxy that

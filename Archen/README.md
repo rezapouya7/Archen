@@ -22,8 +22,9 @@ source .venv/bin/activate
 # 2) Install dependencies
 pip install -r requirements.txt
 
-# 3) Configure environment variables (optional)
-cp .env.example .env  # if available; otherwise create your own
+# 3) Optional local database overrides
+# The project .venv defaults to SQLite; no environment file is required.
+# For PostgreSQL overrides, create the ignored .env.local file (never commit it).
 
 # 4) Apply database migrations
 python manage.py migrate

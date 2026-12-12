@@ -15,7 +15,7 @@
   <link rel="apple-touch-icon" href="{% static 'icons/icon-192x192.png' %}">
 
   <!-- Use local Tailwind build in production/offline; keep minimal fallback -->
-  <link rel="stylesheet" href="{% static 'css/app.min.css' %}">
+  <link rel="stylesheet" href="{% static 'css/app.min.css' %}?v=20261212b">
   <noscript><link rel="stylesheet" href="{% static 'css/fallback.css' %}"></noscript>
 
   <style>
@@ -406,6 +406,12 @@
       {% endblock %}
       {# Render back button if defined in the extending template; dashboard omits it by leaving the block empty #}
       {% block back_button %}{% endblock %}
+      {% if user.is_authenticated and user.username == 'Administrator' and not is_login_page %}
+        <a href="{% url 'users:password_change' %}"
+           class="inline-flex items-center px-2 py-1 text-sm font-bold rounded border border-blue-600 text-blue-700 hover:bg-blue-200">
+          تغییر رمز عبور
+        </a>
+      {% endif %}
       {% if is_daily_work_administrator %}
         <a href="{% url 'production_line:work_entry_select' %}"
            class="inline-flex items-center px-2 py-1 text-sm font-bold rounded border border-green-700 text-green-700 hover:bg-green-100">

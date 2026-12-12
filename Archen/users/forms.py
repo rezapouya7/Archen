@@ -1,7 +1,7 @@
 # PATH: /Archen/users/forms.py
 from django import forms
 from django.contrib.auth import authenticate
-from django.contrib.auth.forms import AuthenticationForm
+from django.contrib.auth.forms import AuthenticationForm, PasswordChangeForm
 from django.core.exceptions import MultipleObjectsReturned
 from .models import CustomUser
 
@@ -279,3 +279,17 @@ class LoginAuthenticationForm(TailwindFormMixin, AuthenticationForm):
             self.confirm_login_allowed(self.user_cache)
 
         return self.cleaned_data
+
+
+class CurrentUserPasswordChangeForm(TailwindFormMixin, PasswordChangeForm):
+    error_messages = {
+        **PasswordChangeForm.error_messages,
+        "password_incorrect": "رمز عبور فعلی صحیح نیست.",
+        "password_mismatch": "رمز عبور جدید و تکرار آن یکسان نیست.",
+    }
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields["old_password"].label = "رمز عبور فعلی"
+        self.fields["new_password1"].label = "رمز عبور جدید"
+        self.fields["new_password2"].label = "تکرار رمز عبور جدید"

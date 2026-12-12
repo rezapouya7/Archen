@@ -20,7 +20,7 @@
   - `GET /orders/qr/<code>.svg`
   - اگر `code` یک URL نباشد، به‌صورت خودکار به لینک عمومی سفارش تبدیل می‌شود:
     - `reverse('orders:public_order_summary', args=[code])`
-    - و سپس با `request.build_absolute_uri` به آدرس کامل (مثلاً `https://archenmobl.com/orders/public/<serial>/`) تبدیل می‌شود.
+    - و سپس با `request.build_absolute_uri` به آدرس کامل (مثلاً `https://app.archenmobl.com/orders/public/<serial>/`) تبدیل می‌شود.
 - مسیرهای PWA (مانند manifest، service worker و offline) که فقط محتوای استاتیک/عمومی دارند.
 
 هر مسیر جدیدی که **عمداً** باید بدون لاگین در دسترس باشد باید در این بخش ثبت شود.

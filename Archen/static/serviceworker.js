@@ -7,8 +7,8 @@
 
 // Bump version to invalidate old caches after policy and feature changes
 // Bump when static pipeline/CSP changes to force clients to refetch assets
-// v19: remove unsafe offline write replay and purge cached HTML pages
-const CACHE_NAME = 'archen-static-v19';
+// v21: invalidate cached styles after the archive inspector button styling update
+const CACHE_NAME = 'archen-static-v21';
 
 // Precache only stable, existing assets and the offline page
 // Note: '/offline/' is served by django-pwa using the offline.html template.

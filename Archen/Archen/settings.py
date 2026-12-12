@@ -41,7 +41,7 @@ if _env_allowed.strip():
 elif DEBUG:
     ALLOWED_HOSTS = ['localhost', '127.0.0.1', '[::1]']
 else:
-    ALLOWED_HOSTS = ['archenmobl.com', 'www.archenmobl.com']
+    ALLOWED_HOSTS = ['app.archenmobl.com']
 # Trust HTTPS scheme from reverse proxies like Cloudflare Tunnel
 # This ensures Django sees requests as secure when X-Forwarded-Proto: https
 SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
@@ -50,7 +50,7 @@ CSRF_TRUSTED_ORIGINS = [
     origin.strip()
     for origin in os.environ.get(
         'CSRF_TRUSTED_ORIGINS',
-        'https://archenmobl.com https://www.archenmobl.com',
+        'https://app.archenmobl.com',
     ).split()
     if origin.strip()
 ]
@@ -163,6 +163,21 @@ WSGI_APPLICATION = 'Archen.wsgi.application'
 ASGI_APPLICATION = 'Archen.asgi.application'
 
 AUTH_USER_MODEL = 'users.CustomUser'
+
+AUTH_PASSWORD_VALIDATORS = [
+    {
+        'NAME': 'django.contrib.auth.password_validation.UserAttributeSimilarityValidator',
+    },
+    {
+        'NAME': 'django.contrib.auth.password_validation.MinimumLengthValidator',
+    },
+    {
+        'NAME': 'django.contrib.auth.password_validation.CommonPasswordValidator',
+    },
+    {
+        'NAME': 'django.contrib.auth.password_validation.NumericPasswordValidator',
+    },
+]
 
 # Honor an explicit database backend first. Tests default to SQLite, while
 # local DEBUG mode remains convenient for development and production uses PostgreSQL.

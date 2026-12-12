@@ -1,10 +1,16 @@
 # PATH: /Archen/users/views.py
 from django.contrib.auth.decorators import login_required, user_passes_test
+from django.contrib.auth.mixins import LoginRequiredMixin, UserPassesTestMixin
 from django.shortcuts import render, get_object_or_404, redirect
 from django.contrib import messages
 from django.views.decorators.http import require_POST
 from .models import CustomUser
-from .forms import CustomUserCreationForm, CustomUserChangeForm, LoginAuthenticationForm
+from .forms import (
+    CustomUserCreationForm,
+    CustomUserChangeForm,
+    CurrentUserPasswordChangeForm,
+    LoginAuthenticationForm,
+)
 
 # --- added imports for logout view ---
 from django.contrib.auth import logout, update_session_auth_hash
@@ -12,10 +18,11 @@ from django.views.decorators.http import require_http_methods
 from django.shortcuts import redirect
 # --- end added imports ---
 
-from django.contrib.auth.views import LoginView
+from django.contrib.auth.views import LoginView, PasswordChangeView
 from django.conf import settings
 from django.http import JsonResponse, HttpResponse, HttpResponseServerError
 from django.db.models import Q
+from django.urls import reverse_lazy
 from production_line.utils import get_user_role
 
 
@@ -105,6 +112,19 @@ class RememberLoginView(LoginView):
         except Exception:
             pass
         return super().get_success_url()
+
+
+class CurrentUserPasswordChangeView(LoginRequiredMixin, UserPassesTestMixin, PasswordChangeView):
+    form_class = CurrentUserPasswordChangeForm
+    template_name = 'users/password_change.html'
+    success_url = reverse_lazy('dashboard')
+
+    def test_func(self):
+        return self.request.user.username == "Administrator"
+
+    def form_valid(self, form):
+        messages.success(self.request, 'رمز عبور با موفقیت تغییر کرد.')
+        return super().form_valid(form)
 
 
 def is_manager(user):

@@ -1073,7 +1073,7 @@
           return;
         }
         var templatePath = "{% url 'orders:public_order_summary' 'DUMMY' %}";
-        var origin = window.location && window.location.origin ? window.location.origin : 'https://archenmobl.com';
+        var origin = window.location && window.location.origin ? window.location.origin : 'https://app.archenmobl.com';
         var url = origin + templatePath.replace('DUMMY', encodeURIComponent(serial));
         window.open(url, '_blank');
       } catch (err) {

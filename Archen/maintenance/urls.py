@@ -14,6 +14,21 @@ app_name = 'maintenance'
 urlpatterns = [
     # Main maintenance page (manager only)
     path('', views.maintenance_view, name='maintenance'),
+    path(
+        'archive-inspector/',
+        views.archive_inspector_view,
+        name='archive_inspector',
+    ),
+    path(
+        'archive-inspector/read/',
+        views.archive_inspector_read,
+        name='archive_inspector_read',
+    ),
+    path(
+        'archive-inspector/export/',
+        views.archive_inspector_export,
+        name='archive_inspector_export',
+    ),
     # Perform an action (POST only)
     path('action/', views.maintenance_action, name='maintenance_action'),
     # Backup download endpoint

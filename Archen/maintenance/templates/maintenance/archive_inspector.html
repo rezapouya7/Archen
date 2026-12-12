@@ -1,0 +1,106 @@
+{% extends "layout.html" %}
+{% load static %}
+{% block title %}بررسی فایل پشتیبان آرشیوی | صنایع چوبی آرچن{% endblock %}
+{% block page_title %}بررسی فایل پشتیبان آرشیوی{% endblock %}
+{% block back_button %}
+  <a href="{% url 'maintenance:maintenance' %}"
+     class="inline-flex items-center px-2 py-1 text-sm font-bold rounded border border-blue-600 text-blue-700 hover:bg-blue-200">
+    بازگشت
+  </a>
+{% endblock %}
+{% block Breadcrumb %}
+<div class="mb-3 text-sm text-gray-600 rtl text-right">
+  <a href="{% url 'dashboard' %}" class="hover:underline">داشبورد</a>
+  <span class="mx-1">›</span>
+  <a href="{% url 'maintenance:maintenance' %}" class="hover:underline">نگه‌داری سیستم</a>
+  <span class="mx-1">›</span>
+  <span class="text-gray-800 font-semibold">بررسی فایل پشتیبان آرشیوی</span>
+</div>
+{% endblock %}
+{% block content %}
+<div class="space-y-4 rtl text-right">
+  <section class="surface-pattern surface-elevated rounded-xl p-4 sm:p-6 space-y-4">
+    <div class="rounded-lg border border-green-800 bg-green-50 px-4 py-3 text-sm text-green-950">
+      فایل فقط برای نمایش و جستجو خوانده می‌شود و هیچ داده‌ای در پایگاه‌دادهٔ برنامه ثبت یا جایگزین نمی‌شود.
+      فایل‌های JSON تفکیکی و پشتیبان کامل PostgreSQL با پسوند <code dir="ltr">.dump</code>
+      که از همین سامانه تولید شده باشد پشتیبانی می‌شوند.
+      داده‌های فایل .dump فقط از جدول‌های مجاز استخراج می‌شود و هیچ‌گاه روی پایگاه‌دادهٔ اصلی بازیابی نمی‌شود.
+    </div>
+    <p class="text-sm text-gray-600">
+      جستجو و چاپ در مرورگر انجام می‌شود. فایل .dump برای استخراج موقت به سرور فرستاده می‌شود؛
+      فایل و دادهٔ موقت پس از پردازش پاک می‌شوند. ابزار <code>pg_restore</code> باید روی سرور نصب باشد.
+      سقف فایل ورودی ۵۰ و سقف دادهٔ استخراج‌شده ۱۰۰ مگابایت است.
+    </p>
+
+    <div class="flex flex-col items-start gap-2">
+      <label for="archive-file" class="text-sm font-bold text-gray-700">انتخاب فایل پشتیبان JSON یا PostgreSQL</label>
+      <input id="archive-file"
+             type="file"
+             accept=".json,.dump,application/json,application/octet-stream"
+             data-read-url="{% url 'maintenance:archive_inspector_read' %}"
+             class="block w-full max-w-xl rounded-md border border-gray-300 bg-white p-2 text-sm">
+      <span id="archive-file-name" class="text-xs text-gray-500">فایلی انتخاب نشده است.</span>
+    </div>
+
+    <div id="archive-message"
+         class="hidden rounded-lg border px-4 py-3 text-sm"
+         role="status"
+         aria-live="polite"></div>
+
+    <div class="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-4">
+      <div class="flex flex-col gap-1">
+        <label for="archive-search" class="text-sm font-bold text-gray-700">جستجو در محتوای فایل</label>
+        <input id="archive-search" type="search" disabled
+               class="rounded-md border border-gray-300 p-2 text-sm disabled:bg-gray-100"
+               placeholder="عبارت موردنظر">
+      </div>
+      <div class="flex flex-col gap-1">
+        <label for="archive-model" class="text-sm font-bold text-gray-700">فهرست</label>
+        <select id="archive-model" disabled
+                class="rounded-md border border-gray-300 bg-white p-2 text-sm disabled:bg-gray-100">
+          <option value="">همهٔ فهرست‌ها</option>
+        </select>
+      </div>
+      <div class="flex flex-col gap-1">
+        <label for="archive-start-date" class="text-sm font-bold text-gray-700">از تاریخ (YYYY-MM-DD)</label>
+        <input id="archive-start-date" type="text" inputmode="numeric" dir="ltr" disabled
+               class="rounded-md border border-gray-300 p-2 text-sm disabled:bg-gray-100"
+               placeholder="1404-01-01">
+      </div>
+      <div class="flex flex-col gap-1">
+        <label for="archive-end-date" class="text-sm font-bold text-gray-700">تا تاریخ (YYYY-MM-DD)</label>
+        <input id="archive-end-date" type="text" inputmode="numeric" dir="ltr" disabled
+               class="rounded-md border border-gray-300 p-2 text-sm disabled:bg-gray-100"
+               placeholder="1404-12-29">
+      </div>
+    </div>
+
+    <p class="text-xs text-gray-500">
+      بازهٔ تاریخ برای فهرست‌های دارای تاریخ ثبت‌شده اعمال می‌شود؛ فهرست‌های بدون تاریخ (مانند تعاریف انبار) بدون فیلتر تاریخ نمایش داده می‌شوند.
+      تاریخ را مطابق قالب موجود در فایل وارد کنید.
+    </p>
+
+    <div class="flex flex-wrap gap-2">
+      <button id="archive-print" type="button" disabled
+              class="rounded-md border border-gray-600 px-4 py-2 text-sm font-bold text-gray-700 hover:bg-gray-200 disabled:cursor-not-allowed disabled:opacity-50">
+        چاپ نتایج
+      </button>
+      <button id="archive-export" type="button" disabled
+              data-export-url="{% url 'maintenance:archive_inspector_export' %}"
+              class="rounded-md border border-green-900 px-4 py-2 text-sm font-bold text-green-900 hover:bg-green-100 disabled:cursor-not-allowed disabled:opacity-50">
+        دریافت Excel
+      </button>
+    </div>
+    <div id="archive-summary" class="text-sm font-bold text-gray-700" aria-live="polite"></div>
+    <div id="archive-results" class="space-y-6"></div>
+    <button id="archive-show-more" type="button" hidden
+            class="rounded-md border border-blue-700 px-4 py-2 text-sm font-bold text-blue-700 hover:bg-blue-100">
+      نمایش رکوردهای بیشتر
+    </button>
+  </section>
+</div>
+
+<div hidden>{% csrf_token %}</div>
+{{ archive_model_config|json_script:"archive-model-config" }}
+<script src="{% static 'maintenance/archive_inspector.js' %}?v=20261212a" defer></script>
+{% endblock %}

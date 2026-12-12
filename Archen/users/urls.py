@@ -1,6 +1,7 @@
 # PATH: /Archen/users/urls.py
 from django.urls import path
 from .views import (
+    CurrentUserPasswordChangeView,
     logout_view,
     user_list_view,
     users_export_xlsx,
@@ -16,6 +17,11 @@ app_name = 'users'
 urlpatterns = [
     # Logout handled here (accepts POST and GET; redirects to 'login')
     path('logout/', logout_view, name='logout'),
+    path(
+        'password-change/',
+        CurrentUserPasswordChangeView.as_view(),
+        name='password_change',
+    ),
 
     path('list/', user_list_view, name='user_list'),
     path('list/export/xlsx/', users_export_xlsx, name='export_xlsx'),

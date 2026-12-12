@@ -24,5 +24,7 @@ urlpatterns = [
     path("public/<str:serial>/", views.public_order_summary, name="public_order_summary"),
     # Printable label page for an order
     path("label/<int:pk>/", views.order_label, name="label"),
+    # Printable badge labels for the production jobs assigned to an order
+    path("badge-label/<int:pk>/", views.order_badge_label, name="badge_label"),
     path("qr/<str:code>.svg", views.qr_image_svg, name="qr_image"),
 ]

@@ -725,6 +725,33 @@ def order_label(request, pk: int):
     return render(request, "orders/label.html", context)
 
 
+@roles_required(*ORDER_READ_ROLES)
+def order_badge_label(request, pk: int):
+    """Render one printable badge label for each product job assigned to an order."""
+    label_sizes = {
+        "4x3": {"width": 40, "height": 30},
+        "5x4": {"width": 50, "height": 40},
+    }
+    selected_size = request.GET.get("size", "4x3")
+    if selected_size not in label_sizes:
+        selected_size = "4x3"
+
+    order = get_object_or_404(Order, pk=pk)
+    jobs = (
+        ProductionJob.objects.filter(order=order, product__isnull=False)
+        .select_related("product")
+        .order_by("job_number")
+    )
+    context = {
+        "order": order,
+        "badge_labels": jobs,
+        "selected_size": selected_size,
+        "label_width": label_sizes[selected_size]["width"],
+        "label_height": label_sizes[selected_size]["height"],
+    }
+    return render(request, "orders/badge_label.html", context)
+
+
 def qr_image_svg(request, code: str):
     """Generate and return a real QR code as SVG for the given ``code``.
 

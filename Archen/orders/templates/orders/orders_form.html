@@ -194,7 +194,13 @@
        id="btn-print-label"
        class="w-full sm:w-1/2 px-4 py-2 rounded-md text-sm font-semibold text-center whitespace-nowrap border transition"
     >
-      چاپ لیبل
+      چاپ لیبل سفارش
+    </a>
+    <a href="{% url 'orders:badge_label' form.instance.pk %}"
+       id="btn-print-badge-label"
+       class="w-full sm:w-1/2 px-4 py-2 rounded-md text-sm font-semibold text-center whitespace-nowrap border transition"
+    >
+      چاپ لیبل بیجک
     </a>
     <a href="#"
        id="btn-public-summary"
@@ -217,6 +223,15 @@
 }
 #btn-print-label:hover {
   background-color: #fed7aa; /* orange-200 */
+}
+
+/* Badge label button: same shape as the order label button, in black */
+#btn-print-badge-label {
+  border-color: #111827;
+  color: #111827;
+}
+#btn-print-badge-label:hover {
+  background-color: #e5e7eb;
 }
 
 /* Public summary button: purple styling similar to other buttons */

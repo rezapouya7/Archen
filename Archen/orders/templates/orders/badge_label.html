@@ -1,0 +1,380 @@
+{% extends "layout.html" %}
+
+{% block title %}لیبل بیجک | سفارش‌ها{% endblock %}
+{% block page_title %}لیبل بیجک{% endblock %}
+
+{% block back_button %}
+  <a href="{% url 'orders:edit' order.pk %}"
+     class="inline-flex items-center px-2 py-1 text-sm font-bold rounded border border-blue-700 text-blue-700 hover:bg-blue-200">بازگشت</a>
+{% endblock %}
+
+{% block Breadcrumb %}
+  <div class="mb-3 text-sm text-gray-600 rtl text-right breadcrumb">
+    <a href="{% url 'dashboard' %}" class="hover:underline">داشبورد</a>
+    <span class="mx-1">›</span>
+    <a href="{% url 'orders:list' %}" class="hover:underline">لیست سفارش‌ها</a>
+    <span class="mx-1">›</span>
+    <a href="{% url 'orders:edit' order.pk %}" class="hover:underline">ویرایش سفارش</a>
+    <span class="mx-1">›</span>
+    <span class="text-gray-800 font-semibold">لیبل بیجک</span>
+  </div>
+{% endblock %}
+
+{% block content %}
+  <style>
+    :root {
+      --badge-label-width: {{ label_width }}mm;
+      --badge-label-height: {{ label_height }}mm;
+    }
+
+    {% if selected_size == "5x4" %}
+    @page {
+      size: 50mm 40mm;
+      margin: 0;
+    }
+    {% else %}
+    @page {
+      size: 40mm 30mm;
+      margin: 0;
+    }
+    {% endif %}
+
+    .badge-label-root {
+      max-width: 100%;
+      margin: 0 auto;
+    }
+
+    .badge-label-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .badge-label-sizes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .badge-label-size {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.375rem 0.625rem;
+      border: 1px solid #6b7280;
+      border-radius: 0.375rem;
+      color: #374151;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    .badge-label-size.selected {
+      border-color: #111827;
+      background: #111827;
+      color: #fff;
+    }
+
+    .badge-label-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: flex-start;
+    }
+
+    .badge-label-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .badge-label-select {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      margin-bottom: 0.25rem;
+      color: #374151;
+      font-size: 0.75rem;
+    }
+
+    .badge-label-page {
+      box-sizing: border-box;
+      position: relative;
+      width: var(--badge-label-width);
+      height: var(--badge-label-height);
+      padding: 1.5mm;
+      border-radius: 1mm;
+      background: #fff;
+      color: #111827;
+      direction: rtl;
+      display: grid;
+      grid-template-rows: repeat(4, minmax(0, 1fr));
+      overflow: hidden;
+    }
+
+    .badge-label-page::before {
+      content: "";
+      position: absolute;
+      inset: 0.8mm;
+      border: 0.4mm solid #111827;
+      border-radius: inherit;
+      pointer-events: none;
+    }
+
+    .badge-label-row {
+      display: grid;
+      grid-template-columns: 13mm minmax(0, 1fr);
+      align-items: center;
+      gap: 1mm;
+      min-width: 0;
+      border-bottom: 0.2mm solid #d1d5db;
+      font-size: 6pt;
+      line-height: 1.4;
+    }
+
+    .badge-label-row:last-child {
+      border-bottom: 0;
+    }
+
+    .badge-label-name {
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .badge-label-value {
+      min-width: 0;
+      overflow: hidden;
+      text-align: center;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-size: 7pt;
+      font-weight: 700;
+      line-height: 1.4;
+    }
+
+    .badge-label-number {
+      direction: ltr;
+      unicode-bidi: isolate;
+      font-family: "SFMono-Regular", Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    }
+
+    @media print {
+      html, body {
+        width: auto;
+        height: auto;
+        margin: 0;
+        padding: 0;
+        background: #fff !important;
+        background-image: none !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+        display: block;
+      }
+
+      body * {
+        background: transparent !important;
+        background-image: none !important;
+        box-shadow: none !important;
+      }
+
+      .header, nav, .header-actions, .breadcrumb,
+      .greeting, .action-bar, .navbar, .site-header,
+      .page-actions, .page-chrome, .badge-label-toolbar {
+        display: none !important;
+      }
+
+      main {
+        margin: 0 !important;
+        padding: 0 !important;
+        width: var(--badge-label-width) !important;
+        max-width: none !important;
+      }
+
+      .badge-label-root {
+        margin: 0 !important;
+        padding: 0 !important;
+        width: var(--badge-label-width) !important;
+        min-height: var(--badge-label-height) !important;
+        background: #fff !important;
+        background-image: none !important;
+        box-shadow: none !important;
+        border-radius: 0 !important;
+        border: 0 !important;
+        display: block !important;
+      }
+
+      .badge-label-grid {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0;
+        width: var(--badge-label-width);
+      }
+
+      .badge-label-toolbar,
+      .badge-label-select {
+        display: none !important;
+      }
+
+      .badge-label-wrapper {
+        width: var(--badge-label-width);
+        height: var(--badge-label-height);
+        page-break-inside: avoid;
+        break-inside: avoid;
+      }
+
+      .badge-label-wrapper.skip-print {
+        display: none !important;
+      }
+
+      .badge-label-page {
+        width: var(--badge-label-width);
+        height: var(--badge-label-height);
+        min-width: var(--badge-label-width);
+        min-height: var(--badge-label-height);
+        max-width: var(--badge-label-width);
+        max-height: var(--badge-label-height);
+        margin: 0;
+        border-radius: 0;
+        background: #fff !important;
+        page-break-inside: avoid;
+        break-inside: avoid;
+      }
+
+      .badge-label-page.skip-print {
+        display: none !important;
+      }
+
+      .badge-label-wrapper:not(.last-print) {
+        page-break-after: always;
+        break-after: page;
+      }
+
+    }
+  </style>
+
+  <div class="badge-label-root surface-pattern surface-elevated rounded-xl p-4">
+    <div class="badge-label-toolbar">
+      <label class="inline-flex items-center gap-1 text-xs sm:text-sm text-gray-700">
+        <input type="checkbox" id="badge-label-select-all" class="h-4 w-4">
+        <span>انتخاب همه</span>
+      </label>
+      <div class="badge-label-sizes" aria-label="اندازه لیبل">
+        <a href="?size=4x3"
+           class="badge-label-size{% if selected_size == '4x3' %} selected{% endif %}"
+           {% if selected_size == '4x3' %}aria-current="true"{% endif %}>
+          ۴ × ۳ سانتی‌متر
+        </a>
+        <a href="?size=5x4"
+           class="badge-label-size{% if selected_size == '5x4' %} selected{% endif %}"
+           {% if selected_size == '5x4' %}aria-current="true"{% endif %}>
+          ۵ × ۴ سانتی‌متر
+        </a>
+      </div>
+    </div>
+
+    {% if badge_labels %}
+      <div class="badge-label-grid">
+        {% for job in badge_labels %}
+          <div class="badge-label-wrapper">
+            <label class="badge-label-select">
+              <input type="checkbox"
+                     class="badge-label-checkbox h-4 w-4"
+                     data-label-index="{{ forloop.counter0 }}"
+                     checked>
+              <span>چاپ شود</span>
+            </label>
+            <section class="badge-label-page"
+                     data-label-index="{{ forloop.counter0 }}"
+                     aria-label="لیبل شماره کار {{ job.job_number }}">
+              <div class="badge-label-row">
+                <span class="badge-label-name">شماره بیجک</span>
+                <span class="badge-label-value badge-label-number">{{ order.badge_number|default:"-" }}</span>
+              </div>
+              <div class="badge-label-row">
+                <span class="badge-label-name">شماره کار</span>
+                <span class="badge-label-value badge-label-number">{{ job.job_number }}</span>
+              </div>
+              <div class="badge-label-row">
+                <span class="badge-label-name">نام مشتری</span>
+                <span class="badge-label-value">{{ order.customer_name|default:"-" }}</span>
+              </div>
+              <div class="badge-label-row">
+                <span class="badge-label-name">نام محصول</span>
+                <span class="badge-label-value">{{ job.product.name|default:"-" }}</span>
+              </div>
+            </section>
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="text-center text-gray-500">
+        برای این سفارش شماره کارِ دارای محصول ثبت نشده است.
+      </p>
+    {% endif %}
+  </div>
+  <script>
+    (function () {
+      var checkboxes = Array.prototype.slice.call(
+        document.querySelectorAll('.badge-label-checkbox')
+      );
+      var selectAll = document.getElementById('badge-label-select-all');
+
+      function applySkipPrint() {
+        var printableWrappers = [];
+        checkboxes.forEach(function (checkbox) {
+          var index = checkbox.getAttribute('data-label-index');
+          var page = document.querySelector(
+            '.badge-label-page[data-label-index="' + index + '"]'
+          );
+          if (!page) {
+            return;
+          }
+          page.classList.toggle('skip-print', !checkbox.checked);
+          var wrapper = page.parentElement;
+          wrapper.classList.toggle('skip-print', !checkbox.checked);
+          wrapper.classList.remove('last-print');
+          if (checkbox.checked) {
+            printableWrappers.push(wrapper);
+          }
+        });
+        if (printableWrappers.length) {
+          printableWrappers[printableWrappers.length - 1].classList.add('last-print');
+        }
+      }
+
+      function syncSelectAllState() {
+        if (!selectAll) {
+          return;
+        }
+        var allChecked = checkboxes.length > 0
+          && checkboxes.every(function (checkbox) { return checkbox.checked; });
+        var anyChecked = checkboxes.some(function (checkbox) { return checkbox.checked; });
+        selectAll.indeterminate = !allChecked && anyChecked;
+        selectAll.checked = allChecked;
+      }
+
+      if (selectAll) {
+        selectAll.checked = true;
+        selectAll.addEventListener('change', function () {
+          checkboxes.forEach(function (checkbox) {
+            checkbox.checked = selectAll.checked;
+          });
+          applySkipPrint();
+          syncSelectAllState();
+        });
+      }
+
+      checkboxes.forEach(function (checkbox) {
+        checkbox.addEventListener('change', function () {
+          applySkipPrint();
+          syncSelectAllState();
+        });
+      });
+
+      applySkipPrint();
+      syncSelectAllState();
+    })();
+  </script>
+{% endblock %}
